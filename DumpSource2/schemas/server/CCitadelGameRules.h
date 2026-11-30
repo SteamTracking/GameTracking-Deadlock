@@ -96,7 +96,6 @@ class CCitadelGameRules : public CTeamplayRules
 	GameTime_t m_flGGEndsAtTime;
 	bool m_bGGMarkAsNotScored;
 	MatchID_t m_unMatchID;
-	CUtlString m_sGameplayExperiment;
 	uint32 m_ExperimentTokenHashCode;
 	int32 m_nPlayerDeathEventID;
 	int32 m_nReplayChangedEvent;

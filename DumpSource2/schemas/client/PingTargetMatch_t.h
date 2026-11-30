@@ -10,4 +10,5 @@ class PingTargetMatch_t
 	EPingTargetAllegiance_t m_eAllegiance; // = "k_ePingTargetAllegiance_Any"
 	// MPropertyDescription = "Optional. Narrow to a subject carrying the urn, or not. Scored above classname, so a carrier row wins over the plain hero row. Unknown through fog of war."
 	EPingTristate_t m_eSubjectHoldingUrn; // = "k_ePingTristate_Any"
+	EPingTristate_t m_eSubjectVisible; // = "k_ePingTristate_Any"
 };
