@@ -40,7 +40,6 @@ class C_CitadelGameRules : public C_TeamplayRules
 	int32 m_nSapphireGold;
 	int32 m_nKothTrailingTeam;
 	int32 m_nKothTrailingBonusGold;
-	int32 m_nKothTrailingBonusResist;
 	VectorWS m_vKothCashInCurrentLocation;
 	CHandle< C_BaseEntity > m_hCurrentHeroDrafterRebels;
 	CHandle< C_BaseEntity > m_hCurrentHeroDrafterCombine;

@@ -7,7 +7,6 @@ class CCitadel_KothCashInVData : public CCitadel_MultiCapturePointVData
 	CResourceNameTyped< CWeakHandle< InfoForResourceTypeIParticleSystemDefinition > > m_EndParticleEnemy;
 	// MPropertyStartGroup = "Modifiers"
 	CEmbeddedSubclass< CBaseModifier > m_AuraModifier;
-	CEmbeddedSubclass< CBaseModifier > m_ComebackAuraModifier;
 	CEmbeddedSubclass< CBaseModifier > m_TrooperModifier;
 	// MPropertyStartGroup = "Sounds"
 	CSoundEventName m_strKothCashedInSoundFriendly;
