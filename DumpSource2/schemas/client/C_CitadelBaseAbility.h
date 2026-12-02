@@ -16,6 +16,7 @@ class C_CitadelBaseAbility : public C_BaseEntity
 	GameTime_t m_flCooldownStart;
 	GameTime_t m_flCooldownEnd;
 	float32 m_flStoppedCooldownRemaining;
+	GameTime_t m_flDeferredCooldownStart;
 	GameTime_t m_flCastCompletedTime;
 	GameTime_t m_flChannelStartTime;
 	GameTime_t m_flCastDelayStartTime;
