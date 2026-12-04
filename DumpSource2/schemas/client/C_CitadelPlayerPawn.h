@@ -25,7 +25,6 @@ class C_CitadelPlayerPawn : public CCitadelPlayerPawnBase
 	bool m_bHasQuickbuyBeenUsed;
 	C_NetworkUtlVectorBase< CUtlStringToken > m_vecRestrictedToItems;
 	HeroBuildID_t m_unHeroBuildID;
-	CUtlString m_sHeroBuildSerialized;
 	CHandle< C_BaseEntity > m_hViewEntityForObserver;
 	bool m_bNetworkDisconnected;
 	bool m_bLearningAbility;
