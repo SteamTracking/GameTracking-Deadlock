@@ -13690,6 +13690,15 @@ sv_massreport false (developmentonly gamedll defensive)
 sv_matchmaking_enabled false (gamedll replicated release)
 	Register with the GC for matchmaking
 
+sv_matchperfstats_netmsgsize_sample_rate 0.001 (gamedll release)
+	S2NetMsgSize: a fraction of matches that report every message type, regardless of size (to understand if we need to lower size limits on some types)
+
+sv_matchperfstats_netmsgsize_threshold 0.5 (gamedll release)
+	S2NetMsgSize: report a client->server message when its size reaches at least this fraction of its declared limit (to understand which messages are approaching or beyond their configured limit)
+
+sv_matchperfstats_netmsgsize_unlimited_min_bytes 750 (gamedll release)
+	S2NetMsgSize: report a client->server message type that has no declared limit when its largest message reaches this many bytes
+
 sv_matchperfstats_send_to_steam true (gamedll release)
 	Set to false to disable sending match perf stats to steam
 
@@ -13887,6 +13896,9 @@ sv_play_stats_ModifierCacheValue_enabled true (gamedll release)
 
 sv_play_stats_S2MatchPerf_enabled true (gamedll release)
 	Enable / Disable Play Stat S2MatchPerf.
+
+sv_play_stats_S2NetMsgSize_enabled true (gamedll release)
+	Enable / Disable Play Stat S2NetMsgSize.
 
 sv_play_stats_StatCacheSummary_enabled true (gamedll release)
 	Enable / Disable Play Stat StatCacheSummary.

@@ -11178,6 +11178,7 @@ Enable / Disable Play Stat CitadelServerLobby.
 Enable / Disable Play Stat ModifierCacheSummary.
 Enable / Disable Play Stat ModifierCacheValue.
 Enable / Disable Play Stat S2MatchPerf.
+Enable / Disable Play Stat S2NetMsgSize.
 Enable / Disable Play Stat StatCacheSummary.
 Enable / Disable Play Stat StatCacheValue.
 Enable Cloth Simulation
@@ -19185,6 +19186,9 @@ Run simulation from both source and listner and average the results. Potential w
 Run the MVP calculation right now
 Runs UnitQueries and physics queries and prints time spent: citadel_unit_query_benchmark [queries] [repetitions]
 Runs the final server tick of the frame in parallel with client work
+S2NetMsgSize: a fraction of matches that report every message type, regardless of size (to understand if we need to lower size limits on some types)
+S2NetMsgSize: report a client->server message type that has no declared limit when its largest message reaches this many bytes
+S2NetMsgSize: report a client->server message when its size reaches at least this fraction of its declared limit (to understand which messages are approaching or beyond their configured limit)
 SAT Volume
 SAVE_HEADER
 SA_HRTFINTEROP_BILINEAR
@@ -53573,6 +53577,9 @@ sv_logsdir
 sv_long_frame_ms
 sv_massreport
 sv_matchmaking_enabled
+sv_matchperfstats_netmsgsize_sample_rate
+sv_matchperfstats_netmsgsize_threshold
+sv_matchperfstats_netmsgsize_unlimited_min_bytes
 sv_matchperfstats_send_to_steam
 sv_max_queries_sec
 sv_max_queries_sec_global
@@ -53641,6 +53648,7 @@ sv_play_stats_CitadelServerLobby_enabled
 sv_play_stats_ModifierCacheSummary_enabled
 sv_play_stats_ModifierCacheValue_enabled
 sv_play_stats_S2MatchPerf_enabled
+sv_play_stats_S2NetMsgSize_enabled
 sv_play_stats_StatCacheSummary_enabled
 sv_play_stats_StatCacheValue_enabled
 sv_player_search_range
