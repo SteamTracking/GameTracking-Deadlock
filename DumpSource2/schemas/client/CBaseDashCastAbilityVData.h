@@ -1,7 +1,7 @@
 // MHasKV3TransferPolymorphicClassname
 class CBaseDashCastAbilityVData : public CitadelAbilityVData
 {
-	CSubclassName< 4 > m_AbilityToTrigger;
+	CSubclassName< 5 > m_AbilityToTrigger;
 	// MPropertyDescription = "How big of a trigger to use when tracing for targets"
 	float32 m_flDashCastTriggerRadius; // = 50
 	// MPropertyDescription = "How fast the dash should go.  When using the curve, the dash will travel this speen when y=1"

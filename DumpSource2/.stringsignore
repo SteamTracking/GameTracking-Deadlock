@@ -195,6 +195,7 @@ $SPECULARSCALE
 +camdistance
 +cammousemove
 +chatwheel
++citadel_menu_back
 +citadel_swtich_player_cam
 +in_ability_instant_ping
 +in_ability_ping
@@ -382,6 +383,7 @@ $SPECULARSCALE
 <option number> Submit a response to the current survey question
 <player name> <gold> Gives the specified player gold
 <player_slot> <message>
+<stat id> <amount> Add to an account level ECitadelAccountStat on the GC (clamps at 0)
 <state> Turn on/off simulated GC communications failure (GC is down in a way that we know it is down)
 <target account id> [match id] [hero_id]
 <team number> - Lock the flex slots for a team (or both teams if you omit the team number)
@@ -414,6 +416,7 @@ A file you want to write combatlog events to as they happen.
 A float representing a scale factor for transitions. 1.0 is normal, 2.0 would be twice as fast as normal, 0.5 half as fast
 A gain on the lerp
 A heavy attack will trigger after being charged up for this long
+A juggle run counts as begun from this many juggles: the counter, apex effects and labels and the landing popup show from here, dropping it shatters the ball, and walking body touches stop voiding it (below this they void the run).
 A light attack will trigger if the melee button is pressed and released within this time.  After this time, a heavy melee will charge up
 A list of modifier value stats to show in the UI (if empty, will show everything)
 A local-space position for offset for Weapon Obstruction Test
@@ -433,6 +436,7 @@ AABB_t
 ABILITY_UPGRADE_ALL_BITS
 ABILITY_UPGRADE_BIT_4
 ABILITY_UPGRADE_BIT_CAN_DOWNGRADE
+ABILITY_UPGRADE_BIT_CHRISTMAS_BROKER
 ABILITY_UPGRADE_BIT_CORRUPTED
 ABILITY_UPGRADE_BIT_FULLY_UPGRADED
 ABILITY_UPGRADE_BIT_NOT_TRAINED
@@ -792,6 +796,7 @@ Acceleration Heading
 Acceleration Left-Right
 Acceleration Speed
 Acceleration as we approach the target value
+Acceleration resistance to low friction ground (ice). 0 = none, 1 = accelerate like normal ground. Doesn't affect sliding.
 AccelerationFrontBack
 AccelerationHeading
 AccelerationLeftRight
@@ -919,6 +924,7 @@ After N seconds, if we don't have all the players connect to the match with the 
 After N seconds, if we don't have all the players connect to the match with the streaming map, the match will be abandoned. This only applies to the initial match start when going from players connecting to pregame, for dev
 After N seconds, if we don't have all the players connect to the match, the match will be abandoned. This only applies to the initial match start when going from players connecting to pregame
 After N seconds, if we don't have all the players connect to the match, the match will be abandoned. This only applies to the initial match start when going from players connecting to pregame, for dev
+After a Careful actually plays, wait this long before trying again. Matches the ping system's 8s repeat skip.
 After being alone in enemy territory for a short while
 After hitting throttling limits for streamout, allow it to continue up to this number of milliseconds.
 After how many seconds of an objective is damage to hide its health on the HUD
@@ -1143,6 +1149,7 @@ Animation Or Procedural
 Animation Smoothing Motion Vector
 Animation State
 Animation Time
+Animation sequence to play on the target
 AnimationAlgorithm_t
 AnimationDecodeDebugDumpElement_t
 AnimationDecodeDebugDump_t
@@ -1287,6 +1294,7 @@ At this distance ally tier2's opacity will be at 1
 At what percentage of melee charge does a bot decide to parry, lower values mean the bot will parry earlier
 Attach to Bone/Attachment
 AttachStateChanged
+Attached to the ball's origin. Replaces whatever the previous threshold played.
 Attachment
 Attachment (Control Point 1)
 Attachment Points
@@ -1484,6 +1492,7 @@ Bind a key for a particular splitscreen player.
 Bind a key.
 Bind all keys to their default values.
 Bind keys based on keyboard position instead of key name
+Bind the baked environment map array. Turn off for games whose shaders don't use it.
 BitBuf Error
 Bitfield describing which cascades to generate/use SST for. (OR'd 1UL<<cascadeIndex, default is 1UL<<2 only, i.e. just cascade 2)
 Bitfield of playerslots to listen to voice messages from when connected to SourceTV, default is none
@@ -3700,6 +3709,7 @@ CCitadel_Modifier_Deadpack_MaxHeat
 CCitadel_Modifier_Deadpack_MaxHeatVData
 CCitadel_Modifier_Deadpack_OverloadedLaunch
 CCitadel_Modifier_Deadpack_RocketSelfJump
+CCitadel_Modifier_Deadpack_ShootSound
 CCitadel_Modifier_Deadpack_UltimateGoingDown
 CCitadel_Modifier_DeathTax
 CCitadel_Modifier_DeathTaxTechAmp
@@ -3783,6 +3793,7 @@ CCitadel_Modifier_EtherealBullets_BulletBuff
 CCitadel_Modifier_EtherealBullets_Watcher
 CCitadel_Modifier_ExplosiveShots
 CCitadel_Modifier_ExplosiveShots::BulletEntityPair_t
+CCitadel_Modifier_ExpressShotIntrinsic
 CCitadel_Modifier_Extendable_HealthRegen
 CCitadel_Modifier_FamiliarHelper_InvisWatcher
 CCitadel_Modifier_FamiliarInfestOwnerWatcher
@@ -3852,6 +3863,7 @@ CCitadel_Modifier_Frank_PainAura
 CCitadel_Modifier_Frank_PainAuraVData
 CCitadel_Modifier_Frank_PainAura_Target
 CCitadel_Modifier_Frank_PainAura_TargetVData
+CCitadel_Modifier_Frank_ReviveCooldownBuff
 CCitadel_Modifier_Frank_Reviving
 CCitadel_Modifier_Frank_SelfZap
 CCitadel_Modifier_Frank_ShockFullyCharged
@@ -3941,6 +3953,8 @@ CCitadel_Modifier_Hero_Testing_Dummy_Stats
 CCitadel_Modifier_HideoutIntro
 CCitadel_Modifier_HideoutIntroExit
 CCitadel_Modifier_HideoutIntroVData
+CCitadel_Modifier_HideoutViewing
+CCitadel_Modifier_HideoutViewingVData
 CCitadel_Modifier_Hideout_Teleport
 CCitadel_Modifier_Hideout_TeleportVData
 CCitadel_Modifier_HoldingGoldenIdol
@@ -3997,6 +4011,7 @@ CCitadel_Modifier_Intrinsic_BaseVData
 CCitadel_Modifier_Invis
 CCitadel_Modifier_InvisFading
 CCitadel_Modifier_InvisVData
+CCitadel_Modifier_ItemChoice
 CCitadel_Modifier_ItemPickupAura
 CCitadel_Modifier_ItemPickupAuraTarget
 CCitadel_Modifier_ItemPickupAuraVData
@@ -4094,6 +4109,7 @@ CCitadel_Modifier_Muted
 CCitadel_Modifier_MutedVData
 CCitadel_Modifier_MysticReverbExplosion
 CCitadel_Modifier_MysticReverbExplosionVData
+CCitadel_Modifier_MysticReverbLifesteal
 CCitadel_Modifier_MysticReverb_Proc
 CCitadel_Modifier_MysticReverb_ProcVData
 CCitadel_Modifier_MysticShot
@@ -4216,6 +4232,7 @@ CCitadel_Modifier_Petrify
 CCitadel_Modifier_PetrifyVData
 CCitadel_Modifier_Pillar
 CCitadel_Modifier_PillarVData
+CCitadel_Modifier_PlayerChoice
 CCitadel_Modifier_PlayerDisconnected
 CCitadel_Modifier_PlayerPinged
 CCitadel_Modifier_PoisonJar_Debuff
@@ -4413,6 +4430,7 @@ CCitadel_Modifier_StaticCharge
 CCitadel_Modifier_StaticChargeVData
 CCitadel_Modifier_StickyBombAttached
 CCitadel_Modifier_StickyBombAttachedVData
+CCitadel_Modifier_StickyBombBonusDamage
 CCitadel_Modifier_StickyBombOnGround
 CCitadel_Modifier_StickyBombOnGroundVData
 CCitadel_Modifier_Stimpak_regen
@@ -4677,6 +4695,7 @@ CCitadel_Neutral_LightMeleeVData
 CCitadel_Neutral_SelfCastModifier
 CCitadel_Neutral_SelfCastModifierVData
 CCitadel_NewYears_Fireworks
+CCitadel_NewYears_FireworksVData
 CCitadel_Omnicharge_Pendant
 CCitadel_Pickup
 CCitadel_PickupItemSpawner
@@ -5045,6 +5064,7 @@ CFuncMover::OrientationUpdate_t
 CFuncMover::PathRebuildStrategy_t
 CFuncMover::TransitionToPathNodeAction_t
 CFuncMoverRouter
+CFuncMoverVData
 CFuncNavBlocker
 CFuncNavObstruction
 CFuncPlat
@@ -5284,6 +5304,7 @@ CITADEL_CM_HideoutMenuState
 CITADEL_CM_HideoutSpawn
 CITADEL_CM_HideoutStart
 CITADEL_CM_HideoutUpdateHeroReleaseVoteTally
+CITADEL_CM_HideoutViewingExit
 CITADEL_CM_HitMismatch
 CITADEL_CM_MapLine
 CITADEL_CM_MapPing
@@ -8302,6 +8323,8 @@ CapturePointTeamState_t
 CaptureSelectedBones
 Captures low-level data to replay path culling algorithm behavior in controlled unit test environment
 Captures the closest zipline node
+Carve depth for black in the stencil, 0-1 where 1 is down to the ground. Refill time is Depth x the trail lifetime.
+Carve every frame while the effect is emitting (burrows, beams, ground waves). Otherwise carves once at the start.
 Case%02d
 Cast Completed "hero_action" value
 Cast Fail "hero_action" value
@@ -8415,6 +8438,8 @@ ChoreoLookAtMode_t
 ChoreoLookAtSpeed_t
 ChoreoScriptedMoveTo_t
 ChoreoStrafeMode_t
+Choreography
+Christmas
 Circ
 Circle
 Citadel Ambient Particle Settings
@@ -8475,6 +8500,8 @@ CitadelEventEntityOverride_t
 CitadelEventIDToBodyGroupMapping_t
 CitadelEventMapOverrides_t
 CitadelEventPawnModifier_t
+CitadelFireworkCue_t
+CitadelFireworkParticle_t
 CitadelGafferSettingsVData_t
 CitadelGenericData_t
 CitadelHeroData_t
@@ -8493,7 +8520,6 @@ CitadelMusicCues_t
 CitadelMusicData
 CitadelMusicData_t
 CitadelMusicMsgType
-CitadelMusicSyncMode_t
 CitadelMuzzleSettings_t
 CitadelMuzzle_t
 CitadelParticipantAudio
@@ -8503,6 +8529,7 @@ CitadelPingWheelConcept_t
 CitadelPingWheelMessagesVDATA_t
 CitadelPositionHomingAbilityProjectileCreateInfo_t
 CitadelSceneSettings_t
+CitadelSnowCarverDef_t
 CitadelSpreadPerShotNormalization_t
 CitadelStatsDisplay_t
 CitadelStatsSpiritDisplay_t
@@ -8778,6 +8805,8 @@ Control Point for Model
 Control Point for Orientation Amount
 Control Points
 Control point
+Control point for the carve position
+Control point with the radius in x. -1 = none, use Radius.
 ControlPointReference_t
 Controls VTune's sampling.
 Controls if match metadata uploading is enabled. Mainly used as a kill switch if something goes wrong
@@ -8987,6 +9016,7 @@ DFLAG_EXPRESS_SHOT_BONUS_SHOT
 DFLAG_FORCEREDUCEARMOR_DMG
 DFLAG_FORCE_DEATH
 DFLAG_FORCE_PHYSICS_FORCE
+DFLAG_GUARANTEED_PROC
 DFLAG_HEAVY_MELEE
 DFLAG_IGNORE_DESTRUCTIBLE_PARTS
 DFLAG_IGNORE_RESISTANCES
@@ -9025,7 +9055,6 @@ DFLAG_SUPPRESS_SCREENSPACE_DAMAGE_FX
 DFLAG_TOO_FAR
 DFLAG_TOO_LOW
 DFLAG_TRIGGER_FLINCH
-DFLAG_VAMPIREBAT_LOVEBITEPROC
 DIALOG_ASKCONNECT
 DIALOG_ENTRY
 DIALOG_MENU
@@ -9628,7 +9657,6 @@ Don't receive chat messages from other SourceTV spectators
 Don't remove on touching tracked target
 Don't render shadows for mixed shadowmaps with no dynamics objects in view
 Don't show a status effect in the Important Box
-Don't show any effects at the apex of a juggled ball if it's less juggles than this
 Don't show deltas because it's being applied to an enemy. i.e. We don't want to show fire rate or movement slow on yourself.
 Don't skip more than N messages in a row when skipping in a demo file.
 Don't test validity of a lag comp restore, just do it.
@@ -9735,6 +9763,7 @@ Dropped Item Max Speed
 Dropped Item Max Up Speed
 Dropped Item Min Speed
 Dropped Item Min Up Speed
+Dropping a begun run shatters the ball: it explodes, the juggler may say Sorry, and a spawner-owned ball breaks into its model's break pieces and the spawner makes a new one. Balls without a spawner explode but stay whole.
 Dry/Wet
 DualHull
 Dummy Target heroID if non-specified
@@ -10344,6 +10373,7 @@ EIntraBurstCycleTime
 EInvalidDesc
 EItemCooldown
 EItemCultistSacrifice
+EItemDraftOptionType
 EItemDraftRerollUsed
 EItemDraftRerolls
 EItemEnhacementUsed
@@ -10591,6 +10621,7 @@ EMusicState_Brawl_RoundWon
 EMusicState_Count
 EMusicState_Hideout
 EMusicState_HideoutBuild
+EMusicState_HideoutFireplace
 EMusicState_HideoutRem
 EMusicState_HideoutSearch
 EMusicState_HideoutWait
@@ -10991,10 +11022,12 @@ EStinger_Koth_Expire
 EStinger_Koth_Lose
 EStinger_Koth_Win
 EStinger_MidBoss_Arrived
+EStinger_NyeCelebration
 EStinger_PlayerKillStreak_FirstBlood
 EStinger_RejuvinatorClaimed_Enemy
 EStinger_RejuvinatorClaimed_Friendly
 EStinger_RejuvinatorDescent
+EStinger_RejuvinatorDescent5s
 EStinger_RejuvinatorDescent6s
 EStinger_RejuvinatorExpired
 EStinger_Respawn
@@ -11019,9 +11052,6 @@ ESwingState_None
 ESwingState_StartupDelay
 ESwingState_Swinging
 ESwingState_t
-ESyncMode_None
-ESyncMode_RandomMarker
-ESyncMode_Resume
 ET1BossActivity
 ET2BossActivity
 ET3BossActions
@@ -11074,6 +11104,7 @@ EVENT_ENTITY_ATTR_TYPE_INT
 EVENT_ID_HALLOWEEN_2026
 EVENT_ID_NONE
 EVENT_ID_NYC_CATALOG
+EVENT_ID_XMAS_2026
 EViscousBowlingBallState_None
 EViscousBowlingBallState_Rolling
 EViscousBowlingBallState_TransformFromBall
@@ -11124,7 +11155,7 @@ EXPRESSION_TEXT
 EXPRESSION_URL
 EXR containing sky model limb darkening datasets
 EXR containing sky model solar datasets
-Each corrupted shop opening and restock lands a random number of seconds within +/- this of its scheduled time.
+Each shot picks one of these at random
 EaseIn
 EaseOut
 East
@@ -11167,7 +11198,6 @@ Emitter Index
 Emote
 Enable
 Enable / Disable Play Stat AbilityActivenessValue.
-Enable / Disable Play Stat CitadelHitMismatch.
 Enable / Disable Play Stat CitadelLaneMatchup.
 Enable / Disable Play Stat CitadelLaneSwap.
 Enable / Disable Play Stat CitadelLaneTrooperOrbs.
@@ -11449,6 +11479,7 @@ EventClientSceneSystemThreadStateChange_t
 EventClientSimulate_t
 EventEndTimestamp_t
 EventFrameBoundary_t
+EventGrantDefinition_AccountStat_t
 EventGrantDefinition_Action_t
 EventGrantDefinition_Item_t
 EventGrantDefinition_LootList_t
@@ -11511,12 +11542,16 @@ Experimental: Use Multithreaded implementation. 0: Use regular style. > 0 number
 Experimental: the ultimate charge follows a server-side NavSpace path to its target, and the client stops predicting it
 Expiration Time (seconds)
 Explode
+Explode the nearest hideout ball as if you'd dropped a run of <juggles>, without shattering it. Usage: citadel_hideout_ball_explode <juggles> [nodamage]
 ExplodeDamage
 ExplodeRadius
 Exploding
 Explosion
+Explosion pure damage by juggle count at a shattering drop, from Explosion Damage From Juggles on. Credited to the juggler and hits every hero in line of sight, juggler included. Evaluated clamped; 0 means no damage. Juggles Required To Begin Juggle Run decides when it explodes, and a radius of 0 means no explosion.
+Explosion radius by juggle count at the drop. Evaluated clamped.
 Explosion where you're looking, or at x y z, with a real explosion's physics force (unlike create_radius_damage).
 Explosions
+Explosions from runs shorter than this still play their effects and sound at their radius, but deal no damage and knock nobody back.
 Expo
 Exponential Falloff
 Extended time in seconds before mmqueue reservation expires.
@@ -12053,16 +12088,6 @@ Fired
 Fired once per shot at the launch position, alongside the tracer.
 Fired when the observable boolean is false, and killed when true.
 Fired when the observable boolean is true, and killed when false.
-FireworkIntervalMax
-FireworkIntervalMin
-FireworkParticle1
-FireworkParticle2
-FireworkParticle3
-FireworkParticle4
-FireworkParticle5
-FireworkParticle6
-FireworkParticle7
-FireworkParticle8
 Firing
 Firing Behavior
 Firing Behavior/+Reload
@@ -12300,6 +12325,7 @@ Frac * 5 Players to get how much extra buildup is added. Larger values make the 
 Fraction of an active movement slow that is also applied as additional air drag
 Fraction of the breaker's velocity added to break debris, only when the breaker is in contact (e.g. dashing through). Stacks with Break Debris Speed.
 Fraction of the dash travel speed kept when a parry cancels the dash, so the stop tapers off instead of snapping
+Fraction of the explosion damage dealt at the edge of the radius.
 Fraction of the pull distance covered (y) over normalized pull time (x)
 Fraction of the redirected comeback souls pool paid out to the two lowest net worth players each period
 Fraction of the target's horizontal velocity from when the pull landed that is handed back to them when the pull ends
@@ -12329,6 +12355,7 @@ From Player
 From Rotations
 From Velocity
 From World
+From this many juggles on, each apex may have the nearest other hero say Careful <juggler> after Careful Delay. The chance is Chance25 in the talker rules. 0 disables it.
 Frozen
 Full 3-Axis Rotation
 Full Density Blend Weight
@@ -12924,6 +12951,7 @@ HeroScalingStat_t
 HeroSelect
 HeroStatsDisplay_t
 HeroStatsUI_t
+Heroes whose collision box is within this fraction of the explosion radius take full damage. Beyond it damage eases down quadratically to Edge Damage Frac at the radius.
 Hex
 Hide POTG hud
 Hide always
@@ -12938,6 +12966,7 @@ HideSprite
 HideWorldLayer
 HideWorldLayerAndDestroyEntities
 Hideout
+Hideout only. When off the ball never starts a juggle run, so none of the minigame below applies.
 Hides Healthbars, Local Hero, HUD
 Hides the game UI
 Hides the overlay.
@@ -13143,6 +13172,7 @@ How long should the warning be up before it boots the user from the MM queue
 How long someone can be outside the circle before they are considered absent
 How long the debug draws stick around for, unless they're per-tick.
 How long the face to black should be for the teleports
+How long the fireworks go for
 How long the rise lasts.
 How long the shield effect lingers after having taken damage
 How long the slow penalty is for spamming duck is
@@ -13478,6 +13508,7 @@ If being placed flat, apply this yaw offset.
 If cheats are enabled, then you can noclip with the game paused (for doing screenshots, etc.).
 If checked, a single melee swing can only hit one of these. When several are in the swing, only the nearest is hit, so they cannot be cleaved together.
 If checked, enables perspective correction for spatialized sound sources. When perspective correction is enabled, instead of spatializing sounds from their world - space position relative to the listener, sounds are spatialized from their on - screen position relative to the user. This can improve perceived localization accuracy in 3D non - VR applications.
+If checked, fireworks launch at the exact times listed in Choreography and the show ends after the last cue. Otherwise a random show is generated from Random Particles.
 If checked, only player pawns can damage this. Use for props that exist purely to be interacted with, so NPCs and world damage can never consume them.
 If checked, this breakable will immediately die upon prop break.
 If checked, this breakble will stay after destroyed, rather than stop rendering. (useful for animating breakables that might want to stay in a final pose.
@@ -13493,6 +13524,7 @@ If enabled, fake the details to enable match signout to flow
 If enabled, heroes can be selected by multiple players
 If enabled, play of the game will happen
 If enabled, prints diagnostic information about the current fog volume
+If enabled, seasonal snow covers the map and falls. See also r_citadel_snow
 If enabled, show damage report
 If enabled, show purchase toasts for all item transactions, not just ones in your quickbuy queue
 If enabled, show quickbuy in the HUD
@@ -13672,6 +13704,7 @@ In test maps, use this as our initial spawn time
 In test maps, use this as our respawn time
 In the Air
 In-World Panel Settings
+In-world item panel layout and texture scale
 In-world texture resolution scale
 InAir
 InCirc
@@ -13891,6 +13924,7 @@ Is Angle
 Is Being Pushed by the Player
 Is Default
 Is considered a debuff if from an enemy
+Is the Christmas broker enabled?
 Is the brawl hero roster set to random
 Is the hero roster set to random
 Is the hint shown while on cooldown?
@@ -13970,6 +14004,11 @@ Joint
 Joint Info
 JointAxis_t
 JointMotion_t
+Juggle count that plays this particle.
+Juggle minigame: counts, popups, telegraph spin, shatter and VO.
+JuggleBallRenderAttr_t
+JuggleBallRenderFloat_t
+JuggleRaysThreshold_t
 Jump Helper
 Jump Phase
 JumpCorrectionMethod
@@ -14044,6 +14083,7 @@ Kills the player with generic damage
 Knee Twist Limits
 Knee Width (dB)
 Knee width (dB) 0 = hard knee
+Knockback speed by juggle count at the drop. Evaluated clamped. Every hero the blast damages, juggler and teammates included, is launched at this speed both upward and away from the blast.
 KnockdownLarge
 KnockdownMedium
 KnockdownPancake
@@ -14647,6 +14687,7 @@ MODIFIER_STATE_ALLOW_MELEE_WHEN_CHANNELING
 MODIFIER_STATE_ALLOW_RELOAD_WHEN_FULL
 MODIFIER_STATE_ALLOW_SLIDE_DASH_JUMP
 MODIFIER_STATE_ALL_ARMOR_DISABLED
+MODIFIER_STATE_ALT_FIRE_DISABLED
 MODIFIER_STATE_AMMO_CHANGES_DISABLED
 MODIFIER_STATE_ANIM_ON_GROUND
 MODIFIER_STATE_APPLY_VERTICAL_DRAG
@@ -14785,6 +14826,8 @@ MODIFIER_STATE_HIDEOUT_EDIT_MODE
 MODIFIER_STATE_HIDEOUT_GAME
 MODIFIER_STATE_HIDEOUT_INTRO
 MODIFIER_STATE_HIDEOUT_MAP
+MODIFIER_STATE_HIDEOUT_VIEWING
+MODIFIER_STATE_HIDEOUT_VIEWING_FIREPLACE
 MODIFIER_STATE_HIDEOUT_ZONE
 MODIFIER_STATE_HIDE_AMMO
 MODIFIER_STATE_HIDE_CROSSHAIR
@@ -14918,6 +14961,7 @@ MODIFIER_STATE_RICOCHET_ACTIVE
 MODIFIER_STATE_ROLLING_BALL
 MODIFIER_STATE_ROOT_IMMUNE
 MODIFIER_STATE_SCOPED
+MODIFIER_STATE_SCREEN_WHITEOUT
 MODIFIER_STATE_SELF_DESTRUCT
 MODIFIER_STATE_SHIV_FRENZIED
 MODIFIER_STATE_SHIV_RAGE_DRAIN_SUPPRESSED
@@ -15041,6 +15085,7 @@ MODIFIER_VALUE_BONUS_MAX_HEALTH_NO_SCALE
 MODIFIER_VALUE_BONUS_MELEE_RANGE
 MODIFIER_VALUE_BONUS_WEAPON_DAMAGE_CLOSE_RANGE_MAX_RANGE
 MODIFIER_VALUE_BOON_COUNT
+MODIFIER_VALUE_BREAKABLE_PROP_DROP_CHANCE_PERCENT
 MODIFIER_VALUE_BULLET_AND_MELEE_RESIST_REDUCTION
 MODIFIER_VALUE_BULLET_ARMOR_DAMAGE_RESIST
 MODIFIER_VALUE_BULLET_DAMAGE_INCREASE
@@ -15081,6 +15126,7 @@ MODIFIER_VALUE_CYCLE_TIME
 MODIFIER_VALUE_CYCLE_TIME_PERCENTAGE
 MODIFIER_VALUE_DEFERRED_DAMAGE_PERCENT
 MODIFIER_VALUE_DIMENSION_TYPE
+MODIFIER_VALUE_DISPLACEMENT_RESISTANCE
 MODIFIER_VALUE_DISPLAY_SPEED_CURRENT
 MODIFIER_VALUE_DISPLAY_SPEED_MAX
 MODIFIER_VALUE_DOORWAY_MINIMAP_RANGE
@@ -15166,6 +15212,7 @@ MODIFIER_VALUE_OVERRIDE_MELEE_MISS_SOUND
 MODIFIER_VALUE_PARRY_COOLDOWN_REDUCTION_FIXED
 MODIFIER_VALUE_PARRY_COOLDOWN_REDUCTION_PERCENT
 MODIFIER_VALUE_PARRY_FX_OVERRIDE
+MODIFIER_VALUE_PARRY_MAX_HOLD_TIME
 MODIFIER_VALUE_PARRY_PIERCE
 MODIFIER_VALUE_PARRY_STUN_TIME_BONUS
 MODIFIER_VALUE_PARTICLE_DESAT_OVERRIDE
@@ -15187,6 +15234,7 @@ MODIFIER_VALUE_RESPAWN_RAMP_TIME_REDUCTION_PERCENT
 MODIFIER_VALUE_RESPAWN_TIME_ADDITIVE
 MODIFIER_VALUE_RESPAWN_TIME_PERCENTAGE
 MODIFIER_VALUE_RUSH_MOVEMENT_TIME_SCALE_PERCENT
+MODIFIER_VALUE_SCREEN_WHITEOUT_REDUCTION_PERCENT
 MODIFIER_VALUE_SELFCAST_TARGET_OVERRIDE
 MODIFIER_VALUE_SLIDE_EFFECT_REPLACEMENT
 MODIFIER_VALUE_SPECTATING_SPEED_OVERRIDE
@@ -15217,6 +15265,7 @@ MODIFIER_VALUE_TECH_DAMAGE_TAKEN_INCREASE
 MODIFIER_VALUE_TECH_LIFESTEAL
 MODIFIER_VALUE_TECH_POWER
 MODIFIER_VALUE_TECH_POWER_PERCENT
+MODIFIER_VALUE_TECH_POWER_PER_WEAPON_DAMAGE
 MODIFIER_VALUE_TECH_RADIUS_ADDITIVE
 MODIFIER_VALUE_TECH_RADIUS_PERCENT
 MODIFIER_VALUE_TECH_RANGE_ADDITIVE
@@ -15379,8 +15428,11 @@ Matches
 Material
 Material Attribute Tag
 Material Group
+Material attributes applied on spawn and whenever a juggle run ends.
+Material attributes set on the ball when this threshold is hit. They stay until the next threshold or the run ends.
 Material group
 Material group (skin) to assign to use with the model.
+Material group applied on spawn and whenever a juggle run ends.
 MaterialCompiler
 MaterialGroup_t
 MaterialOverride_t
@@ -15477,6 +15529,7 @@ Max reverb gain amount for source-specific DSP.
 Max spread penalty you can incur from taking damage
 Max stretch (and 1/x compression) ratio a triangle-anchored decal may show relative to its shape at placement. 1 = rigid follow, <= 0 = unlimited.
 Max time between Move Forward presses to toggle auto-move
+Max time in seconds a parry can be held. Highest value wins, 0 = normal parry.
 Max time to attempt a reconnect after a crash.
 Max to fire upon SplitShot (-1 = use default)
 Max turn rate
@@ -15494,6 +15547,7 @@ MaxNPCCount
 MaxRagdollCount
 MaxRange
 MaxTimeout
+Maximum
 Maximum Count
 Maximum Digits Count
 Maximum Random Volume DB
@@ -15541,6 +15595,7 @@ Maximum slope on which the target will be placed.
 Maximum speed any ballistically moving object is allowed to attain per axis.
 Maximum speed used to determine speed boost when landing and trying to slide.
 Maximum think time in milliseconds, warning is printed if this is exceeded.
+Maximum time between firework shots
 Maximum time to spring to the target
 Maximum updates per second that the server will allow
 Maximum velocity for a drag scroll flick
@@ -15661,6 +15716,7 @@ Minimum speed boost to apply when landing and initiating a slide.
 Minimum speed of the spring.  Useful is the spring strength is low or the target is near.
 Minimum speed to trigger a boost when landing and trying to slide.
 Minimum stopping speed when on ground.
+Minimum time between firework shots
 Minimum time in seconds that must elapse before printing prediction error summary. 0 to disable.
 Minimum time that the mouse button must be down before a move is treated as a drag scroll
 Minimum time to have the spring active
@@ -15702,6 +15758,7 @@ Model Space Direction
 Model Space Position
 Model Space, Rotation Only
 Model Space, Translation Only
+Model material group to switch the ball to when this threshold is hit (e.g. glass). Empty = leave the material as it is.
 Model scale for leeches fresh out of the jar, waiting on the ground for an enemy
 Model to be displayed.
 Model to get the animation list from
@@ -16199,6 +16256,9 @@ Name of particle control point config to use for ambient effect (empty means use
 Name of particle control point config to use for preview particle effect (empty means use 'preview' config)
 Name of particle control point config to use for screen-space effect (empty means use 'preview' config)
 Name of particle control point config to use for status effect (empty means use 'preview' config)
+Name of particle control point config to use for the firework
+Name of particle control point config to use for this firework
+Name of particle control point config to use for this particle
 Name of the DSP effect / subgraph used.
 Name of the animation
 Name of the breakable to trigger breaking on when health reaches zero.
@@ -16522,14 +16582,20 @@ Objective Health Regen
 ObjectivesParams_t
 Observable
 ObservableRecv_m_bChanneling
+ObservableRecv_m_bFloating
 ObservableRecv_m_bGroundJumpAirDragPenalty
 ObservableRecv_m_bInCastDelay
+ObservableRecv_m_bIsInCatform
 ObservableRecv_m_bIsSliding
 ObservableRecv_m_bLeaping
 ObservableRecv_m_bNeedlesOut
 ObservableRecv_m_bToggleState
 ObservableRecv_m_eFlightState
 ObservableRecv_m_flAttackTriggeredTime
+ObservableRecv_m_flBeginReelHookTime
+ObservableRecv_m_flBombBonusHits
+ObservableRecv_m_flBombBonusKills
+ObservableRecv_m_flBulletShouldExpireTime
 ObservableRecv_m_flCooldownEnd
 ObservableRecv_m_flMovementControlActiveTime
 ObservableRecv_m_flParrySuccessEndTime
@@ -16551,6 +16617,7 @@ ObservableRecv_m_nCurrentRiposteState
 ObservableRecv_m_nFastFireEndTime
 ObservableRecv_m_nLevel
 ObservableRecv_m_nUpgradeInfo
+ObservableRecv_m_tActiveEndTime
 ObservableRecv_m_tDrainLifeStopTime
 ObservableRecv_m_tSlowStartTime
 ObservableRecv_m_tSlowStopTime
@@ -17128,7 +17195,9 @@ Optional initialization value for this node
 Optional model for the spawner itself. Leave empty to make the spawner invisible.
 Optional name of a send in your main mix graph.  When set this node's mix will be sent to the named track in your main mix graph.
 Optional one-off animation played when this takes damage without breaking. Ignored if the model has no sequence with this name, so it is safe to set on a shared base.
+Optional particle to launch at this cue
 Optional second key to check
+Optional targetname of the entity (e.g. a prop_dynamic) to animate at this cue; wildcards allowed
 Optional. Applied to the caster on cast for the ability's duration - use for a self-cost.
 Optional. Determines which ping snippet (and todo: PFX ) the comms entry will use.
 Optional. Friendly/enemy/neutral relative to the pinging player.
@@ -17160,6 +17229,7 @@ OrientationWarpMode_t
 OrientationWarpRootMotionSource_t
 OrientationWarpTargetOffsetMode_t
 Origin
+Original CP3 value for particle glows
 Oscillate
 Other
 Other hitgroups to destroy when this one is fully destroyed.  Useful for chaining destructibles like blowing up the lower arm when the upper arm dies.
@@ -17226,6 +17296,7 @@ Override Target Settings
 Override bulb radius for CSM
 Override default setting for HDR rendering. -1 default, 0 NoHdr, 1 Hdr, 2 Hdr 1010102 3 Hdr 111110
 Override height of shadow atlas texture
+Override material string/surface property when seasonal snow is on for footsteps on open-sky ground.
 Override maximum visible barn lights
 Override maximum visible envmaps
 Override the base Fov from the player
@@ -17805,6 +17876,7 @@ Parent detail layers automatically include the child layer
 Parent radius scale for distance calc
 Particle
 Particle Alpha & Alpha Reference
+Particle CP0: ball position. CP1 x: explosion radius. CP3 x: difficulty 0..1, y: number of juggles, z: explosion damage. CP4: juggle tier color.
 Particle Config
 Particle Normal Align
 Particle Object
@@ -17815,6 +17887,7 @@ Particle Tag
 Particle attaching to the caster on cast event
 Particle system to attach to the parent of the modifier
 Particle systems larger than this in every dimension skip culling to save CPU.  They will be drawn anyway.
+Particle systems that use this carver
 Particle that plays when spawned.
 Particle that's active in the pre-enabled window.
 Particle that's active while the capture point is enabled.
@@ -17960,11 +18033,13 @@ PerTickSettings_t
 Percent
 Percent Missing Regen
 Percent each corrupted penalty magnitude can roll above or below its authored value each match. Results round away from zero to whole numbers.
+Percent increase to the pickup drop chance of breakable props broken by the parent (30 = 1.3x)
 Percent of damage resisted when attacked by Enemy.
 Percent of incoming Bullet/Melee/Spirit Resist Reductions ignored (0-100)
 Percent of incoming Fire Rate reductions ignored (0-100)
 Percent of the target's Spirit Resist that my spirit damage ignores
 Percent of the victims max health the damage needs to be, for it to be dynamically emphasized.
+Percent reduction to knockback, knock-up and pull forces from enemies
 PercentMaxHealthDamage
 Percentage chance of showing the survey questions when entering matchmaking
 Percentage of health to be considered low health
@@ -18075,7 +18150,7 @@ Play a demo, report performance info, and then exit
 Play a note from a specified sampler
 Play a recorded demo file (.dem ).
 Play a sound at a specified volume.
-Play a sound each time we reach an apex above the Min Juggles Befor eDisplay value
+Play a sound each time we reach an apex from Juggles Required To Begin Juggle Run on
 Play a sound.
 Play back commands recorded via 'citadel_bot_record'
 Play demos in demo sequence.
@@ -18106,6 +18181,8 @@ Played to the teammates of the player who claimed the orb.
 Played when the channel ends with no full lock-on, so nothing is fired
 Played when the client hit the orb but it isn't confirmed by the server yet.
 Played when the server receives a hit on the orb but is waiting to fully claim it.
+Played where a begun run (at least Juggles Required To Begin Juggle Run) lands with an explosion that deals no damage (below Explosion Damage From Juggles). Particle CP0: ball position. CP3 x: difficulty 0..1, y: number of juggles.
+Played where the ball bounces off a player during a juggle run, to match the melee hit fx
 Player
 Player Cam buttons toggle the teammate view instead of showing it while held
 Player Cam switching button pressed
@@ -18220,6 +18297,7 @@ PostSpawnDirectionVariance
 PostSpawnInheritAngles
 PostSpawnSpeed
 Powerup Settings
+Praise and Careful lines come from the nearest other living hero within this distance of the juggler.
 Pre Evaluate Passthrough Transition Path
 Pre-delay (ms)
 PreDelayMS
@@ -18281,6 +18359,7 @@ Print ability MODIFIER_VALUE contributions recorded while the ability was untrai
 Print all anim graph parameters for the specified entity.\n\tArguments:   \t{entity_name} / {class_name} / {entity_index} / {no argument = pick what player is looking at}
 Print all entities that get touch callbacks. Each entity is printed only once.
 Print all response rules
+Print client spawn group and manifest counts. Pass 'loading' to list groups still loading.
 Print connection status
 Print current ping times to SDR points of presence, and selected route
 Print current shader quality setting
@@ -18317,6 +18396,7 @@ Print per-EModifierValue cache statistics sorted by query volume. Use modifier_c
 Print per-EStatsType cache statistics sorted by query volume. Use stat_cache_reset_stats to clear.
 Print per-ability active window transition counts and dwell times. Use citadel_ability_active_reset_stats to clear.
 Print procedural textures ( render targets, UAVs, atlases and other textures created by code ) in ascending in memory size order. Takes an optional substring as an argument.
+Print server spawn group and manifest counts. Pass 'loading' to list groups still loading.
 Print simple description of prediction copy fields for entindex
 Print something every time we predict a command
 Print spew related to server clock and ticking
@@ -18911,6 +18991,8 @@ Removes the given entity(s)\n\tArguments:   \t{entity_name} / {class_name} / {en
 Rename a param in AG2 graphs
 RenameNPC
 Render Steam Audio Probes even when probes are unselected.
+Render attribute read by the ball material's Dynamic Expressions, including the $ ($ROUGHNESS etc).
+Render attribute read by the ball material's Dynamic Expressions, including the $ ($TINT etc).
 Render blank instead of the game world
 Render cables into SST.
 Render debug overlays from server.
@@ -19150,6 +19232,7 @@ RopeShader
 Ropes
 Roster
 Rotate Through Forward
+Rotate the stencil by a random angle based on its position. If off the top of the stencil points along control point 0's forward.
 Rotates an entity by a specified # of degrees
 Rotation Error Range
 Rotation Limits
@@ -19518,6 +19601,7 @@ SUBCLASS_SCOPE_COUNT
 SUBCLASS_SCOPE_ECON_ITEMS
 SUBCLASS_SCOPE_MISC
 SUBCLASS_SCOPE_MODIFIERS
+SUBCLASS_SCOPE_MOVER
 SUBCLASS_SCOPE_NONE
 SUBCLASS_SCOPE_NPC_UNITS
 SUBCLASS_SCOPE_PRECIPITATION
@@ -19609,6 +19693,7 @@ Scale of force
 Scale of how much of the owner's currenty velocity to apply to the bullet (think Tribes discs)
 Scale of multi-bullet (shotgun) spread in Y-axis
 Scale of the text used for 3d display, but see also debug_font_{size,name}
+Scale on the control point radius. With no radius control point this is the radius in world units.
 Scale on the energy used to look up into the damage tables for physics impacts (including vehicle impacts).
 Scale the accuracy by this amount at distance
 Scale the crit Multiplier
@@ -19731,6 +19816,7 @@ SearchOnlyAnimEvents
 SearchOnlyGraphEvents
 SearchType
 Seasonal
+Seasonal snow ( WIP ). -1: as the server says ( citadel_seasonal_snow ), 0: force off, 1: force on
 Second
 Second Control point to set
 Second Curve
@@ -19739,6 +19825,7 @@ Secondary Clip Size
 Secondary Initial Clip (-1 means use clip size)
 Seconds a minimap travel destination marker stays after the hero lands there
 Seconds a rat lives after leaping out. 
+Seconds after a begun run is dropped before the juggler says sorry. {actor}_Ping_Sorry_JuggleDrop's cooldown limits how often. Negative disables it.
 Seconds after a bot sees you before it can react
 Seconds after a bullet stops updating before its tracer can be recycled for a new bullet. Should cover how long the tracer effect lingers after it stops emitting.
 Seconds after a parade float's box is broken before a new one appears on the float. Negative never respawns it.
@@ -19748,17 +19835,19 @@ Seconds after client connect during which extra frames are buffered to prevent n
 Seconds after landing or finishing an attack before the bot drill target returns to its start
 Seconds after the banner is planted before the sewer erupts and the auras switch on.
 Seconds after the pickup is collected before it comes back. Set to -1 for one and done.
+Seconds after the praise that the juggler may reply Thanks. The 25% roll is Chance25 on {actor}_Ping_Thank_You_JuggleReply.
+Seconds after the show starts to launch this firework
 Seconds before the victim can pick their knocked out candy back up
 Seconds between buildup applications to players inside the field.
 Seconds between consecutive overhead buff models on the same player, so buffs gained together play one after another instead of on top of each other.
 Seconds between drowning ticks
-Seconds between each additional corrupted item allowance after the shop opens. 0 disables restocking.
 Seconds between full frame embeddeds
 Seconds between sending your minimap targeting cursor position to teammates
 Seconds between spews of rats from the planted banner.
 Seconds between taps on one subject for them to chain into a double (triple...) ping.
 Seconds each stat line from a permanent buff pickup stays on screen.
 Seconds for a full meter to drain back to empty after a player leaves. The grace period before draining starts is the buildup modifier's own m_flBuildUpDecayDelay.
+Seconds for the blast to reach the edge of its radius. Each hero is hit after ( distance / radius ) of this, like a shockwave.
 Seconds from a barrage hit's FX to its damage, hit sound and hex landing
 Seconds from launch to impact. Drives the arc height.
 Seconds of match time before a parade float gets its first box. Until then it has none, and rides at its raised height. 0 gives it one as soon as it spawns.
@@ -19835,6 +19924,7 @@ Sends specified command to target bot under reticle
 Sends the hovered comms wheel option
 SensableByNPCHandle_t
 Sensitivity
+Separation distance between teammates that are warped to the same zipline (ex: round start).
 SeqCmd_Add
 SeqCmd_Blend
 SeqCmd_Copy
@@ -20267,6 +20357,7 @@ SetStatisticExpressionType_t
 SetSteeringMimicsEntity
 SetStyle
 SetSystemInertiaScale
+SetT
 SetTarget
 SetTarget1
 SetTarget2
@@ -20335,6 +20426,7 @@ Shader
 Shader Extra Data 1
 Shader Extra Data 2
 Shader depth bias applied to shadow receiver (Note this conflicts with renderstate depth bias, both now default to 0)
+Shader quality: 0 = low, 1 = medium, 2 = high (area lights, cubemaps on rough surfaces)
 Shadow Density
 Shadow Quality
 ShadowType_t
@@ -20511,7 +20603,6 @@ Show which entities are having their bones setup each frame.
 Show/hide the console.
 Show/hide the vis debug visualization
 ShowDelaySeconds
-ShowDurationSeconds
 ShowHint
 ShowInContextMenu
 ShowLogo
@@ -20590,6 +20681,8 @@ Sine
 Single
 Single Blend Time
 Single Frame
+Single float material attributes (roughness, scales, etc) set on the ball when this threshold is hit. They stay until the next threshold or the run ends.
+Single float material attributes applied on spawn and whenever a juggle run ends.
 SingleBlendTime
 SingleFrameSelection
 SinglePlayerSharedMemory001
@@ -20735,6 +20828,7 @@ Sound to play if this attack hits
 Sound to play if this attack misses
 Sound to play if we hit a target.
 Sound to play on the shooter when a bullet rolls a proc when fired.
+Sound to play on the target
 Sound to play when starting the hold
 Sound to play when starting the movement dash of this attack
 Sound to play when this attack activates
@@ -20813,7 +20907,6 @@ SourceTV host name
 SourceTV password for all clients of CSTV[0]
 SourceTV password for all clients of CSTV[1]. If empty, tv_password is used
 SourceTV password for relay proxies
-SourceTVExclusive
 SourceTVOnly
 SourceTV[instance 1] broadcast delay in seconds
 South
@@ -20931,8 +21024,10 @@ Sphere
 Spherical Harmonics A
 Spherical Harmonics B
 Spherical Harmonics C
+Spin (deg/s) at full randomness, about cross( next adjustment, up ), so the ball shows which way the next juggle will drift. Negative flips it, 0 disables.
 Spin Camera Controller that matches the modifier for client
 Spine IK Chain
+Spirit Power per point of Weapon Damage. Replaces the parent's Spirit Power when above 0. Highest value wins.
 Spirit Protection
 Spirit Range
 Spirit Slinger
@@ -20975,6 +21070,7 @@ Standard Deviation
 StandardLightingAttenuationStyle_t
 Start
 Start Bone
+Start Curve
 Start Cycle
 Start Cycle At
 Start Enabled
@@ -21081,6 +21177,7 @@ SteamAudioReverbSettings_t
 SteamNetSockets
 SteamUnifiedMessages
 Stencil
+Stencil texture. White = top of the snow, black = pressed down by Depth. Uses materials/dev/snow/snow_impact if empty.
 Step
 Step Height
 Step Height Max
@@ -21102,6 +21199,7 @@ Stomp_Left
 Stomp_Right
 Stop
 Stop At Goal
+Stop Curve
 Stop Feet at Goal
 Stop Highest
 Stop Lowest
@@ -21237,6 +21335,7 @@ TASKSTATUS_NEW
 TASKSTATUS_RUN_MOVE_AND_TASK
 TASKSTATUS_RUN_TASK
 TEMP: Save nav link connections to movable meshes?
+TEMP: Spews how the xmas 2026 page guesses the hero behind each event_progress from match history.
 TEMPLATE_CHOICE_COUNT_RANDOM
 TEMPLATE_CHOICE_COUNT_SEQUENTIAL
 TEMPLATE_CHOICE_WEIGHTED_RANDOM
@@ -21714,7 +21813,7 @@ The minimum height difference of the player origin from the ledge for this type 
 The minimum number of minutes a match needs to be in order to be considered valid for replay uploading
 The minimum pitch angle allowed on the camera.
 The minimum threshold value to exclude sounds.
-The more difficult we get, the higher the gravity. So if this is 0.25, gravity multiplier will be  1 + 1.5
+The more difficult we get, the more random the gravity after each apex. So if this is 0.5, gravity multiplier will be random[1..1.5] when at max difficulty
 The most we'll adjust your speed in the input direction when performing an air jump
 The move type to switch to.  Some move types will have weird behaviors when swapped to, ie: MOVETYPE_SYNC
 The name for the body (bone) that we're targeting.
@@ -21783,6 +21882,8 @@ The voxel route is resampled at this spacing before being scattered.
 The weight for this draft round to have a rare allocated to it.  The weights of all the draft rounds are used to generated the odds
 The weight for this draft round to have an enhanced allocated to it.  The weights of all the draft rounds are used to generated the odds
 The weights from the tip of the chain to the base. 0 is the effector/tip of the chain weight, N is the base of the chain.
+The xmas 2026 event_progress last revealed on the xmas 2026 page
+The xmas 2026 event_progress last shown in the hideout progress toast
 These are the unique aims of this hero.  If one is not specified, the "idle" aim will be used instead.
 These joints will maintain their offset relative to the camera joint.
 Thickness
@@ -21793,6 +21894,8 @@ This ability provides these types of ability target effects.
 This can be used to force the value of cl_predict for connected clients (only while they are connected).\n   -1 = let clients set cl_predict to anything\n    0 = force cl_predict to 0\n    1 = force cl_predict to 1
 This can be used to limit the value of cl_interp_ratio for connected clients (only while they are connected).
 This can be used to limit the value of cl_interp_ratio for connected clients (only while they are connected).\n
+This curve represents how quickly the mover goes from its current speed to its max speed. Either from a dead stop or a change in its max speed.
+This curve represents how quickly the mover goes from its current speed to stopped.
 This determines what happens when your incoming audio doesn't match the channel count for the track.  e.g. for a mono track, this is the rule for what happens to stereo audio
 This expression determines whether the tag should actually be applied to an asset
 This fixes bugs where pure calcdelta is used due to recipient changing but it doesn't pick up a field change where the value was changed back to same value as the from snapshot even though the destination fields change list does note the change. Set to 2 to spew any changes merged in by this fix.
@@ -22396,6 +22499,7 @@ Use the specified entity for animation debugging.
 Use this choice for the specified bodygroup
 Use this to tell Steam to relaunch the app right after existing
 Use to debug break on any soundevent that is started matching this name
+Use velocity instead of steering input for locomotion anims on low friction ground (heroes with skating anims). Moving backwards still uses steering input.
 UseChild1
 UseChild2
 UsePrevious
@@ -22692,6 +22796,7 @@ Value
 Value Type
 Value at end of cycle
 Value at start of cycle
+Value fed to the particle in CP3 for flashing.
 Value indicating if the model's up direction should be matched to the surface. Value should be in the [ 0, 1 ] range, where 0 means that the model up will be model (or object space) up and will ignore the surface direction, and 1 indicates that the model up will exactly match the surface normal.
 Value to evaluate when any of its dependent values change. The result is compared against each case.
 Value to set "hero_action" to set when casting. "hero_action_source" will be set to this ability's name
@@ -22736,6 +22841,7 @@ Vector Parameter
 Vector Type
 Vector2D
 Vector4D
+VectorColor()
 VectorExpressionType_t
 VectorFloatExpressionType_t
 VectorParameter
@@ -22886,8 +22992,6 @@ WHILE_MOVING
 WHITE
 WHITESPACE
 WIP Allow ball to transfer melee attacks.
-WIP Show fx when hitting apex/landing on floor.
-WIP Show juggle count on ball.
 WL_Chest
 WL_Count
 WL_Feet
@@ -23063,6 +23167,8 @@ When a page has no audio queue, this delay will be used before auto play advanci
 When a perf report is dumped at the end of the session, should it be detailed?
 When a players' team is in comeback state, apply this weighting scale to their "Good" bucket of items
 When a rare is rolled, restrict items to this tier.
+When a run hits one of these juggle counts, its particle plays on the ball and the previous one is killed immediately.
+When a run reaches this many juggles, the nearest watcher says Good Job (ping VO). 0 disables it.
 When a source has source-specific DSP, this can be used as an additional mix stage for the listener reverb amount.
 When a specific damage received can not be selected
 When an animgraph is reloaded, should the underlying system restore all params?
@@ -23980,6 +24086,7 @@ altcolor
 altcolorbrightness
 altpath
 always_perform_full_spatial_partition_update
+always_reevaluate_path
 ambient_generic
 ammobalancing_removable
 amount of bounce
@@ -24714,6 +24821,7 @@ citadel_abrams_fastcharge_lagcomp
 citadel_abrams_max_charge_unlag_players
 citadel_accolades_enabled
 citadel_accolades_in_metadata_per_player
+citadel_account_stat_modify
 citadel_action_refresh_interval
 citadel_activate_cps_for_team
 citadel_activate_window_for_pregame
@@ -24978,7 +25086,6 @@ citadel_camera_fade_other_near_opacity
 citadel_camera_fade_viewed_far_dist
 citadel_camera_fade_viewed_near_dist
 citadel_camera_fade_viewed_near_opacity
-citadel_camera_force_tunnel_alpha
 citadel_camera_fov
 citadel_camera_free_roam
 citadel_camera_hard_trace_radius
@@ -25063,6 +25170,7 @@ citadel_chat_fade_time_extension
 citadel_chat_typing_indicator_fade_time
 citadel_check_walk_on_skyclip
 citadel_chesspiece_entity
+citadel_christmas_broker_enabled
 citadel_cinematic_intro_duration_npc
 citadel_cinematic_intro_duration_player
 citadel_cinematic_intro_enabled
@@ -25122,11 +25230,6 @@ citadel_core_regen_pause_on_damage
 citadel_corner_boost_strength
 citadel_corrupted_item_bonus_variance_better
 citadel_corrupted_item_bonus_variance_worse
-citadel_corrupted_item_shop_enabled
-citadel_corrupted_item_shop_num_items
-citadel_corrupted_item_shop_restock_interval
-citadel_corrupted_item_shop_spawn_time_base
-citadel_corrupted_item_shop_spawn_time_variance
 citadel_corrupted_items_force_variance
 citadel_corrupted_penalty_seed
 citadel_corrupted_penalty_variance
@@ -25504,8 +25607,8 @@ citadel_hideout_accept_request
 citadel_hideout_ball
 citadel_hideout_ball_combat
 citadel_hideout_ball_debug
-citadel_hideout_ball_show_juggle_count
-citadel_hideout_ball_show_juggle_fx
+citadel_hideout_ball_explode
+citadel_hideout_ball_juggle_minigame
 citadel_hideout_button
 citadel_hideout_button_interact_distance
 citadel_hideout_camera_level_enter
@@ -25584,6 +25687,7 @@ citadel_idol_duration_until_decay
 citadel_idol_orbs_to_spawn
 citadel_idol_think_bias_interval
 citadel_in_world_item_panel_dpi
+citadel_in_world_item_panel_window_scale
 citadel_inactive_time_grace_period
 citadel_increase_replay_speed
 citadel_increment_killstreak
@@ -26072,7 +26176,7 @@ citadel_priority_token_fake_progress
 citadel_private_lobby_allow_no_players
 citadel_private_lobby_bot_difficulty
 citadel_private_lobby_cheats_enabled
-citadel_private_lobby_corrupted_item_shop_spawn_minutes
+citadel_private_lobby_christmas_broker_enabled
 citadel_private_lobby_duplicate_heroes_enabled
 citadel_private_lobby_is_publicly_visible
 citadel_private_lobby_randomize_lanes
@@ -26168,6 +26272,7 @@ citadel_sat_volume_desat_color
 citadel_sat_volume_outline_color
 citadel_sat_volume_sat_color
 citadel_scenepanel_use_intermediate_texture
+citadel_seasonal_snow
 citadel_seasonal_thanksgiving
 citadel_seasonal_thanksgiving_float_box_respawn_time
 citadel_seasonal_thanksgiving_float_first_box_match_time
@@ -26246,7 +26351,6 @@ citadel_show_hero_select_popup
 citadel_show_hero_vo_test_page
 citadel_show_hidden_public_builds
 citadel_show_localization_errors
-citadel_show_minimap_reveal_indicators
 citadel_show_modifier_history
 citadel_show_movespeed_on_hud
 citadel_show_movespeed_units
@@ -26284,6 +26388,7 @@ citadel_snd_dsp_obb
 citadel_snd_obb
 citadel_snd_opvar_set_obb
 citadel_snd_stack_field_obb
+citadel_snow_footstep_material_enable
 citadel_snowball_level_override
 citadel_soldier_entity
 citadel_solo_bot_match
@@ -26685,6 +26790,9 @@ citadel_weapon_shiv
 citadel_weapon_spread_debug
 citadel_wheel_bind_hold_time
 citadel_world_bullet_impacts_for_npcs
+citadel_xmas_2026_debug_heroes
+citadel_xmas_2026_progress_seen
+citadel_xmas_2026_progress_toasted
 citadel_zap_trigger
 citadel_zip_debug
 citadel_zipline_allow_direction_choice
@@ -26721,6 +26829,7 @@ citadel_zipline_rebuildpaths
 citadel_zipline_render_mode
 citadel_zipline_show_enemy_boosting
 citadel_zipline_show_lane_colors_for_spectators
+citadel_zipline_start_spacing
 citadel_zipline_targeting_dot
 citadel_zipline_velocity_debug
 citadel_zoomed_in_minimap
@@ -27124,6 +27233,7 @@ cl_soundscape_flush
 cl_soundscape_printdebuginfo
 cl_spawngroup_log
 cl_spawngroup_spewresources
+cl_spawngroup_stats
 cl_spewserializers
 cl_spewworldgroups
 cl_ss_origin
@@ -27586,6 +27696,7 @@ densityMapMin
 densityMax
 densityMin
 deploy_time
+deploying_ability
 depth
 depth comparison bias
 depth to increment candidate plane values per iteration to satisfy selection.
@@ -28968,6 +29079,8 @@ func_rot_button
 func_rotating
 func_rotator
 func_rotator_debug
+func_rotator_imgui_graph_seconds
+func_rotator_imgui_log_count
 func_rotator_run_parallel
 func_shatterglass
 func_spawn_blocker
@@ -29610,6 +29723,7 @@ interactExclude
 interactWith
 interact_distance
 interact_loc_string
+interact_particle
 interact_style
 interaction type
 interaction_distance
@@ -30381,7 +30495,9 @@ k_EMusicQueue_CorruptedItemShopAnnounce
 k_EMusicQueue_IdolAnnounce
 k_EMusicQueue_Invalid
 k_EMusicQueue_KothAnnounce
+k_EMusicQueue_NyeCelebration
 k_EMusicQueue_RejuvDrop
+k_EMusicQueue_RejuvDrop5s
 k_EMusicQueue_RejuvDrop6s
 k_EParamMode_AllowInMultipleContexts
 k_EParamMode_AllowInOneContext
@@ -30623,6 +30739,7 @@ k_eCitadelTeamObjective_Tier2_Lane4
 k_eCitadelTeamObjective_Titan
 k_eCitadelTeamObjective_TitanShieldGenerator_1
 k_eCitadelTeamObjective_TitanShieldGenerator_2
+k_eClaimSeasonalEvent
 k_eConnectAttemptReconnect
 k_eConnectReacquireTicket
 k_eCreatedParty
@@ -30648,6 +30765,7 @@ k_eFeatureBanReason_ReportedByOtherPlayers
 k_eFeatureBanReason_TooManyReportsSubmitted
 k_eFeatureBanReason_ToxicChat
 k_eFireEntityOutput
+k_eFireplaceViewing
 k_eFriendly
 k_eGCPlatform_Linux
 k_eGCPlatform_Mac
@@ -30907,6 +31025,7 @@ lb_enable_lights
 lb_enable_shadow_casting
 lb_enable_stationary_lights
 lb_enable_sunlight
+lb_envmap_baked_texture_array
 lb_low_quality_shader_fade_region_rescale
 lb_max_visible_barn_lights_override
 lb_max_visible_envmaps_override
@@ -31412,6 +31531,8 @@ m_BackgroundMaterialName
 m_BallApexParticle
 m_BallJumpSound
 m_BallLoopSound
+m_BallRenderAttributes
+m_BallRenderFloats
 m_BallScored
 m_BallSpawned
 m_BallTrailFx
@@ -32154,10 +32275,13 @@ m_ExplodeSlowParticle
 m_ExplodeSound
 m_ExplodingAllyModifier
 m_Explosion
+m_ExplosionDamageVsJuggles
 m_ExplosionEffect
 m_ExplosionFX
+m_ExplosionKnockbackVsJuggles
 m_ExplosionModifier
 m_ExplosionParticle
+m_ExplosionRadiusVsJuggles
 m_ExplosionSound
 m_ExplosionVictimParticle
 m_Exponent
@@ -32608,7 +32732,11 @@ m_JetpackingModifier
 m_JetpackingVTOLModifier
 m_JiggleBones
 m_JokerCardTrail
-m_JuggleRunEnded
+m_JuggleBallRenderAttributesReset
+m_JuggleBallRenderFloatsReset
+m_JuggleBodyBounceParticle
+m_JuggleRaysThresholds
+m_JuggleRunEndParticle
 m_JumpCeilingCheckDistance
 m_JumpParticle
 m_JumpPitch
@@ -32861,6 +32989,7 @@ m_MovementSpeedCurve
 m_MovingToAttachModifier
 m_MovingToAttachProjectileSpeedCurve
 m_MultiSwapEffect
+m_MusicCueOverrides
 m_MusicCues
 m_MusicStateAmber
 m_MusicStateData
@@ -33524,6 +33653,7 @@ m_RatSwarmParticle
 m_Rate
 m_RateMax
 m_RateMin
+m_RaysParticle
 m_ReactiveArmorModifier
 m_ReadyModifier
 m_ReadyParticle
@@ -33572,6 +33702,7 @@ m_RequireSearchableIntValue
 m_RequiredRuntimeType
 m_RequiredSpecialDependency
 m_RequirementNodeIDs
+m_ResetMaterialGroup
 m_ResistBuffModifier
 m_ResistBuffParticle
 m_ResistModifier
@@ -33600,6 +33731,7 @@ m_ReuseDelay
 m_RevealModifier
 m_ReverseLeechModifier
 m_ReverseOffsets
+m_ReviveCooldownBuffModifier
 m_RevivingModifier
 m_RicochetTracerParticle
 m_RidingZipLineModifier
@@ -33921,6 +34053,7 @@ m_StatusEffectParticle
 m_StatusImmuneModifier
 m_StealWatcherModifier
 m_SteeringSpeedCurve
+m_Stencil
 m_StimPakModifier
 m_StolenAbilityID
 m_StompAnnounceSound
@@ -34638,6 +34771,7 @@ m_bAlphaToCoverageEnable
 m_bAltCast
 m_bAlwaysBounceDamage
 m_bAlwaysFireBlockedOutputs
+m_bAlwaysReevaluateSpline
 m_bAlwaysSendToServers
 m_bAlwaysUseFallbackHinge
 m_bAnd
@@ -34646,12 +34780,14 @@ m_bAnglesSet
 m_bAnimEventsAndTagsOnMostWeightedOnly
 m_bAnimGraphAdditive
 m_bAnimGraphUpdateEnabled
+m_bAnimLocoRunning
 m_bAnimTimeChanged
 m_bAnimateAlpha
 m_bAnimateAlpha == false
 m_bAnimateCloth
 m_bAnimateDuringGameplayPause
 m_bAnimateInFPS
+m_bAnimateLowFrictionFromVelocity
 m_bAnimated
 m_bAnimatedEveryTick
 m_bAnimationDriven
@@ -34860,6 +34996,7 @@ m_bCheckDestIfClearForPlayer
 m_bCheckExposedToSky
 m_bCheckForExplosion
 m_bCheckPlayerFit
+m_bChristmasBrokerDisabledByLobby
 m_bClamp
 m_bClampDurationToSource
 m_bClampLowerRange
@@ -35018,6 +35155,7 @@ m_bDisableChildren
 m_bDisableClothGroundCollision
 m_bDisableDecelerationToStop
 m_bDisableDepthPrepass
+m_bDisableFirstSeek
 m_bDisableFreezeCloth
 m_bDisableHitGroupWhenDestroyed
 m_bDisableLowViolence
@@ -35292,6 +35430,7 @@ m_bFloodFillAttribute
 m_bFlying
 m_bFog
 m_bFogEnable
+m_bFollow
 m_bFollowConstraintsInitialized
 m_bFollowCursorDuringDebugSteps
 m_bFollowNamedValue
@@ -35807,6 +35946,8 @@ m_bIsWorldSpaceTarget
 m_bIsZeroDuration
 m_bIsZoomed
 m_bJetpackDisabledUntilGrounded
+m_bJuggleMinigame
+m_bJuggleRunActive
 m_bJumpSoundPlayed
 m_bJumped
 m_bKeepAnimgraphLockedPost
@@ -36264,6 +36405,7 @@ m_bRandom == true
 m_bRandomDecalRotation
 m_bRandomDecalRotation == true
 m_bRandomDistribution
+m_bRandomRotation
 m_bRandomize
 m_bRandomizeCycle
 m_bRandomizeOffsets
@@ -36351,6 +36493,7 @@ m_bRestartAfterRestore
 m_bRestoreInHierarchy
 m_bRestoring
 m_bRestrictMovement
+m_bResume
 m_bRetainInitialVelocity
 m_bReturnAbsoluteResult
 m_bReturnNegatedResult
@@ -36420,6 +36563,7 @@ m_bSearchWhenGoalChanges
 m_bSearchWhenMotionEnds
 m_bSecondBomb
 m_bSecondHit
+m_bSeekToRandomMarker
 m_bSelectedEffectsStarted
 m_bSelectionModeIsAltMode
 m_bSelfReference
@@ -36743,6 +36887,7 @@ m_bTransformIsWorldSpace
 m_bTransformNormals
 m_bTransformRadii
 m_bTransitionAnimgraphHasTicked
+m_bTransitionOrientationCorrectionPending
 m_bTranslate
 m_bTranslateX
 m_bTranslateY
@@ -36806,6 +36951,8 @@ m_bUseBulletSpeedScaleCurve
 m_bUseCameraOffsetsForCone
 m_bUseCasterFacing
 m_bUseCenterPusher
+m_bUseChoreography
+m_bUseChoreography == false
 m_bUseClientOverrideTint
 m_bUseClosestPointOnHitbox
 m_bUseConfig
@@ -37106,6 +37253,7 @@ m_cRenderColor
 m_cShardGenerator
 m_cTicksNoMovement
 m_calmSpeed
+m_camera
 m_cameraCancelledTransitionBacktoArcher
 m_cameraDemonCarbineShotFired
 m_cameraExplodedTransitionBackToArcher
@@ -38511,6 +38659,8 @@ m_flCaptureProgress
 m_flCaptureProgressFrac
 m_flCaptureSpeedPerPlayer
 m_flCaptureTime
+m_flCarefulDelay
+m_flCarefulMinGap
 m_flCarrierFrequency
 m_flCartSpeedFast
 m_flCastCompleteToAttackTime
@@ -39050,6 +39200,7 @@ m_flDrainScale
 m_flDrainTime
 m_flDrawDistance
 m_flDrawingLingerTime
+m_flDropApologyDelay
 m_flDropDownPenaltyCostBase
 m_flDropDownPenaltyCostScalar
 m_flDropDownRate
@@ -39182,6 +39333,9 @@ m_flExplodeRadius
 m_flExplodeTime
 m_flExplodeTimer
 m_flExplosionDamageScaleAtMaxRadius
+m_flExplosionEdgeDamageFrac
+m_flExplosionEdgeDelay
+m_flExplosionFullDamageRadiusFrac
 m_flExplosionHalfHeightMeters
 m_flExplosionRadius
 m_flExplosionRadius == 0
@@ -39657,6 +39811,7 @@ m_flHoldBombOffsetX
 m_flHoldBombOffsetY
 m_flHoldBombOffsetZ
 m_flHoldBreathTime
+m_flHoldExtensionTime
 m_flHoldJumpStartTime
 m_flHoldTime
 m_flHoldTimeMS
@@ -39814,6 +39969,7 @@ m_flIronSightsTime
 m_flJarLaunchUpSpeed
 m_flJointFriction
 m_flJokerWeight
+m_flJuggleTelegraphSpin
 m_flJuggleTimeAdd
 m_flJumpAirDrag
 m_flJumpAirSpeedMax
@@ -39982,6 +40138,7 @@ m_flLatchedYaw
 m_flLateJumpGraceWindow
 m_flLateReflections
 m_flLateSlideJumpWindow
+m_flLateralDamping
 m_flLateralInputSuppressEndTime
 m_flLateralMoveDuration
 m_flLateralSpeedGoingDown
@@ -40537,6 +40694,7 @@ m_flMoveSpeedMin
 m_flMoveSpeedPenaltyPerStack
 m_flMoveSpeedPerStack
 m_flMoveSpeedReductionPct
+m_flMoveToT
 m_flMoveTolerance_Meters
 m_flMoveTolerance_UnitTarget_Meters
 m_flMovementAcc
@@ -40826,6 +40984,7 @@ m_flPanelWidth
 m_flParentParticleScale
 m_flParentRadiusScale
 m_flParentReaction
+m_flParryActiveTime
 m_flParryCancelAirGlideDuration
 m_flParryCancelAirGlideStartTime
 m_flParryCancelAirGravityScale
@@ -41004,6 +41163,7 @@ m_flPostSpawnSpeed
 m_flPostSpeakDelay
 m_flPower
 m_flPowerupDropChance
+m_flPraiseThanksDelay
 m_flPreDelay
 m_flPreDelayMS
 m_flPreDelayMS0
@@ -41482,6 +41642,7 @@ m_flShapeRestorationTime
 m_flShardWidth
 m_flSharedDamage
 m_flSharpStartAngle
+m_flShatterRemoveDelay
 m_flShellSize
 m_flShieldActivateDelay
 m_flShieldHealth
@@ -41573,6 +41734,7 @@ m_flSlideMinSlopeMaxAccSpeed
 m_flSlideProbeForwardOffset
 m_flSlidingOnFlatStartTime
 m_flSlidingRecoilReduction
+m_flSlipperyAccelResistance
 m_flSlopeFacingAngleToActivate
 m_flSlopeScaledDepthBias
 m_flSlowDownStrength
@@ -42014,6 +42176,7 @@ m_flTimeToRunBackInstantly
 m_flTimeToStartScale
 m_flTimeToTrigger
 m_flTimeToWarnAboutGivingUp
+m_flTimeTransitionOrientationCorrectionStart
 m_flTimeValidEnemy
 m_flTimeValueSeconds
 m_flTimelineCallModeIconSize
@@ -42111,6 +42274,7 @@ m_flTransitionLightTime01
 m_flTransitionLightTime02
 m_flTransitionLightTime03
 m_flTransitionLightTime04
+m_flTransitionOrientationCorrectionTime
 m_flTransitionOutDuration
 m_flTransitionPenalty
 m_flTransitionSourcePathLocation
@@ -42320,6 +42484,7 @@ m_flWarningOffset
 m_flWarpStartTime
 m_flWarpTime
 m_flWatchForFloatValue
+m_flWatcherRadius
 m_flWaterLevel
 m_flWaterNextTraceTime
 m_flWaterToGroundMaxHeight
@@ -42645,12 +42810,12 @@ m_hDecalMaterial
 m_hDefaultController
 m_hDeformable
 m_hDeployedProjectile
+m_hDeployingAbility
 m_hDesiredMoveHeadingParameter
 m_hDestEntity
 m_hDoor1
 m_hDoorList
 m_hDoorModel
-m_hDoorwayAbility
 m_hDragSource
 m_hDropOffPlayer
 m_hDummy
@@ -42888,7 +43053,6 @@ m_hRemotePortalLink
 m_hRemoveActorList
 m_hRespawnParticle
 m_hRevengeTarget
-m_hRicochetModifier
 m_hRingEffect
 m_hRootEffect
 m_hRotationKeys
@@ -43957,6 +44121,7 @@ m_nAnimationScaleField
 m_nAnimationType
 m_nAnkleBoneIndex
 m_nAntitunnelGroupBits
+m_nApexCount
 m_nAppliedIndexOffset
 m_nAreaDst
 m_nAreaSrc
@@ -44165,6 +44330,7 @@ m_nCapsuleLightBehavior == PARTICLE_LIGHT_BEHAVIOR_ROPE || m_nCapsuleLightBehavi
 m_nCaptureProgressOwner
 m_nCapturerCount
 m_nCardNum
+m_nCarefulFromJuggles
 m_nCascadeRenderStaticObjects
 m_nCascades
 m_nCase
@@ -44487,6 +44653,7 @@ m_nExernalChoreoGraphCount
 m_nExpectedNumSequencesInSyncGroup
 m_nExplicitImageLayout
 m_nExplodeParticleIndex
+m_nExplosionDamageFromJuggles
 m_nExpression
 m_nExpression != SET_EXPRESSION_MODE
 m_nExpression != VECTOR_EXPRESSION_LERP
@@ -44790,6 +44957,8 @@ m_nItemQuality
 m_nItemRarity
 m_nIterVal
 m_nJiggleParent
+m_nJuggles
+m_nJugglesRequiredToBeginJuggleRun
 m_nJumpsThisSlideSession
 m_nJustifyHorizontal
 m_nJustifyVertical
@@ -44998,7 +45167,6 @@ m_nMinFactor_1
 m_nMinFactor_2
 m_nMinFactor_3
 m_nMinGPULevel
-m_nMinJugglesBeforeDisplay
 m_nMinMaxNumberHitGroupsToDestroyWhenGibbing
 m_nMinNearby
 m_nMinNote
@@ -45092,8 +45260,6 @@ m_nNumChildrenToEnable
 m_nNumComponents
 m_nNumContinuousShots
 m_nNumControlPoints
-m_nNumCorruptedItemShopSpawns
-m_nNumCorruptedItemsLimit
 m_nNumDelayVariations
 m_nNumDetonations
 m_nNumEnemyPlayers
@@ -45260,10 +45426,12 @@ m_nPosY
 m_nPoseTimeValueNodeIdx
 m_nPosition
 m_nPosition != PARTICLE_FLASHLIGHT
+m_nPositionControlPoint
 m_nPositionX
 m_nPositionY
 m_nPowerLevel
 m_nPowerupParticle
+m_nPraiseAtJuggles
 m_nPreClipSize
 m_nPreEnableFX
 m_nPreGameHeroID
@@ -45312,6 +45480,7 @@ m_nRTEnvCPComponent
 m_nRadiusCP
 m_nRadiusCPField
 m_nRadiusComponent
+m_nRadiusControlPoint
 m_nRadiusField
 m_nRadiusFieldOverride
 m_nRadiusParticle
@@ -45621,7 +45790,6 @@ m_nSurroundType
 m_nSwirlParticle
 m_nSwitchValueNodeIdx
 m_nSyncEventIdx
-m_nSyncMode
 m_nTagIndex
 m_nTailFrame
 m_nTakeDamageFlags
@@ -45658,6 +45826,7 @@ m_nTextureVParamsCP
 m_nTickActivated
 m_nTickBase
 m_nTickCount
+m_nTickDependenciesResolved
 m_nTickHidden
 m_nTickJumped
 m_nTickMovementRan
@@ -46413,6 +46582,8 @@ m_qRelativeOffset
 m_qSpawnOrientation
 m_qStartRot
 m_qStateAnglesBegin
+m_qTransitionOrientationCorrection
+m_qTransitionOrientationCorrectionApplied
 m_qTransitionSourceOrientation
 m_quantizer
 m_quat
@@ -46626,14 +46797,6 @@ m_sExternalGraphName
 m_sFacingModeUsePath
 m_sFacingReason
 m_sFailureSound
-m_sFireworkParticle1
-m_sFireworkParticle2
-m_sFireworkParticle3
-m_sFireworkParticle4
-m_sFireworkParticle5
-m_sFireworkParticle6
-m_sFireworkParticle7
-m_sFireworkParticle8
 m_sFixedSpawnGroupName
 m_sFlavorName
 m_sFootstepSound
@@ -47007,6 +47170,7 @@ m_stanceSourceConnection
 m_standardDeviations
 m_start
 m_startBoneMaskNodeIdx
+m_startCurve
 m_startCycle
 m_startIndex
 m_startSoundName
@@ -47041,6 +47205,7 @@ m_steamID
 m_stencilState
 m_stencilTestID
 m_stencilWriteID
+m_stopCurve
 m_stopDistanceRange
 m_stopTarget
 m_stopTime
@@ -47082,6 +47247,8 @@ m_strAmberTrooperPickupToDrop
 m_strAmbientLoopSound
 m_strAmbientLoopingLocalPlayerSound
 m_strAmbientZapSound
+m_strAnimationName
+m_strAnimationTarget
 m_strApplyLockonStack
 m_strApplyMaxLockonStack
 m_strApplySlowSound
@@ -47100,6 +47267,7 @@ m_strAttackBuffParticle
 m_strAttackHitSound
 m_strAttackMissSound
 m_strAttackerHitSound
+m_strAttribute
 m_strAuraEnterNPCSound
 m_strAuraEnterPlayerSound
 m_strAuraHitNPCSound
@@ -47461,6 +47629,7 @@ m_strIndividualStat
 m_strInitialImpactSound
 m_strInkShootSound
 m_strInteractLocString
+m_strInteractParticle
 m_strInventoryImage
 m_strInventoryModel
 m_strInventoryOverlayImage
@@ -47627,6 +47796,7 @@ m_strParentPathUniqueID
 m_strParticle
 m_strParticleEffect
 m_strParticleEffectConfig
+m_strParticleStartSound
 m_strParticleStatusEffect
 m_strParticleStatusEffectConfig
 m_strPassiveWeaponAttachmentSource
@@ -47719,6 +47889,7 @@ m_strSelectedSound
 m_strSelfMessageToken
 m_strSetValue
 m_strShaderOverride
+m_strShatterSound
 m_strShieldBreakEffect
 m_strShieldRefreshSound
 m_strShivOnlyActivateSound
@@ -47772,6 +47943,7 @@ m_strStartFlyingToTarget
 m_strStartHourSound
 m_strStartParry
 m_strStartSound
+m_strStartSoundEvent
 m_strStartTouchEventName
 m_strStartWithSpiritsSound
 m_strStartWithoutSpiritsSound
@@ -48322,6 +48494,7 @@ m_unStatID
 m_unSteamCacheVersion
 m_unTimestamp
 m_unTraceID
+m_unValue
 m_unVerticalAlign
 m_unpausingPlayerId
 m_untranslatedSchedule
@@ -48393,6 +48566,7 @@ m_vCenter
 m_vCentroid
 m_vClamp
 m_vClusterDirection
+m_vColor
 m_vColorBlend
 m_vColorMod
 m_vColorTint
@@ -48560,6 +48734,7 @@ m_vLookAt
 m_vLookDirection
 m_vLookTarget
 m_vLookTargetPosition
+m_vLowFrictionAnimVelocity
 m_vLsFallbackHingeAxis
 m_vMSRootMotionAnlyzerTarget
 m_vMainTarget
@@ -48617,6 +48792,7 @@ m_vOrigin
 m_vOriginLS
 m_vOriginalMaxs
 m_vOriginalMins
+m_vOriginalParticleColor
 m_vOriginalPosition
 m_vOriginalSpawnAngles
 m_vOriginalSpawnOrigin
@@ -48627,6 +48803,7 @@ m_vOuterMaxs
 m_vOuterMins
 m_vOutputMax
 m_vOutputMin
+m_vParticleColor
 m_vPathDirectionLS
 m_vPathingCoeffs
 m_vPathingDirection
@@ -48948,6 +49125,7 @@ m_vecCenter
 m_vecCharmLocation
 m_vecChatTextTriggers
 m_vecChoreoEntityFacings
+m_vecChoreography
 m_vecClawSwipeInfos
 m_vecClientAngles
 m_vecClientOrigin
@@ -49234,6 +49412,7 @@ m_vecPanelSpaceStressPositionA
 m_vecPanelSpaceStressPositionB
 m_vecPanelVertices
 m_vecParticipants
+m_vecParticles
 m_vecPathNodes
 m_vecPathSampleDistances
 m_vecPathSampleParameters
@@ -49300,6 +49479,7 @@ m_vecQueuedRemovals
 m_vecQuickbuyQueue
 m_vecQuickbuySellQueue
 m_vecRandomBodyGroup
+m_vecRandomParticles
 m_vecRandomSkin
 m_vecRankInfo
 m_vecRatParticles
@@ -51062,9 +51242,9 @@ path_accompany
 path_closest_point_debug
 path_corner
 path_corner_crash
+path_enable_high_resolution_debug_rendering
 path_end_distance_from_goal
 path_mover
-path_mover_enable_high_resolution_debug_rendering
 path_mover_entity_spawner
 path_mover_entity_spawner_debug
 path_mover_name
@@ -51545,7 +51725,6 @@ r_aoproxy_default_light_position_2
 r_aoproxy_default_light_position_3
 r_aoproxy_min_dist
 r_aoproxy_min_dist_box
-r_arealights
 r_aspectratio
 r_async_shader_compile_notify_frequency
 r_bloom_tent_filter_radius
@@ -51622,10 +51801,12 @@ r_citadel_selection_outline2_alpha
 r_citadel_selection_outline2_fade_pow
 r_citadel_selection_outline2_offset
 r_citadel_selection_outline2_width
+r_citadel_shader_quality
 r_citadel_shadow_caching
 r_citadel_shadow_caching_stats
 r_citadel_shadow_quality
 r_citadel_shadowdb
+r_citadel_snow
 r_citadel_ssao_quality
 r_citadel_sun_shadow_slope_scale_depth_bias
 r_citadel_upscaling
@@ -52199,6 +52380,7 @@ rr_thenany_score_slop
 rs_dump_stats
 rs_dump_stats - Dump resourcesystem stats.
 rt env control point component
+rtClaimableStartTime
 rtx_allow_blas_compact
 rtx_allow_blas_create
 rtx_dynamic_blas
@@ -52432,6 +52614,7 @@ scene%d
 scene_clientflex
 scene_name
 scene_owner
+scene_panel_passive_rotate_resume_delay
 scene_panel_rotate_drag
 scene_panel_rotate_frametime_multiplier
 scene_panel_rotate_grab_scale
@@ -52510,6 +52693,7 @@ scripts/explosion_types.vdata
 scripts/heroes.vdata
 scripts/misc.vdata
 scripts/modifiers.vdata
+scripts/mover.vdata
 scripts/nm_contact_audio_actions.vdata
 scripts/nm_contact_audio_types.vdata
 scripts/noise_presets.vdata
@@ -53637,7 +53821,6 @@ sv_phys_sound_disable_impact_sounds_under_hard_threshold
 sv_phys_stop_at_collision
 sv_phys_visualize_awake
 sv_play_stats_AbilityActivenessValue_enabled
-sv_play_stats_CitadelHitMismatch_enabled
 sv_play_stats_CitadelLaneMatchup_enabled
 sv_play_stats_CitadelLaneSwap_enabled
 sv_play_stats_CitadelLaneTrooperOrbs_enabled
@@ -53699,6 +53882,7 @@ sv_skip_update_animations
 sv_skyname
 sv_snapshot_unlimited
 sv_soundscape_printdebuginfo
+sv_spawngroup_stats
 sv_specaccelerate
 sv_specnoclip
 sv_specspeed
@@ -53994,6 +54178,7 @@ train
 transform input
 transform to offset positions from
 transition_anim
+transition_orientation_correction_time
 transition_time
 transitiontime
 transmit_always

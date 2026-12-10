@@ -13,14 +13,17 @@ enum EntitySubclassScope_t : uint32_t
 	// MPropertyFriendlyName = "NPCUnit"
 	// MEntitySubclassScopeFile = "scripts/npc_units.vdata"
 	SUBCLASS_SCOPE_NPC_UNITS = 3,
+	// MPropertyFriendlyName = "Mover"
+	// MEntitySubclassScopeFile = "scripts/mover.vdata"
+	SUBCLASS_SCOPE_MOVER = 4,
 	// MPropertyFriendlyName = "Abilities"
 	// MEntitySubclassScopeFile = "scripts/abilities.vdata"
-	SUBCLASS_SCOPE_ABILITIES = 4,
+	SUBCLASS_SCOPE_ABILITIES = 5,
 	// MPropertyFriendlyName = "ScaleFunctions"
 	// MEntitySubclassScopeFile = "scripts/scale_functions.vdata"
-	SUBCLASS_SCOPE_SCALE_FUNCTIONS = 5,
+	SUBCLASS_SCOPE_SCALE_FUNCTIONS = 6,
 	// MPropertyFriendlyName = "Econ Items"
 	// MEntitySubclassScopeFile = ""
-	SUBCLASS_SCOPE_ECON_ITEMS = 6,
-	SUBCLASS_SCOPE_COUNT = 7,
+	SUBCLASS_SCOPE_ECON_ITEMS = 7,
+	SUBCLASS_SCOPE_COUNT = 8,
 };

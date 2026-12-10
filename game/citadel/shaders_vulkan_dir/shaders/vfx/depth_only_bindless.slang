@@ -58,16 +58,16 @@ VS
 	[[layer_constant]] ExternalDescriptorSet g_globalLateBoundBindlessSet < Source(ExternalDescSet); Attribute("g_globalLateBoundBindlessSet"); >;
 	[[layer_constant]] StructuredBuffer g_instanceBuffer < Attribute("InstanceBuffer"); >;
 	[[layer_constant]] ExternalDescriptorSet g_lightBinnerGpuSet < Source(ExternalDescSet); Attribute("g_lightBinnerGpuSet"); >;
-	Texture2D g_tJitterMask < Channel(R, None(TextureJitterMask), Linear); OutputFormat(ATI1N); SrgbRead(false); >;
+	Texture2D g_tJitterMask < Channel(R, None(TextureJitterMask1), Linear); OutputFormat(ATI1N); SrgbRead(false); >;
 	[[layer_constant]] StructuredBuffer g_transformBuffer < Attribute("TransformBuffer"); >;
 	
 	// Vertex Animation
-	CreateInputTexture2D(TextureJitterMask, Linear, 8, "", "_mask", "Vertex Animation,90", Default4(1, 0, 0, 0));
+	CreateInputTexture2D(TextureJitterMask1, Linear, 8, "", "_mask", "Vertex Animation,90", Default4(1, 0, 0, 0));
 	bool g_bSynchronizeJitter1 < Default(1); UiType(CheckBox); UiGroup("Vertex Animation,90"); >;
-	bool g_bUseSecondaryUvForJitterMask < UiType(CheckBox); UiGroup("Vertex Animation,90"); >;
+	bool g_bUseSecondaryUvForJitterMask1 < UiType(CheckBox); UiGroup("Vertex Animation,90"); >;
 	float g_flJitterQuantizeDisplacement1 < UiType(Slider); UiGroup("Vertex Animation,90"); >;
 	float g_flJitterQuantizeTime1 < UiType(Slider); UiGroup("Vertex Animation,90"); >;
-	float3 g_vJitterExpression < Range3(-1024, -1024, -1024, 1024, 1024, 1024); UiType(VectorText); UiGroup("Vertex Animation,90"); >;
+	float3 g_vJitterExpression1 < Range3(-1024, -1024, -1024, 1024, 1024, 1024); UiType(VectorText); UiGroup("Vertex Animation,90"); >;
 	float g_flJitterSpeedA1 < Default(10); Range(0, 40); UiType(Slider); UiGroup("Vertex Animation,90 / Jitter Waves A,10"); >;
 	float3 g_vJitterAmplitudesXA1 < Default(4); Range3(0, 0, 0, 64, 64, 64); UiType(VectorText); UiGroup("Vertex Animation,90 / Jitter Waves A,10"); >;
 	float3 g_vJitterAmplitudesYA1 < Default2(0, 4); Range3(0, 0, 0, 64, 64, 64); UiType(VectorText); UiGroup("Vertex Animation,90 / Jitter Waves A,10"); >;
@@ -198,8 +198,8 @@ PS
 	
 	// Translucency
 	CreateInputTexture2D(TextureAltTranslucency1, Linear, 8, "", "_trans", "Translucency", Default4(1, 1, 1, 0));
-	bool g_bUseSecondaryUvForAltTranslucency < UiType(CheckBox); UiGroup("Translucency"); >;
-	bool g_bUseSecondaryUvForTranslucency < UiType(CheckBox); UiGroup("Translucency"); >;
+	bool g_bUseSecondaryUvForAltTranslucency1 < UiType(CheckBox); UiGroup("Translucency"); >;
+	bool g_bUseSecondaryUvForTranslucency1 < UiType(CheckBox); UiGroup("Translucency"); >;
 	float g_flTranslucentScrollQuantize0_1 < UiType(Slider); UiGroup("Translucency"); >;
 	float g_flTranslucentScrollQuantize1_1 < UiType(Slider); UiGroup("Translucency"); >;
 	int g_nTranslucencyBlendMode1 < Range(0, 2); Attribute("0=Multiply,1=Add,2=Subtract"); UiType(Slider); UiGroup("Translucency"); >;
@@ -248,36 +248,39 @@ PS
 	
 	void MainPs_inner()
 	{
-	    float _21709;
-	    do
+	    if (PerViewConstantBufferCitadel_t_1_m5.z > 0.0f)
 	    {
-	        bool _12885;
-	        if (PerViewConstantBufferCitadel_t_1_m3.w > 0.0f)
+	        float _21709;
+	        do
 	        {
-	            _12885 = true;
-	        }
-	        else
-	        {
-	            _12885 = PerViewConstantBufferCitadel_t_1_m4.w > 0.0f;
-	        }
-	        if (_12885)
-	        {
-	            float3 _8407 = PerViewConstantBufferCitadel_t_1_m4.xyz - PerViewConstantBufferCitadel_t_1_m3.xyz;
-	            float _15380 = saturate(dot(input_0.xyz - PerViewConstantBufferCitadel_t_1_m3.xyz, normalize(_8407)) / length(_8407));
-	            float _8523 = lerp(PerViewConstantBufferCitadel_t_1_m3.w, PerViewConstantBufferCitadel_t_1_m4.w, _15380);
-	            float _19396 = length(input_0.xyz - lerp(PerViewConstantBufferCitadel_t_1_m3.xyz, PerViewConstantBufferCitadel_t_1_m4.xyz, _15380.xxx));
-	            if (_19396 < _8523)
+	            bool _12885;
+	            if (PerViewConstantBufferCitadel_t_1_m3.w > 0.0f)
 	            {
-	                _21709 = lerp(PerViewConstantBufferCitadel_t_1_m5.y, 1.0f, pow((saturate((_19396 - _8523) / ((_8523 * PerViewConstantBufferCitadel_t_1_m5.x) - _8523)) * (-1.0f)) + 1.0f, 2.0f));
-	                break;
+	                _12885 = true;
 	            }
+	            else
+	            {
+	                _12885 = PerViewConstantBufferCitadel_t_1_m4.w > 0.0f;
+	            }
+	            if (_12885)
+	            {
+	                float3 _8407 = PerViewConstantBufferCitadel_t_1_m4.xyz - PerViewConstantBufferCitadel_t_1_m3.xyz;
+	                float _15380 = saturate(dot(input_0.xyz - PerViewConstantBufferCitadel_t_1_m3.xyz, normalize(_8407)) / length(_8407));
+	                float _8523 = lerp(PerViewConstantBufferCitadel_t_1_m3.w, PerViewConstantBufferCitadel_t_1_m4.w, _15380);
+	                float _19396 = length(input_0.xyz - lerp(PerViewConstantBufferCitadel_t_1_m3.xyz, PerViewConstantBufferCitadel_t_1_m4.xyz, _15380.xxx));
+	                if (_19396 < _8523)
+	                {
+	                    _21709 = lerp(PerViewConstantBufferCitadel_t_1_m5.y, 1.0f, pow((saturate((_19396 - _8523) / ((_8523 * PerViewConstantBufferCitadel_t_1_m5.x) - _8523)) * (-1.0f)) + 1.0f, 2.0f));
+	                    break;
+	                }
+	            }
+	            _21709 = 1.0f;
+	            break;
+	        } while(false);
+	        if (_21709 < frac(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t_1_m0].Load(int3(int3(int2(gl_FragCoord.xy) & PerViewConstantBufferCitadel_t_1_m1, 0).xy, 0)).x + PerViewConstantBufferCitadel_t_1_m2))
+	        {
+	            discard;
 	        }
-	        _21709 = 1.0f;
-	        break;
-	    } while(false);
-	    if (_21709 < frac(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t_1_m0].Load(int3(int3(int2(gl_FragCoord.xy) & PerViewConstantBufferCitadel_t_1_m1, 0).xy, 0)).x + PerViewConstantBufferCitadel_t_1_m2))
-	    {
-	        discard;
 	    }
 	    output_0 = 1.0f.xxxx;
 	}

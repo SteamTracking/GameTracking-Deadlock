@@ -6292,8 +6292,11 @@
 	citadel_hideout_ball = 
 	{
 		_class = "citadel_hideout_ball"
-		m_hModel = resource_name:"models/hideout/hideout_sandbox_ball.vmdl"
-		m_AmbientParticle = resource_name:"particles/hideout/hideout_sandbox_ball_fx.vpcf"
+		m_hModel = resource_name:"models/hideout/hideout_tree_ornament_ball.vmdl"
+		m_bJuggleMinigame = true
+		m_strShatterSound = soundevent:"Pottery.Break"
+		m_AmbientParticle = resource_name:"particles/hideout/hideout_sandbox_ball_fx_winter.vpcf"
+		m_vOriginalParticleColor = [ 1.0, 0.0, 0.0 ]
 		m_flModelScale = 3.0
 		m_flBallTouchRadius = 40.0
 		m_flForceMult = 10.0
@@ -6431,20 +6434,455 @@
 		}
 		m_BallApexParticle = resource_name:"particles/hideout/hideout_ball_juggle_increment.vpcf"
 		fl_MaxExtraGravityScale = 0.9
-		m_JuggleRunEnded = resource_name:"particles/hideout/hideout_ball_juggle_run_landing.vpcf"
-		m_nMinJugglesBeforeDisplay = 2
+		m_JuggleRunEndParticle = resource_name:"particles/hideout/hideout_ball_juggle_run_landing.vpcf"
+		m_ExplosionRadiusVsJuggles = 
+		{
+			m_spline = 
+			[
+				{
+					x = 0.0
+					y = 180.0
+					m_flSlopeIncoming = 0.0
+					m_flSlopeOutgoing = 0.0
+				},
+				{
+					x = 3.0
+					y = 180.0
+					m_flSlopeIncoming = 0.0
+					m_flSlopeOutgoing = 19.259
+				},
+				{
+					x = 30.0
+					y = 700.0
+					m_flSlopeIncoming = 19.259
+					m_flSlopeOutgoing = 0.0
+				},
+			]
+			m_tangents = 
+			[
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+			]
+			m_vDomainMins = [ 0.0, 0.0 ]
+			m_vDomainMaxs = [ 30.0, 700.0 ]
+		}
+		m_nExplosionDamageFromJuggles = 10
+		m_ExplosionDamageVsJuggles = 
+		{
+			m_spline = 
+			[
+				{
+					x = 0.0
+					y = 100.0
+					m_flSlopeIncoming = 0.0
+					m_flSlopeOutgoing = 0.0
+				},
+				{
+					x = 10.0
+					y = 100.0
+					m_flSlopeIncoming = 0.0
+					m_flSlopeOutgoing = 50.0
+				},
+				{
+					x = 20.0
+					y = 600.0
+					m_flSlopeIncoming = 50.0
+					m_flSlopeOutgoing = 939.9
+				},
+				{
+					x = 30.0
+					y = 9999.0
+					m_flSlopeIncoming = 939.9
+					m_flSlopeOutgoing = 0.0
+				},
+			]
+			m_tangents = 
+			[
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+			]
+			m_vDomainMins = [ 0.0, 0.0 ]
+			m_vDomainMaxs = [ 30.0, 9999.0 ]
+		}
+		m_flExplosionFullDamageRadiusFrac = 0.15
+		m_flExplosionEdgeDamageFrac = 0.2
+		m_ExplosionParticle = resource_name:"particles/hideout/hideout_ball_explode/hideout_ball_explode.vpcf"
+		m_ExplosionKnockbackVsJuggles = 
+		{
+			m_spline = 
+			[
+				{
+					x = 10.0
+					y = 450.0
+					m_flSlopeIncoming = 0.0
+					m_flSlopeOutgoing = 37.5
+				},
+				{
+					x = 30.0
+					y = 1200.0
+					m_flSlopeIncoming = 37.5
+					m_flSlopeOutgoing = 0.0
+				},
+			]
+			m_tangents = 
+			[
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+			]
+			m_vDomainMins = [ 0.0, 0.0 ]
+			m_vDomainMaxs = [ 30.0, 1200.0 ]
+		}
+		m_nJugglesRequiredToBeginJuggleRun = 3
 		m_strBallApexSound = soundevent:"HideoutBall.Arc"
+		m_JuggleRaysThresholds = 
+		[
+			{
+				m_nJuggles = 3
+				m_RaysParticle = resource_name:""
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 1.0, 0.812, 0.467 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.075, 0.039, 0.027 ]
+					},
+					{
+						m_strAttribute = "$COLOR3"
+					},
+				]
+				m_vParticleColor = [ 1.0, 0.816, 0.0 ]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 9.063
+					},
+				]
+			},
+			{
+				m_nJuggles = 6
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_tier_2.vpcf"
+				m_vParticleColor = [ 0.741, 0.333, 0.0 ]
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.867, 0.431, 0.259 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.239, 0.063, 0.0 ]
+					},
+				]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 6.0
+					},
+				]
+			},
+			{
+				m_nJuggles = 10
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.98, 0.224, 0.224 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.051, 0.0, 0.204 ]
+					},
+				]
+				m_vParticleColor = [ 1.0, 0.188, 0.188 ]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 4.0
+					},
+				]
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_soft_tier.vpcf"
+			},
+			{
+				m_nJuggles = 14
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.741, 0.267, 1.0 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.0, 0.0, 0.31 ]
+					},
+				]
+				m_vParticleColor = [ 0.824, 0.255, 1.0 ]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 5.0
+					},
+				]
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_soft_tier.vpcf"
+			},
+			{
+				m_nJuggles = 18
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.141, 0.486, 1.0 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.004, 0.0, 0.224 ]
+					},
+				]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 5.0
+					},
+				]
+				m_vParticleColor = [ 0.271, 0.745, 1.0 ]
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_soft_tier.vpcf"
+			},
+			{
+				m_nJuggles = 22
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.2, 0.2, 0.341 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.533, 0.098, 1.0 ]
+					},
+					{
+						m_strAttribute = "$COLOR3"
+						m_vColor = [ 0.761, 0.0, 0.816 ]
+					},
+				]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 1.0
+					},
+				]
+				m_vParticleColor = [ 0.549, 0.0, 1.0 ]
+				m_MaterialGroup = "veryshiny"
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_shiny_tier.vpcf"
+			},
+			{
+				m_nJuggles = 26
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.612, 0.718, 0.745 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.0, 0.11, 0.141 ]
+					},
+				]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 4.0
+					},
+				]
+				m_vParticleColor = [ 0.718, 0.965, 1.0 ]
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_soft_tier.vpcf"
+			},
+			{
+				m_nJuggles = 28
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.431, 0.643, 0.808 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.0, 0.055, 0.09 ]
+					},
+					{
+						m_strAttribute = "$COLOR3"
+						m_vColor = [ 0.439, 0.682, 1.0 ]
+					},
+				]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 1.0
+					},
+				]
+				m_vParticleColor = [ 1.0, 1.0, 1.0 ]
+				m_MaterialGroup = "shiny"
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_shiny_tier.vpcf"
+			},
+			{
+				m_nJuggles = 32
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 1.0, 0.773, 0.09 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.694, 0.0, 0.0 ]
+					},
+					{
+						m_strAttribute = "$COLOR3"
+						m_vColor = [ 0.431, 0.216, 0.0 ]
+					},
+				]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 1.0
+					},
+				]
+				m_vParticleColor = [ 1.0, 0.765, 0.0 ]
+				m_MaterialGroup = "veryshiny"
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_shiny_tier.vpcf"
+			},
+			{
+				m_nJuggles = 34
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.314, 1.0, 0.647 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.58, 0.0, 1.0 ]
+					},
+					{
+						m_strAttribute = "$COLOR3"
+						m_vColor = [ 0.0, 0.322, 0.42 ]
+					},
+				]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 5.0
+					},
+				]
+				m_vParticleColor = [ 0.596, 0.459, 1.0 ]
+				m_MaterialGroup = "veryshiny"
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_shiny_tier.vpcf"
+			},
+			{
+				m_nJuggles = 38
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.584, 0.851, 1.0 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+					},
+					{
+						m_strAttribute = "$COLOR3"
+					},
+				]
+				m_BallRenderFloats = 
+				[
+					{
+						m_flValue = 1.0
+						m_strAttribute = "$FLOAT1"
+					},
+				]
+				m_MaterialGroup = "glassy"
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_max_tier.vpcf"
+				m_vParticleColor = [ 0.784, 0.459, 1.0 ]
+			},
+		]
+		m_JuggleBallRenderAttributesReset = 
+		[
+			{
+				m_strAttribute = "$COLOR"
+				m_vColor = [ 0.902, 0.106, 0.106 ]
+			},
+			{
+				m_strAttribute = "$COLOR2"
+				m_vColor = [ 0.0, 0.039, 0.063 ]
+			},
+			{
+				m_strAttribute = "$COLOR3"
+				m_vColor = [ 1.0, 1.0, 1.0 ]
+			},
+		]
+		m_JuggleBallRenderFloatsReset = 
+		[
+			{
+				m_strAttribute = "$FLOAT1"
+				m_flValue = 9.063
+			},
+		]
+		m_ResetMaterialGroup = "soft"
 	}
 	citadel_basketball = 
 	{
 		_class = "citadel_hideout_ball"
 		m_hModel = resource_name:"models/props_gameplay/basketball/basketball.vmdl"
-		m_AmbientParticle = resource_name:"particles/hideout/hideout_sandbox_ball_fx.vpcf"
+		m_bJuggleMinigame = false
+		m_strShatterSound = soundevent:"Pottery.Break"
+		m_AmbientParticle = resource_name:"particles/hideout/hideout_sandbox_ball_fx_winter.vpcf"
+		m_vOriginalParticleColor = [ 1.0, 0.0, 0.0 ]
 		m_flModelScale = 3.0
 		m_flBallTouchRadius = 40.0
 		m_flForceMult = 6.0
 		m_flForceMultPlayer = 4.0
-		m_flForceMultBullet = 12.0
+		m_flForceMultBullet = 2.0
 		m_flDamagePositionOffset = 32.0
 		m_strKickSoundName = soundevent:"World.Basketball.Bounce"
 		m_ForceVSCameraPitch = 
@@ -6519,10 +6957,10 @@
 			m_vDomainMaxs = [ 89.0, 1.0 ]
 		}
 		m_flInheritPlayerSpeedMultiplier = 0.25
-		m_flMinPlayerLightMeleeForce = 600.0
+		m_flMinPlayerLightMeleeForce = 800.0
 		m_flMinPlayerHeavyMeleeForce = 2400.0
-		m_flMinPlayerBallTouchForce = 80.0
-		m_flPlayerLightMeleeChipAngle = 60.0
+		m_flMinPlayerBallTouchForce = 40.0
+		m_flPlayerLightMeleeChipAngle = 65.0
 		m_strGoalSoundName = soundevent:"Hideout.Ball.GoalScored"
 		m_ConsecutiveJugglesVsRandomness = 
 		{
@@ -6577,12 +7015,445 @@
 		}
 		m_BallApexParticle = resource_name:"particles/hideout/hideout_ball_juggle_increment.vpcf"
 		fl_MaxExtraGravityScale = 0.9
-		m_JuggleRunEnded = resource_name:"particles/hideout/hideout_ball_juggle_run_landing.vpcf"
-		m_nMinJugglesBeforeDisplay = 2
+		m_JuggleRunEndParticle = resource_name:"particles/hideout/hideout_ball_juggle_run_landing.vpcf"
+		m_ExplosionRadiusVsJuggles = 
+		{
+			m_spline = 
+			[
+				{
+					x = 0.0
+					y = 180.0
+					m_flSlopeIncoming = 0.0
+					m_flSlopeOutgoing = 0.0
+				},
+				{
+					x = 3.0
+					y = 180.0
+					m_flSlopeIncoming = 0.0
+					m_flSlopeOutgoing = 19.259
+				},
+				{
+					x = 30.0
+					y = 700.0
+					m_flSlopeIncoming = 19.259
+					m_flSlopeOutgoing = 0.0
+				},
+			]
+			m_tangents = 
+			[
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+			]
+			m_vDomainMins = [ 0.0, 0.0 ]
+			m_vDomainMaxs = [ 30.0, 700.0 ]
+		}
+		m_nExplosionDamageFromJuggles = 10
+		m_ExplosionDamageVsJuggles = 
+		{
+			m_spline = 
+			[
+				{
+					x = 0.0
+					y = 100.0
+					m_flSlopeIncoming = 0.0
+					m_flSlopeOutgoing = 0.0
+				},
+				{
+					x = 10.0
+					y = 100.0
+					m_flSlopeIncoming = 0.0
+					m_flSlopeOutgoing = 50.0
+				},
+				{
+					x = 20.0
+					y = 600.0
+					m_flSlopeIncoming = 50.0
+					m_flSlopeOutgoing = 939.9
+				},
+				{
+					x = 30.0
+					y = 9999.0
+					m_flSlopeIncoming = 939.9
+					m_flSlopeOutgoing = 0.0
+				},
+			]
+			m_tangents = 
+			[
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+			]
+			m_vDomainMins = [ 0.0, 0.0 ]
+			m_vDomainMaxs = [ 30.0, 9999.0 ]
+		}
+		m_flExplosionFullDamageRadiusFrac = 0.15
+		m_flExplosionEdgeDamageFrac = 0.2
+		m_ExplosionParticle = resource_name:"particles/hideout/hideout_ball_explode/hideout_ball_explode.vpcf"
+		m_ExplosionKnockbackVsJuggles = 
+		{
+			m_spline = 
+			[
+				{
+					x = 10.0
+					y = 450.0
+					m_flSlopeIncoming = 0.0
+					m_flSlopeOutgoing = 37.5
+				},
+				{
+					x = 30.0
+					y = 1200.0
+					m_flSlopeIncoming = 37.5
+					m_flSlopeOutgoing = 0.0
+				},
+			]
+			m_tangents = 
+			[
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+				{
+					m_nIncomingTangent = "CURVE_TANGENT_LINEAR"
+					m_nOutgoingTangent = "CURVE_TANGENT_LINEAR"
+				},
+			]
+			m_vDomainMins = [ 0.0, 0.0 ]
+			m_vDomainMaxs = [ 30.0, 1200.0 ]
+		}
+		m_nJugglesRequiredToBeginJuggleRun = 3
 		m_strBallApexSound = soundevent:"HideoutBall.Arc"
+		m_JuggleRaysThresholds = 
+		[
+			{
+				m_nJuggles = 3
+				m_RaysParticle = resource_name:""
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 1.0, 0.812, 0.467 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.075, 0.039, 0.027 ]
+					},
+					{
+						m_strAttribute = "$COLOR3"
+					},
+				]
+				m_vParticleColor = [ 1.0, 0.816, 0.0 ]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 9.063
+					},
+				]
+			},
+			{
+				m_nJuggles = 6
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_tier_2.vpcf"
+				m_vParticleColor = [ 0.741, 0.333, 0.0 ]
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.867, 0.431, 0.259 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.239, 0.063, 0.0 ]
+					},
+				]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 6.0
+					},
+				]
+			},
+			{
+				m_nJuggles = 10
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.98, 0.224, 0.224 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.051, 0.0, 0.204 ]
+					},
+				]
+				m_vParticleColor = [ 1.0, 0.188, 0.188 ]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 4.0
+					},
+				]
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_soft_tier.vpcf"
+			},
+			{
+				m_nJuggles = 14
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.741, 0.267, 1.0 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.0, 0.0, 0.31 ]
+					},
+				]
+				m_vParticleColor = [ 0.824, 0.255, 1.0 ]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 5.0
+					},
+				]
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_soft_tier.vpcf"
+			},
+			{
+				m_nJuggles = 18
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.141, 0.486, 1.0 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.004, 0.0, 0.224 ]
+					},
+				]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 5.0
+					},
+				]
+				m_vParticleColor = [ 0.271, 0.745, 1.0 ]
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_soft_tier.vpcf"
+			},
+			{
+				m_nJuggles = 22
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.2, 0.2, 0.341 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.533, 0.098, 1.0 ]
+					},
+					{
+						m_strAttribute = "$COLOR3"
+						m_vColor = [ 0.761, 0.0, 0.816 ]
+					},
+				]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 1.0
+					},
+				]
+				m_vParticleColor = [ 0.549, 0.0, 1.0 ]
+				m_MaterialGroup = "veryshiny"
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_shiny_tier.vpcf"
+			},
+			{
+				m_nJuggles = 26
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.612, 0.718, 0.745 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.0, 0.11, 0.141 ]
+					},
+				]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 4.0
+					},
+				]
+				m_vParticleColor = [ 0.718, 0.965, 1.0 ]
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_soft_tier.vpcf"
+			},
+			{
+				m_nJuggles = 28
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.431, 0.643, 0.808 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.0, 0.055, 0.09 ]
+					},
+					{
+						m_strAttribute = "$COLOR3"
+						m_vColor = [ 0.439, 0.682, 1.0 ]
+					},
+				]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 1.0
+					},
+				]
+				m_vParticleColor = [ 1.0, 1.0, 1.0 ]
+				m_MaterialGroup = "shiny"
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_shiny_tier.vpcf"
+			},
+			{
+				m_nJuggles = 32
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 1.0, 0.773, 0.09 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.694, 0.0, 0.0 ]
+					},
+					{
+						m_strAttribute = "$COLOR3"
+						m_vColor = [ 0.431, 0.216, 0.0 ]
+					},
+				]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 1.0
+					},
+				]
+				m_vParticleColor = [ 1.0, 0.765, 0.0 ]
+				m_MaterialGroup = "veryshiny"
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_shiny_tier.vpcf"
+			},
+			{
+				m_nJuggles = 34
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.314, 1.0, 0.647 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+						m_vColor = [ 0.58, 0.0, 1.0 ]
+					},
+					{
+						m_strAttribute = "$COLOR3"
+						m_vColor = [ 0.0, 0.322, 0.42 ]
+					},
+				]
+				m_BallRenderFloats = 
+				[
+					{
+						m_strAttribute = "$FLOAT1"
+						m_flValue = 5.0
+					},
+				]
+				m_vParticleColor = [ 0.596, 0.459, 1.0 ]
+				m_MaterialGroup = "veryshiny"
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_shiny_tier.vpcf"
+			},
+			{
+				m_nJuggles = 38
+				m_BallRenderAttributes = 
+				[
+					{
+						m_strAttribute = "$COLOR"
+						m_vColor = [ 0.584, 0.851, 1.0 ]
+					},
+					{
+						m_strAttribute = "$COLOR2"
+					},
+					{
+						m_strAttribute = "$COLOR3"
+					},
+				]
+				m_BallRenderFloats = 
+				[
+					{
+						m_flValue = 1.0
+						m_strAttribute = "$FLOAT1"
+					},
+				]
+				m_MaterialGroup = "glassy"
+				m_RaysParticle = resource_name:"particles/hideout/hideout_ball_minigame/hideout_ball_minigame_rays_max_tier.vpcf"
+				m_vParticleColor = [ 0.784, 0.459, 1.0 ]
+			},
+		]
+		m_JuggleBallRenderAttributesReset = 
+		[
+			{
+				m_strAttribute = "$COLOR"
+				m_vColor = [ 0.902, 0.106, 0.106 ]
+			},
+			{
+				m_strAttribute = "$COLOR2"
+				m_vColor = [ 0.0, 0.039, 0.063 ]
+			},
+			{
+				m_strAttribute = "$COLOR3"
+				m_vColor = [ 1.0, 1.0, 1.0 ]
+			},
+		]
+		m_JuggleBallRenderFloatsReset = 
+		[
+			{
+				m_strAttribute = "$FLOAT1"
+				m_flValue = 9.063
+			},
+		]
+		m_ResetMaterialGroup = "soft"
 		_base = "citadel_hideout_ball"
 		m_flVPhysicsForceMul = 650.0
 		m_strHeavyKickSoundName = soundevent:"World.Basketball.Bounce.Heavy.Melee"
+		m_flLateralDamping = 0.5
 	}
 	npc_nurse_leech = 
 	{

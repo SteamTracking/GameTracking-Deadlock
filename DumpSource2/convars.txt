@@ -1681,9 +1681,6 @@ citadel_camera_fade_viewed_near_dist 20 (min: 0, max: 300, clientdll archive rel
 citadel_camera_fade_viewed_near_opacity 0.4 (min: 0, max: 1, clientdll archive release)
 	While spectating or watching a replay, the opacity of viewed character when they are at citadel_camera_fade_near_dist
 
-citadel_camera_force_tunnel_alpha -1 (developmentonly clientdll cheat)
-	<no description>
-
 citadel_camera_fov 75 (min: 40, max: 170, developmentonly gamedll clientdll replicated)
 	The field of view angle of the camera.
 
@@ -1915,6 +1912,9 @@ citadel_chat_typing_indicator_fade_time 5 (developmentonly clientdll defensive)
 citadel_check_walk_on_skyclip true (gamedll clientdll replicated cheat)
 	<no description>
 
+citadel_christmas_broker_enabled false (gamedll clientdll replicated cheat)
+	Is the Christmas broker enabled?
+
 citadel_cinematic_intro_duration_npc 7.5 (gamedll cheat)
 	How long is the cinematic intro applied to npcs (shrine/patron)
 
@@ -2034,21 +2034,6 @@ citadel_corrupted_item_bonus_variance_better 15 (gamedll clientdll replicated ch
 
 citadel_corrupted_item_bonus_variance_worse 15 (gamedll clientdll replicated cheat)
 	Max percent a corrupted item's stat bonuses can roll below their authored values each match.
-
-citadel_corrupted_item_shop_enabled false (gamedll clientdll replicated cheat)
-	<no description>
-
-citadel_corrupted_item_shop_num_items 1 (gamedll clientdll replicated cheat)
-	<no description>
-
-citadel_corrupted_item_shop_restock_interval 900 (gamedll clientdll replicated cheat)
-	Seconds between each additional corrupted item allowance after the shop opens. 0 disables restocking.
-
-citadel_corrupted_item_shop_spawn_time_base 1800 (gamedll clientdll replicated cheat)
-	<no description>
-
-citadel_corrupted_item_shop_spawn_time_variance 120 (gamedll clientdll replicated cheat)
-	Each corrupted shop opening and restock lands a random number of seconds within +/- this of its scheduled time.
 
 citadel_corrupted_items_force_variance false (gamedll clientdll replicated cheat)
 	Apply the per-match corrupted item bonus and penalty variance in the sandbox and hideout too, where it is normally disabled.
@@ -2974,17 +2959,14 @@ citadel_hide_tutorial_after_brawl_wins 2 (developmentonly clientdll)
 citadel_hide_tutorial_after_normal_games 5 (developmentonly clientdll)
 	<no description>
 
-citadel_hideout_ball_combat 0 (developmentonly gamedll defensive)
+citadel_hideout_ball_combat 0 (developmentonly gamedll)
 	WIP Allow ball to transfer melee attacks.
 
 citadel_hideout_ball_debug 0 (gamedll cheat)
 	Show custom collision, ball kick impulses etc.
 
-citadel_hideout_ball_show_juggle_count 0 (developmentonly gamedll defensive)
-	WIP Show juggle count on ball.
-
-citadel_hideout_ball_show_juggle_fx 0 (developmentonly gamedll defensive)
-	WIP Show fx when hitting apex/landing on floor.
+citadel_hideout_ball_juggle_minigame 1 (developmentonly gamedll)
+	Juggle minigame: counts, popups, telegraph spin, shatter and VO.
 
 citadel_hideout_button_interact_distance 120 (developmentonly gamedll clientdll replicated defensive)
 	<no description>
@@ -3175,6 +3157,9 @@ citadel_idol_think_bias_interval 10 (gamedll cheat)
 citadel_in_world_item_panel_dpi 2 (developmentonly clientdll defensive)
 	In-world texture resolution scale
 
+citadel_in_world_item_panel_window_scale 2 (developmentonly clientdll defensive)
+	In-world item panel layout and texture scale
+
 citadel_inactive_time_grace_period 30 (developmentonly gamedll defensive)
 	How long a player needs to be inactive (i.e. not taking any meaningful actions) before we start putting that time towards their stored inactive time.
 
@@ -3220,7 +3205,7 @@ citadel_item_purchases_force_enhanced false (gamedll cheat)
 citadel_item_rejuvenator_label_offset 160 (clientdll cheat)
 	<no description>
 
-citadel_item_rejuvenator_label_scale 2 (clientdll cheat)
+citadel_item_rejuvenator_label_scale 3 (clientdll cheat)
 	<no description>
 
 citadel_item_sell_price_ratio 0.5 (developmentonly gamedll clientdll replicated)
@@ -3688,7 +3673,7 @@ citadel_new_player_flow_visible true (clientdll archive release)
 citadel_new_player_progress 0 (clientdll archive release)
 	Tracks the local settings for the new player progress so they can be synchronized with the GC for client authoratative progress
 
-citadel_new_years_fireworks_epoch_override 1767243600 (developmentonly gamedll clientdll replicated defensive)
+citadel_new_years_fireworks_epoch_override 1798779600 (developmentonly gamedll clientdll replicated defensive)
 	<no description>
 
 citadel_new_years_fireworks_force_start 0 (developmentonly gamedll clientdll replicated defensive)
@@ -4393,7 +4378,7 @@ citadel_private_lobby_bot_difficulty 0 (clientdll archive release)
 citadel_private_lobby_cheats_enabled false (clientdll archive release)
 	<no description>
 
-citadel_private_lobby_corrupted_item_shop_spawn_minutes 30 (clientdll archive release)
+citadel_private_lobby_christmas_broker_enabled true (clientdll archive release)
 	<no description>
 
 citadel_private_lobby_duplicate_heroes_enabled false (clientdll archive release)
@@ -4612,6 +4597,9 @@ citadel_sat_volume_sat_color [255, 255, 255, 255] (developmentonly gamedll clien
 citadel_scenepanel_use_intermediate_texture false (developmentonly clientdll)
 	<no description>
 
+citadel_seasonal_snow true (gamedll clientdll replicated release)
+	If enabled, seasonal snow covers the map and falls. See also r_citadel_snow
+
 citadel_seasonal_thanksgiving false (gamedll clientdll replicated release)
 	If enabled, the Thanksgiving parade floats spawn when the match starts
 
@@ -4813,9 +4801,6 @@ citadel_show_hidden_public_builds false (developmentonly clientdll archive)
 citadel_show_localization_errors false (developmentonly clientdll)
 	<no description>
 
-citadel_show_minimap_reveal_indicators false (developmentonly clientdll)
-	<no description>
-
 citadel_show_modifier_history false (developmentonly clientdll)
 	Turns on/off debug display of modifiers
 
@@ -4878,6 +4863,9 @@ citadel_slide_one_button_falling_max_lookahead_distance 150 (developmentonly gam
 
 citadel_slow_air_drag_penalty_scale 0.5 (gamedll clientdll replicated cheat)
 	Fraction of an active movement slow that is also applied as additional air drag
+
+citadel_snow_footstep_material_enable true (gamedll clientdll replicated cheat)
+	Override material string/surface property when seasonal snow is on for footsteps on open-sky ground.
 
 citadel_snowball_level_override -1 (gamedll cheat release client_can_execute)
 	Change the snowball level
@@ -5818,6 +5806,15 @@ citadel_wheel_bind_hold_time 0.3 (min: 0, max: 1, clientdll release)
 citadel_world_bullet_impacts_for_npcs false (developmentonly gamedll clientdll replicated defensive)
 	Turns on bullet impacts and decals on world from troopers and neutrals shooting
 
+citadel_xmas_2026_debug_heroes false (developmentonly clientdll)
+	TEMP: Spews how the xmas 2026 page guesses the hero behind each event_progress from match history.
+
+citadel_xmas_2026_progress_seen 0 (clientdll archive release)
+	The xmas 2026 event_progress last revealed on the xmas 2026 page
+
+citadel_xmas_2026_progress_toasted 0 (clientdll archive release)
+	The xmas 2026 event_progress last shown in the hideout progress toast
+
 citadel_zipline_allow_direction_choice true (developmentonly gamedll clientdll replicated defensive)
 	0: Chose direction based solely on camera angle. 1: Chose direction at the moment of attachment, using the player's movement direction.
 
@@ -5904,6 +5901,9 @@ citadel_zipline_show_enemy_boosting 1 (min: 0, max: 2, gamedll clientdll replica
 
 citadel_zipline_show_lane_colors_for_spectators false (developmentonly clientdll)
 	<no description>
+
+citadel_zipline_start_spacing 150 (developmentonly gamedll clientdll replicated defensive)
+	Separation distance between teammates that are warped to the same zipline (ex: round start).
 
 citadel_zipline_targeting_dot 0.95 (developmentonly gamedll clientdll replicated defensive)
 	<no description>
@@ -7522,6 +7522,12 @@ func_mover_run_parallel true (developmentonly gamedll defensive)
 func_rotator_debug false (developmentonly gamedll defensive)
 	<no description>
 
+func_rotator_imgui_graph_seconds 5 (developmentonly gamedll defensive)
+	<no description>
+
+func_rotator_imgui_log_count 30 (developmentonly gamedll defensive)
+	<no description>
+
 func_rotator_run_parallel true (developmentonly gamedll defensive)
 	<no description>
 
@@ -8310,6 +8316,9 @@ lb_enable_stationary_lights true (developmentonly cheat gameinfo_cannot_override
 
 lb_enable_sunlight true (developmentonly cheat menubar_item gameinfo_cannot_override)
 	SceneSystem/LightBinner/Enable Sunlight
+
+lb_envmap_baked_texture_array true (developmentonly gameinfo_cannot_override)
+	Bind the baked environment map array. Turn off for games whose shaders don't use it.
 
 lb_low_quality_shader_fade_region_rescale 0 (min: 0, max: 1, developmentonly)
 	For envmaps in low quality shader mode, how much of the fade region to scale the envmap box by.
@@ -10216,7 +10225,7 @@ password "" (archive dontrecord server_cannot_query snapshot_ignored)
 path_closest_point_debug false (developmentonly gamedll clientdll replicated)
 	<no description>
 
-path_mover_enable_high_resolution_debug_rendering false (developmentonly gamedll defensive)
+path_enable_high_resolution_debug_rendering false (developmentonly gamedll defensive)
 	<no description>
 
 path_mover_entity_spawner_debug false (developmentonly gamedll defensive)
@@ -10600,9 +10609,6 @@ r_aoproxy_min_dist 3 (developmentonly defensive)
 r_aoproxy_min_dist_box 1 (developmentonly defensive)
 	<no description>
 
-r_arealights true (developmentonly clientdll defensive)
-	<no description>
-
 r_aspectratio 0 (developmentonly defensive)
 	<no description>
 
@@ -10831,6 +10837,9 @@ r_citadel_selection_outline2_offset 0.3 (clientdll cheat gameinfo_cannot_overrid
 r_citadel_selection_outline2_width 4 (clientdll cheat gameinfo_cannot_override)
 	Selection Outline Width
 
+r_citadel_shader_quality 2 (min: 0, max: 2, developmentonly clientdll defensive)
+	Shader quality: 0 = low, 1 = medium, 2 = high (area lights, cubemaps on rough surfaces)
+
 r_citadel_shadow_caching true (developmentonly clientdll defensive)
 	<no description>
 
@@ -10839,6 +10848,9 @@ r_citadel_shadow_quality 1 (developmentonly clientdll defensive)
 
 r_citadel_shadowdb 2048 (developmentonly clientdll defensive)
 	<no description>
+
+r_citadel_snow -1 (developmentonly clientdll cheat gameinfo_cannot_override)
+	Seasonal snow ( WIP ). -1: as the server says ( citadel_seasonal_snow ), 0: force off, 1: force on
 
 r_citadel_ssao_quality 3 (developmentonly clientdll defensive)
 	<no description>
@@ -12261,6 +12273,9 @@ sc_visualize_sceneobjects_meshlets "SCENEOBJECT_MESHLET_VIS_NONE" (enum: ESceneO
 
 scene_clientflex true (developmentonly gamedll clientdll replicated defensive)
 	Do client side flex animation.
+
+scene_panel_passive_rotate_resume_delay 3 (developmentonly clientdll defensive)
+	<no description>
 
 scene_panel_rotate_drag 0.19 (developmentonly clientdll defensive)
 	<no description>
@@ -13863,9 +13878,6 @@ sv_phys_visualize_awake false (developmentonly gamedll defensive)
 
 sv_play_stats_AbilityActivenessValue_enabled true (gamedll release)
 	Enable / Disable Play Stat AbilityActivenessValue.
-
-sv_play_stats_CitadelHitMismatch_enabled false (gamedll release)
-	Enable / Disable Play Stat CitadelHitMismatch.
 
 sv_play_stats_CitadelLaneMatchup_enabled true (gamedll release)
 	Enable / Disable Play Stat CitadelLaneMatchup.

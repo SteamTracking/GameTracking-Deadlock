@@ -9,6 +9,7 @@ class CCitadelHideoutInteractableProp : public C_DynamicProp, public IHideoutInt
 	EHideoutButtonInteractStyle m_eInteractStyle;
 	EHideoutButtonAction m_eHideoutAction;
 	float32 m_flInteractDistance;
+	CUtlString m_strInteractParticle;
 	CUtlString m_strWorldPanelEntity;
 	CUtlString m_strOpacityCurveString;
 };

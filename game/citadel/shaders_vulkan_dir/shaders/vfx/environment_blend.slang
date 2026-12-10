@@ -29,8 +29,14 @@ FEATURES
 	Feature( F_UV_OVERLAY, 0..1, "Overlay" );
 	Feature( F_WORLD_OVERLAY, 0..2 (0="Off", 1="1 World Overlay", 2="2 World Overlays"), "Overlay" );
 	Feature( F_WORLD_OVERLAY_USE_OBJECT_SPACE, 0..1, "Overlay" );
+	Feature( F_SNOW_TRAILS, 0..1, "Snow Trails" );
 	FeatureRule( Requires( F_LAYER3_BIPLANAR, F_LAYER_COUNT==1 ), "Layer3 must be enabled." );
 	FeatureRule( Requires( F_WORLD_OVERLAY_USE_OBJECT_SPACE, F_WORLD_OVERLAY ), "Requires World Overlay" );
+	FeatureRule( Requires( F_SNOW_TRAILS, F_UV_OVERLAY ), "Snow Trails requires Overlay" );
+	FeatureRule( Allow1( F_SNOW_TRAILS, F_LAYER_COUNT ), "Not supported with Snow Trails" );
+	FeatureRule( Allow1( F_SNOW_TRAILS, F_LAYER1_BIPLANAR ), "Not supported with Snow Trails" );
+	FeatureRule( Allow1( F_SNOW_TRAILS, F_LAYER2_BIPLANAR ), "Not supported with Snow Trails" );
+	FeatureRule( Allow1( F_SNOW_TRAILS, F_WORLD_OVERLAY ), "Not supported with Snow Trails" );
 }
 
 COMMON
@@ -385,11 +391,17 @@ PS
 	StaticCombo( S_LAYER3_BIPLANAR, F_LAYER3_BIPLANAR );
 	StaticCombo( S_WORLD_OVERLAY, F_WORLD_OVERLAY );
 	StaticCombo( S_LAYER_COUNT, F_LAYER_COUNT );
+	StaticCombo( S_SNOW_TRAILS, F_SNOW_TRAILS );
 	StaticCombo( S_MODE_TOOLS_WIREFRAME, 0..1 );
 	StaticCombo( S_MODE_TOOLS_VIS, 0..1 );
 	StaticComboRule( Allow1( S_MODE_TOOLS_WIREFRAME, S_MODE_TOOLS_VIS ) );
 	StaticComboRule( Requires( S_LAYER3_BIPLANAR, S_LAYER_COUNT==1 ) );
 	StaticComboRule( Requires( S_WORLD_OVERLAY_USE_OBJECT_SPACE, S_WORLD_OVERLAY ) );
+	StaticComboRule( Requires( S_SNOW_TRAILS, S_UV_OVERLAY ) );
+	StaticComboRule( Allow1( S_SNOW_TRAILS, S_LAYER_COUNT ) );
+	StaticComboRule( Allow1( S_SNOW_TRAILS, S_LAYER1_BIPLANAR ) );
+	StaticComboRule( Allow1( S_SNOW_TRAILS, S_LAYER2_BIPLANAR ) );
+	StaticComboRule( Allow1( S_SNOW_TRAILS, S_WORLD_OVERLAY ) );
 	DynamicCombo( D_BAKED_LIGHTING_FROM_LIGHTMAP, 0..1 );
 	DynamicCombo( D_BAKED_LIGHTING_FROM_VERTEX_STREAM, 0..1 );
 	DynamicComboRule( Allow1( D_BAKED_LIGHTING_FROM_VERTEX_STREAM, D_BAKED_LIGHTING_FROM_LIGHTMAP ) );
@@ -551,7 +563,6 @@ PS
 	bool g_bModelTint2 < Default(1); UiType(CheckBox); UiGroup("Layer 2/Color"); >;
 	bool g_bRevealUseSecondaryUv2 < UiType(CheckBox); UiGroup("Layer 2/Reveal"); >;
 	float g_flBiPlanarTiling2 < Default(196); Range(0, 512); UiType(Slider); UiGroup("Layer 2/UV"); Expression(1/this); >;
-	float g_flBiPlanarTiling3 < Default(196); Range(0, 512); UiType(Slider); UiGroup("Layer 2/UV"); Expression(1/this); >;
 	float4 g_vRevealScaleRotationTranslation2 < Default(1); Range4(0.125, 0, -1, -1, 8, 360, 1, 1); UiType(VectorText); UiGroup("Layer 2/Reveal"); >;
 	float4 g_vScaleRotationTranslation2 < Default(1); Range4(0.125, 0, -1, -1, 8, 360, 1, 1); UiType(VectorText); UiGroup("Layer 2/UV"); >;
 	CreateInputTexture2D(TextureRevealOverlay, Linear, 8, "", "_blend", "Layer 2/Uv Reveal Overlay/1", Default4(0, 0, 0, 0));
@@ -582,6 +593,7 @@ PS
 	// Layer 3
 	bool g_bModelTint3 < Default(1); UiType(CheckBox); UiGroup("Layer 3/Color"); >;
 	bool g_bRevealUseSecondaryUv3 < UiType(CheckBox); UiGroup("Layer 3/Reveal"); >;
+	float g_flBiPlanarTiling3 < Default(196); Range(0, 512); UiType(Slider); UiGroup("Layer 3/UV"); Expression(1/this); >;
 	float4 g_vRevealScaleRotationTranslation3 < Default(1); Range4(0.125, 0, -1, -1, 8, 360, 1, 1); UiType(VectorText); UiGroup("Layer 3/Reveal"); >;
 	float4 g_vScaleRotationTranslation3 < Default(1); Range4(0.125, 0, -1, -1, 8, 360, 1, 1); UiType(VectorText); UiGroup("Layer 3/UV"); >;
 	bool g_bBorderEffects3 < UiType(CheckBox); UiGroup("Layer 3/Border Effects/1"); >;
@@ -619,6 +631,12 @@ PS
 	float g_flOverlayRoughnessStrength1 < UiType(Slider); UiGroup("Layer 1/Uv Overlay/13"); >;
 	int g_nOverlayTintMask1 < Range4(0, 0, 0, 0, 2, 2, 2, 2); UiOptions("0=Unmasked,1=Masked,2=Inverted"); UiType(Enum); UiGroup("Layer 1/Uv Overlay/20"); >;
 	int g_nWorldOverlayTintMask1 < Default(1); Range4(0, 0, 0, 0, 2, 2, 2, 2); UiOptions("0=Unmasked,1=Masked,2=Inverted"); UiType(Enum); UiGroup("Layer 1/World Overlay/20"); >;
+	
+	// Snow Trails
+	float g_flSnowTrailNormalStrength < Default(1); Range(0, 4); UiType(Slider); UiGroup("Snow Trails/10"); UiVisibility(F_SNOW_TRAILS); >;
+	
+	
+	// Variant parameters
 	
 	// SPIR-V reflection failed for backend HLSL:
 	// cbuffer ID 5618 (name: _Globals_), member index 7 (name: g_mTextureColorTint1) cannot be expressed with either HLSL packing layout or packoffset.
@@ -1039,11 +1057,32 @@ PS
 	StringAttribute(MaterialLayerRefType, environment_layer);
 	StringAttribute(MaterialLayerRefFileEnding, _layer);
 	
+	#if (S_LAYER1_BIPLANAR == 1)
+		IntAttribute(MaterialLayerCount, 3);
+	#endif
+	#if (S_SNOW_TRAILS == 1)
+		IntAttribute(MaterialLayerCount, 2);
+	#endif
 	#if (S_LAYER_COUNT == 1)
 		IntAttribute(MaterialLayerCount, 3);
 	#endif
 	#if (S_LAYER_COUNT == 0)
 		IntAttribute(MaterialLayerCount, 2);
+	#endif
+	#if (S_SNOW_TRAILS == 0)
+		IntAttribute(MaterialLayerCount, 3);
+	#endif
+	#if (S_UV_OVERLAY == 0)
+		IntAttribute(MaterialLayerCount, 3);
+	#endif
+	#if (S_LAYER2_BIPLANAR == 1)
+		IntAttribute(MaterialLayerCount, 3);
+	#endif
+	#if (S_WORLD_OVERLAY_USE_OBJECT_SPACE == 1)
+		IntAttribute(MaterialLayerCount, 3);
+	#endif
+	#if (S_LAYER3_BIPLANAR == 1)
+		IntAttribute(MaterialLayerCount, 3);
 	#endif
 }
 
@@ -1057,11 +1096,18 @@ RTX
 	StaticCombo( S_LAYER3_BIPLANAR, F_LAYER3_BIPLANAR );
 	StaticCombo( S_WORLD_OVERLAY, F_WORLD_OVERLAY );
 	StaticCombo( S_LAYER_COUNT, F_LAYER_COUNT );
+	StaticCombo( S_SNOW_TRAILS, F_SNOW_TRAILS );
 	StaticComboRule( Allow0( S_WORLD_OVERLAY, S_LAYER1_BIPLANAR, S_LAYER2_BIPLANAR, S_LAYER3_BIPLANAR ) );
 	StaticComboRule( Allow0( S_UV_OVERLAY ) );
+	StaticComboRule( Allow0( S_SNOW_TRAILS ) );
 	StaticComboRule( Allow0( S_MODE_TOOLS_WIREFRAME ) );
 	StaticComboRule( Requires( S_LAYER3_BIPLANAR, S_LAYER_COUNT==1 ) );
 	StaticComboRule( Requires( S_WORLD_OVERLAY_USE_OBJECT_SPACE, S_WORLD_OVERLAY ) );
+	StaticComboRule( Requires( S_SNOW_TRAILS, S_UV_OVERLAY ) );
+	StaticComboRule( Allow1( S_SNOW_TRAILS, S_LAYER_COUNT ) );
+	StaticComboRule( Allow1( S_SNOW_TRAILS, S_LAYER1_BIPLANAR ) );
+	StaticComboRule( Allow1( S_SNOW_TRAILS, S_LAYER2_BIPLANAR ) );
+	StaticComboRule( Allow1( S_SNOW_TRAILS, S_WORLD_OVERLAY ) );
 	DynamicCombo( D_COMPRESSED_NORMALS_AND_TANGENTS, 0..1 );
 	DynamicCombo( D_CS_VERTEX_ANIMATION, 0..1 );
 	DynamicCombo( D_BAKED_LIGHTING_FROM_LIGHTMAP, 0..1 );

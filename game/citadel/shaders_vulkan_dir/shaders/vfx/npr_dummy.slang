@@ -72,8 +72,6 @@ VS
 	float g_flRimLightStrength < Default(0.75); Range(0, 3); UiType(Slider); UiGroup("Rim Lighting,30/4"); >;
 	float2 g_vRimLightUpRamp < Default2(0, 1); Range2(-1, -1, 1, 1); UiType(VectorText); UiGroup("Rim Lighting,30/5"); >;
 	bool g_bRimLightingDepthOcclusion < Default(1); UiType(CheckBox); UiGroup("Rim Lighting,30/10"); >;
-	float g_flRimOcclusionDepthToleranceMin < Default(1); Range(0.5, 10); UiType(Slider); UiGroup("Rim Lighting,30/11"); >;
-	float g_flRimOcclusionDepthToleranceRange < Default(2); Range(0.5, 10); UiType(Slider); UiGroup("Rim Lighting,30/11"); >;
 	float g_flRimOcclusionSampleDistance < Default(1); Range(0.5, 10); UiType(Slider); UiGroup("Rim Lighting,30/11"); >;
 	
 	// Source 2 Viewer - https://valveresourceformat.github.io
@@ -172,8 +170,6 @@ v1 = 2*(1-v0);
 	Float2Attribute(g_vNPRRimLightUpRamp, float2(min(g_vRimLightUpRamp.x,g_vRimLightUpRamp.y),max(g_vRimLightUpRamp.x,g_vRimLightUpRamp.y)));
 	BoolAttribute(g_bNPRRimLightingDepthOcclusion, g_bRimLightingDepthOcclusion);
 	FloatAttribute(g_flNPRRimOcclusionSampleDistance, g_flRimOcclusionSampleDistance);
-	FloatAttribute(g_flNPRRimOcclusionDepthToleranceMin, g_flRimOcclusionDepthToleranceMin);
-	FloatAttribute(g_flNPRRimOcclusionDepthToleranceRange, g_flRimOcclusionDepthToleranceRange);
 	BoolAttribute(ForwardLayerOnly, true);
 	
 }

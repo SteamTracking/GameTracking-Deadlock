@@ -516,15 +516,17 @@ PS
 	        _9982 = mix(_Globals_.g_vRefractNoiseAmounts.x, _Globals_.g_vRefractNoiseAmounts.y, _3818);
 	        _22532 = mix(_Globals_.g_vRefractBlurAmounts.x, _Globals_.g_vRefractBlurAmounts.y, _3818);
 	    }
-	    vec2 _22263;
-	    vec2 _21981 = (gl_FragCoord.xy - PerViewConstantBuffer_t._m2.xy).xy * PerViewConstantBuffer_t._m3.xy;
+	    vec2 _19931;
+	    vec2 _23213;
+	    vec2 _21981 = (gl_FragCoord.xy - PerViewConstantBuffer_t._m1.xy).xy * PerViewConstantBuffer_t._m3.xy;
 	    vec2 _20121 = (_21981.xy + ((((texelFetch(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m1], ivec3(ivec2(uvec2(gl_FragCoord.xy).xy & uvec2(PerViewConstantBufferCitadel_t._m5)), 0).xy, 0).xyz * 2.0) - vec3(1.0)).xy * _22532) * _9982)).xy;
 	    vec4 _9680;
 	    do
 	    {
 	        vec2 _22914 = saturate(_20121);
-	        _22263 = PerViewConstantBuffer_t._m1.xy;
-	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_22914 * _22263).xy, 0.0).x == 0.0)
+	        _23213 = PerViewConstantBuffer_t._m2.xy;
+	        _19931 = PerViewConstantBuffer_t._m4.xy;
+	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (((_22914 * _23213) + PerViewConstantBuffer_t._m1.xy) * _19931).xy, 0.0).x == 0.0)
 	        {
 	            _9680 = vec4(0.0);
 	            break;
@@ -535,97 +537,97 @@ PS
 	    vec4 _12176;
 	    do
 	    {
-	        vec2 _11492 = saturate(_20121 + (vec2(-0.087600000202655792236328125, 0.970300018787384033203125) * _22532));
-	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11492 * _22263).xy, 0.0).x == 0.0)
+	        vec2 _12442 = saturate(_20121 + (vec2(-0.087600000202655792236328125, 0.970300018787384033203125) * _22532));
+	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (((_12442 * _23213) + PerViewConstantBuffer_t._m1.xy) * _19931).xy, 0.0).x == 0.0)
 	        {
 	            _12176 = vec4(0.0);
 	            break;
 	        }
-	        _12176 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11492 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
+	        _12176 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_12442 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
 	        break;
 	    } while(false);
 	    vec4 _12177;
 	    do
 	    {
-	        vec2 _11493 = saturate(_20121 + (vec2(0.480199992656707763671875, 0.565100014209747314453125) * _22532));
-	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11493 * _22263).xy, 0.0).x == 0.0)
+	        vec2 _12443 = saturate(_20121 + (vec2(0.480199992656707763671875, 0.565100014209747314453125) * _22532));
+	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (((_12443 * _23213) + PerViewConstantBuffer_t._m1.xy) * _19931).xy, 0.0).x == 0.0)
 	        {
 	            _12177 = vec4(0.0);
 	            break;
 	        }
-	        _12177 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11493 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
+	        _12177 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_12443 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
 	        break;
 	    } while(false);
 	    vec4 _12178;
 	    do
 	    {
-	        vec2 _11494 = saturate(_20121 + (vec2(0.18510000407695770263671875, 0.15800000727176666259765625) * _22532));
-	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11494 * _22263).xy, 0.0).x == 0.0)
+	        vec2 _12444 = saturate(_20121 + (vec2(0.18510000407695770263671875, 0.15800000727176666259765625) * _22532));
+	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (((_12444 * _23213) + PerViewConstantBuffer_t._m1.xy) * _19931).xy, 0.0).x == 0.0)
 	        {
 	            _12178 = vec4(0.0);
 	            break;
 	        }
-	        _12178 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11494 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
+	        _12178 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_12444 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
 	        break;
 	    } while(false);
 	    vec4 _12179;
 	    do
 	    {
-	        vec2 _11495 = saturate(_20121 + (vec2(-0.2615999877452850341796875, -0.06170000135898590087890625) * _22532));
-	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11495 * _22263).xy, 0.0).x == 0.0)
+	        vec2 _12445 = saturate(_20121 + (vec2(-0.2615999877452850341796875, -0.06170000135898590087890625) * _22532));
+	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (((_12445 * _23213) + PerViewConstantBuffer_t._m1.xy) * _19931).xy, 0.0).x == 0.0)
 	        {
 	            _12179 = vec4(0.0);
 	            break;
 	        }
-	        _12179 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11495 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
+	        _12179 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_12445 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
 	        break;
 	    } while(false);
 	    vec4 _12180;
 	    do
 	    {
-	        vec2 _11496 = saturate(_20121 + (vec2(-0.547699987888336181640625, -0.6603000164031982421875) * _22532));
-	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11496 * _22263).xy, 0.0).x == 0.0)
+	        vec2 _12446 = saturate(_20121 + (vec2(-0.547699987888336181640625, -0.6603000164031982421875) * _22532));
+	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (((_12446 * _23213) + PerViewConstantBuffer_t._m1.xy) * _19931).xy, 0.0).x == 0.0)
 	        {
 	            _12180 = vec4(0.0);
 	            break;
 	        }
-	        _12180 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11496 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
+	        _12180 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_12446 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
 	        break;
 	    } while(false);
 	    vec4 _12181;
 	    do
 	    {
-	        vec2 _11497 = saturate(_20121 + (vec2(-0.5325000286102294921875, 0.0710999965667724609375) * _22532));
-	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11497 * _22263).xy, 0.0).x == 0.0)
+	        vec2 _12447 = saturate(_20121 + (vec2(-0.5325000286102294921875, 0.0710999965667724609375) * _22532));
+	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (((_12447 * _23213) + PerViewConstantBuffer_t._m1.xy) * _19931).xy, 0.0).x == 0.0)
 	        {
 	            _12181 = vec4(0.0);
 	            break;
 	        }
-	        _12181 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11497 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
+	        _12181 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_12447 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
 	        break;
 	    } while(false);
 	    vec4 _12182;
 	    do
 	    {
-	        vec2 _11498 = saturate(_20121 + (vec2(-0.075099997222423553466796875, -0.895399987697601318359375) * _22532));
-	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11498 * _22263).xy, 0.0).x == 0.0)
+	        vec2 _12448 = saturate(_20121 + (vec2(-0.075099997222423553466796875, -0.895399987697601318359375) * _22532));
+	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (((_12448 * _23213) + PerViewConstantBuffer_t._m1.xy) * _19931).xy, 0.0).x == 0.0)
 	        {
 	            _12182 = vec4(0.0);
 	            break;
 	        }
-	        _12182 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11498 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
+	        _12182 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_12448 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
 	        break;
 	    } while(false);
 	    vec4 _11017;
 	    do
 	    {
-	        vec2 _11499 = saturate(_20121 + (vec2(0.638400018215179443359375, -0.4054000079631805419921875) * _22532));
-	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11499 * _22263).xy, 0.0).x == 0.0)
+	        vec2 _12449 = saturate(_20121 + (vec2(0.638400018215179443359375, -0.4054000079631805419921875) * _22532));
+	        if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (((_12449 * _23213) + PerViewConstantBuffer_t._m1.xy) * _19931).xy, 0.0).x == 0.0)
 	        {
 	            _11017 = vec4(0.0);
 	            break;
 	        }
-	        _11017 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11499 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
+	        _11017 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_12449 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
 	        break;
 	    } while(false);
 	    vec4 _8709 = (((((((_9680 + _12176) + _12177) + _12178) + _12179) + _12180) + _12181) + _12182) + _11017;
@@ -645,13 +647,13 @@ PS
 	        vec4 _12501;
 	        do
 	        {
-	            vec2 _11500 = saturate(_21981.xy);
-	            if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11500 * _22263).xy, 0.0).x == 0.0)
+	            vec2 _12450 = saturate(_21981.xy);
+	            if (textureLod(sampler2D(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m4], g_bindless_Sampler[_Globals_.g_sPointClamp]), (((_12450 * _23213) + PerViewConstantBuffer_t._m1.xy) * _19931).xy, 0.0).x == 0.0)
 	            {
 	                _12501 = vec4(0.0);
 	                break;
 	            }
-	            _12501 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11500 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
+	            _12501 = vec4(textureLod(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_12450 * PerViewConstantBuffer_t._m6.zw).xy, 0.0).xyz, 1.0);
 	            break;
 	        } while(false);
 	        _22821 = _12501;
@@ -711,10 +713,10 @@ PS
 	            vec3 _11960;
 	            if (_21711.y != 0.0)
 	            {
-	                float _13753 = (_21711.x + ((_3300.y * (_Globals_.g_vHueShiftAmounts.y - _Globals_.g_vHueShiftAmounts.x)) + _Globals_.g_vHueShiftAmounts.x)) * 6.0;
-	                float _13270 = floor(_13753);
+	                float _13761 = (_21711.x + ((_3300.y * (_Globals_.g_vHueShiftAmounts.y - _Globals_.g_vHueShiftAmounts.x)) + _Globals_.g_vHueShiftAmounts.x)) * 6.0;
+	                float _13270 = floor(_13761);
 	                float _19977 = _21711.z * (1.0 - _21711.y);
-	                float _17993 = _13753 - _13270;
+	                float _17993 = _13761 - _13270;
 	                float _10560 = _21711.z * (1.0 - (_21711.y * _17993));
 	                float _23319 = _21711.z * (1.0 - (_21711.y * (1.0 - _17993)));
 	                vec3 _12507;

@@ -5,5 +5,5 @@ class CCitadel_Ability_Artist_EmpowerAbilitiesVData : public CitadelAbilityVData
 	CEmbeddedSubclass< CCitadelModifier > m_CastModifier;
 	CEmbeddedSubclass< CCitadelModifier > m_BuffModifier;
 	// MPropertyStartGroup = "Gameplay"
-	CUtlOrderedMap< EAbilitySlots_t, CSubclassName< 4 > > m_mapEmpoweredAbilities;
+	CUtlOrderedMap< EAbilitySlots_t, CSubclassName< 5 > > m_mapEmpoweredAbilities;
 };

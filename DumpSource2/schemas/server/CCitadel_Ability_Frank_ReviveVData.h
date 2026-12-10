@@ -15,4 +15,5 @@ class CCitadel_Ability_Frank_ReviveVData : public CitadelAbilityVData
 	CEmbeddedSubclass< CCitadelModifier > m_RevivingModifier;
 	CEmbeddedSubclass< CCitadelModifier > m_SlowModifier;
 	CEmbeddedSubclass< CCitadelModifier > m_DashSlowModifier;
+	CEmbeddedSubclass< CCitadelModifier > m_ReviveCooldownBuffModifier;
 };

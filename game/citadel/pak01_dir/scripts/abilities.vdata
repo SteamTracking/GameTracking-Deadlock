@@ -2838,6 +2838,7 @@
 			m_nEnabledStateMask = "MODIFIER_STATE_AI_FORCE_CALM"
 		}
 		m_flActiveTime = 0.75
+		m_flHoldExtensionTime = 0.1
 		m_flWhiffDuration = 1.0
 		m_flMovementRestrictionTime = 0
 		m_ParryCooldownModifier = subclass:
@@ -35569,7 +35570,14 @@
 			m_bCasterCountsAsAssister = false
 			m_nAttributes = "MODIFIER_ATTRIBUTE_MULTIPLE"
 		}
-		m_AutoIntrinsicModifiers = [  ]
+		m_AutoIntrinsicModifiers = 
+		[
+			subclass:
+			{
+				_class = "modifier_sticky_bomb_bonus_damage"
+				_my_subclass_name = "modifier_sticky_bomb_bonus_damage"
+			},
+		]
 		m_AbilityTooltipDetails = 
 		{
 			m_vecAbilityInfoSections = 
@@ -162278,6 +162286,17 @@
 				"EnemyDashSlowPercent",
 			]
 		}
+		m_ReviveCooldownBuffModifier = subclass:
+		{
+			_class = "modifier_frank_revive_cooldown_buff"
+			_my_subclass_name = "buff_when_revive_on_cooldown"
+			m_bIsHidden = true
+			m_nAttributes = "MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED"
+			m_vecAutoRegisterModifierValueFromAbilityPropertyName = 
+			[
+				"BonusFireRate",
+			]
+		}
 		m_nDeathMarkParticle = resource_name:"particles/abilities/frank/frank_revive_marker.vpcf"
 		m_strTripSound = soundevent:""
 		m_BuffModifier = subclass:
@@ -176288,6 +176307,7 @@
 				m_strValue = "2.0"
 				m_eDisplayType = "EHealthRegen"
 				m_strCSSClass = "tech_damage"
+				m_strLocTokenOverride = "DrifterShadowMark_CurrentHealthBleed"
 				m_subclassScaleFunction = subclass:
 				{
 					_class = "scale_function_tech_damage"
@@ -213068,6 +213088,16 @@
 				[
 					"CITADEL_DAMAGETYPE_ABILITY",
 					"CITADEL_DAMAGETYPE_BULLET",
+				]
+			},
+			subclass:
+			{
+				_class = "modifier_mystic_reverb_lifesteal"
+				_my_subclass_name = "modifier_mystic_reverb_lifesteal"
+				m_vecAlwaysShowInStatModifierUI = 
+				[
+					"MODIFIER_VALUE_TECH_LIFESTEAL",
+					"MODIFIER_VALUE_BULLET_LIFESTEAL",
 				]
 			},
 		]
@@ -253489,6 +253519,16 @@
 					"BaseAttackDamagePercent",
 				]
 			},
+			subclass:
+			{
+				_class = "modifier_express_shot_intrinsic"
+				_my_subclass_name = "modifier_express_shot_intrinsic"
+				m_vecAlwaysShowInStatModifierUI = 
+				[
+					"MODIFIER_VALUE_BONUS_BULLET_SPEED_PERCENT",
+					"MODIFIER_VALUE_WEAPON_DAMAGE_INCREASE",
+				]
+			},
 		]
 		m_vecDisabledOnHeroes = [  ]
 		m_eAdditionalShopFilters = ""
@@ -293029,7 +293069,10 @@
 			m_bDurationExtendible = true
 			m_eModifierDisplayLocaiton = "MODIFIER_DISPLAY_LOCAITON_ALL"
 			m_nEnabledStateMask = "MODIFIER_STATE_ARTIST_FLOWSTATE | MODIFIER_STATE_ARTIST_PREVENT_BULLET_CREATION"
-			m_vecAutoRegisterModifierValueFromAbilityPropertyName = [  ]
+			m_vecAutoRegisterModifierValueFromAbilityPropertyName = 
+			[
+				"FireRateSlow",
+			]
 			m_eHudDisplayLocation = "DISPLAY_HUD_CENTER"
 			m_sLocalizationName = ""
 			m_strParticleEffect = resource_name:"particles/abilities/artist/artist_buff_flow_state.vpcf"
@@ -306990,6 +307033,11 @@
 				]
 				m_bIsHidden = true
 				m_flGravityChange = 0
+			},
+			subclass:
+			{
+				_class = "modifier_deadpack_shoot_sound"
+				_my_subclass_name = "modifier_deadpack_shoot_sound"
 			},
 		]
 		m_bUseCustomCrosshairSettings = true

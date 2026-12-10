@@ -115,6 +115,11 @@ class CitadelHeroData_t
 	bool m_bNAGunFalloffRange;
 	// MPropertyDescription = "Can this hero make it into the tunnel areas without it being a bug."
 	bool m_bAllowedInTunnels;
+	// MPropertyDescription = "Acceleration resistance to low friction ground (ice). 0 = none, 1 = accelerate like normal ground. Doesn't affect sliding."
+	// MPropertyAttributeRange = "0 1"
+	float32 m_flSlipperyAccelResistance;
+	// MPropertyDescription = "Use velocity instead of steering input for locomotion anims on low friction ground (heroes with skating anims). Moving backwards still uses steering input."
+	bool m_bAnimateLowFrictionFromVelocity;
 	// MPropertyStartGroup = ""
 	CUtlOrderedMap< EStatsType, float32 > m_mapStartingStats;
 	CUtlOrderedMap< EStatsType, HeroScalingStat_t > m_mapScalingStats;
@@ -133,8 +138,8 @@ class CitadelHeroData_t
 	CUtlOrderedMap< EModifierValue, float32 > m_mapStandardLevelUpUpgrades;
 	ItemPopularity_t m_PopularItems;
 	CUtlOrderedMap< int32, HeroLevel_t > m_mapLevelInfo;
-	CUtlOrderedMap< EAbilitySlots_t, CSubclassName< 4 > > m_mapBoundAbilities;
-	CUtlOrderedMap< EAbilitySlots_t, CSubclassName< 4 > > m_mapWIPAbilities;
+	CUtlOrderedMap< EAbilitySlots_t, CSubclassName< 5 > > m_mapBoundAbilities;
+	CUtlOrderedMap< EAbilitySlots_t, CSubclassName< 5 > > m_mapWIPAbilities;
 	// MPropertyMapKeyLeafChoiceProviderFn
 	CUtlOrderedMap< CUtlString, ItemDraftWeight_t > m_mapItemDraftBucketing;
 };

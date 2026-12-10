@@ -268,6 +268,7 @@
 #%02X%02X%02X%02X
 #%s%s_desc
 #%s%s_title
+#%s_choice_desc
 #%s_desc
 #%s_postfix
 #%s_postvalue_label
@@ -449,11 +450,11 @@
 #Citadel_CreateParty_RateLimited
 #Citadel_CreateParty_TooBusy
 #Citadel_CreateParty_UnableToGetRegionPings
-#Citadel_DamageType_CLASS_DAMAGETYPE_ABILITY
-#Citadel_DamageType_CLASS_DAMAGETYPE_BULLET
-#Citadel_DamageType_CLASS_DAMAGETYPE_ENVIRONMENTAL
-#Citadel_DamageType_CLASS_DAMAGETYPE_MELEE
-#Citadel_DamageType_CLASS_DAMAGETYPE_POISON
+#Citadel_DamageType_CITADEL_DAMAGETYPE_ABILITY
+#Citadel_DamageType_CITADEL_DAMAGETYPE_BULLET
+#Citadel_DamageType_CITADEL_DAMAGETYPE_ENVIRONMENTAL
+#Citadel_DamageType_CITADEL_DAMAGETYPE_MELEE
+#Citadel_DamageType_CITADEL_DAMAGETYPE_POISON
 #Citadel_Dashboard_Status_Mode_Coop
 #Citadel_Dashboard_Status_Mode_HeroLabs
 #Citadel_Dashboard_Status_Mode_Placement
@@ -473,6 +474,11 @@
 #Citadel_EnemyTeam
 #Citadel_Event_Holiday_Challenge2025_Desc
 #Citadel_Event_Holiday_Challenge2025_Title
+#Citadel_Event_Xmas2026_ClaimFailed
+#Citadel_Event_Xmas2026_ClaimFailed_Title
+#Citadel_Event_Xmas2026_Opened
+#Citadel_Event_Xmas2026_Present%d
+#Citadel_Event_Xmas2026_Toast_PresentEarned
 #Citadel_Exit_Game_Confirm
 #Citadel_FlexSlotUnlockedSlot01
 #Citadel_FlexSlotUnlockedSlot02
@@ -924,7 +930,6 @@
 #Citadel_PrivateLobby_Bot_Hard
 #Citadel_PrivateLobby_Bot_Medium
 #Citadel_PrivateLobby_Bot_None
-#Citadel_PrivateLobby_CorruptedItemShopSpawnTime
 #Citadel_PrivateLobby_Error_NoPlayers
 #Citadel_PrivateLobby_Error_NotAllAssigned
 #Citadel_PrivateLobby_Error_NotAllReady
@@ -1880,6 +1885,7 @@ $ent_weakpoint_hit
 %s %d runs [%d bytes, %.2f avg bytes/run]
 %s %f %f %f;%s %f %f %f
 %s %f %f %f;%s %f %f %f\n
+%s %s %i
 %s %s %s 
 %s %s %s %.03f %.03f
 %s %s : %s\n
@@ -1983,10 +1989,10 @@ $ent_weakpoint_hit
 %s launching firework %s at %d+%2.1fs\n
 %s not found\n
 %s overrides identical base gameevent in '%s'\n
+%s playing animation %s on %s at %d+%2.1fs\n
 %s reading array count %d\n
 %s requires %d arguments; only %d given.
 %s skel=%p agg=%p[%d] %s\n
-%s starting fireworks\n
 %s stopping '%s' to trigger '%s'.\n
 %s was not composed of trivial POD-type fields
 %s will be used\n
@@ -2182,6 +2188,7 @@ $ent_weakpoint_hit
 %s: Suppressed sound '%s' due to rate limiting\n
 %s: [%f %f %f]
 %s: allocations are not allowed\n
+%s: animation target %s is not an animating entity\n
 %s: bShow:%d\n
 %s: bWide:%d\n
 %s: corrupted penalty "%s" effect %d has no modifier value.\n
@@ -2537,6 +2544,7 @@ $ent_weakpoint_hit
 ....................
 ...Randomly seeking to marker index %i at time %.03f with offset %.03f \n
 ...Resuming from %.03f \n
+...Skipping first seek \n
 ../src/devtools/bin/certificates/game/
 .?AU?$CameraOp_Approach_t@M@@
 .?AU?$CameraOp_Approach_t@V?$Vec3D@M@@@@
@@ -2785,6 +2793,7 @@ $ent_weakpoint_hit
 .?AUDynamicAbilityValues_t@@
 .?AUEntityRenderAttribute_t@@
 .?AUEventActionDefinition_t@@
+.?AUEventGrantDefinition_AccountStat_t@@
 .?AUEventGrantDefinition_Action_t@@
 .?AUEventGrantDefinition_Item_t@@
 .?AUEventGrantDefinition_LootList_t@@
@@ -2850,15 +2859,14 @@ $ent_weakpoint_hit
 .?AV<lambda_12>@?1??Reset@CCitadelHud_DamageEvent_Indicator@@QEAA_NXZ@
 .?AV<lambda_12>@?1??UpdateDirtyPanel@CCitadel_Hud_Quickbuy@@EEAAXXZ@
 .?AV<lambda_13>@?1??UpdateDirtyPanel@CCitadel_Hud_Quickbuy@@EEAAXXZ@
-.?AV<lambda_14>@?6???R<lambda_17>@?1??UpdateKothCashInMeter@CCitadel_Hud_Koth@@AEAAXXZ@QEBA@H@Z@
+.?AV<lambda_14>@?6???R<lambda_8>@?1??UpdateKothCashInMeter@CCitadel_Hud_Koth@@AEAAXXZ@QEBA@H@Z@
 .?AV<lambda_14>@?BI@??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@
-.?AV<lambda_15>@?6???R<lambda_17>@?1??UpdateKothCashInMeter@CCitadel_Hud_Koth@@AEAAXXZ@QEBA@H@Z@
-.?AV<lambda_16>@?1???R<lambda_18>@?CB@??UpdateDirtyPanel@CCitadel_DB_PostGame_Scoreboard_New@@EEAAXXZ@QEBA@PEAVCPanel2D@panorama@@H@Z@
+.?AV<lambda_15>@?6???R<lambda_8>@?1??UpdateKothCashInMeter@CCitadel_Hud_Koth@@AEAAXXZ@QEBA@H@Z@
+.?AV<lambda_16>@?1???R<lambda_19>@?CG@??UpdateDirtyPanel@CCitadel_DB_PostGame_Scoreboard_New@@EEAAXXZ@QEBA@PEAVCPanel2D@panorama@@H@Z@
 .?AV<lambda_16>@?1??UpdateDirtyPanel@CCitadelHeroCard@@MEAAXXZ@
 .?AV<lambda_16>@?1??UpdateDirtyPanel@CCitadel_DB_Page_PostGame_New@@EEAAXXZ@
 .?AV<lambda_16>@?1??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@
-.?AV<lambda_18>@?CB@??UpdateDirtyPanel@CCitadel_DB_PostGame_Scoreboard_New@@EEAAXXZ@
-.?AV<lambda_18>@?FM@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@
+.?AV<lambda_19>@?CG@??UpdateDirtyPanel@CCitadel_DB_PostGame_Scoreboard_New@@EEAAXXZ@
 .?AV<lambda_1>@?1???$IterateChildrenOfType@VCCitadel_Hud_PlayerIntents_Player@@@CPanel2D@panorama@@QEAA_NAEBV?$function@$$A6A_NPEAVCCitadel_Hud_PlayerIntents_Player@@@Z@std@@@Z@
 .?AV<lambda_1>@?1???$IterateChildrenOfType@VCCitadel_Hud_TopBar_Player@@@CPanel2D@panorama@@QEAA_NAEBV?$function@$$A6A_NPEAVCCitadel_Hud_TopBar_Player@@@Z@std@@@Z@
 .?AV<lambda_1>@?1???$IterateChildrenOfType@VCCitadel_ShopModView@@@CPanel2D@panorama@@QEAA_NAEBV?$function@$$A6A_NPEAVCCitadel_ShopModView@@@Z@std@@@Z@
@@ -2928,8 +2936,7 @@ $ent_weakpoint_hit
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_14>@?BI@??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_14>@?BI@??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_16>@?1??UpdateDirtyPanel@CCitadel_DB_Page_PostGame_New@@EEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_16>@?1??UpdateDirtyPanel@CCitadel_DB_Page_PostGame_New@@EEAAXXZ@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_16>@?1??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_16>@?1??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@@Z@
-.?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_18>@?CB@??UpdateDirtyPanel@CCitadel_DB_PostGame_Scoreboard_New@@EEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_18>@?CB@??UpdateDirtyPanel@CCitadel_DB_PostGame_Scoreboard_New@@EEAAXXZ@@Z@
-.?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_18>@?FM@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_18>@?FM@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@@Z@
+.?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_19>@?CG@??UpdateDirtyPanel@CCitadel_DB_PostGame_Scoreboard_New@@EEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_19>@?CG@??UpdateDirtyPanel@CCitadel_DB_PostGame_Scoreboard_New@@EEAAXXZ@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1???R3?1???R<lambda_4>@?9??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@QEBA@PEAV12@H@Z@QEBA@0H@Z@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV0?1???R0?1???R<lambda_4>@?9??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@QEBA@0H@Z@QEBA@0H@Z@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1???R3?1??UpdateMatchHistoryTab@CCitadel_DB_Page_RankedSeason@@AEAAXXZ@QEBA@PEAV12@H@Z@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV0?1???R0?1??UpdateMatchHistoryTab@CCitadel_DB_Page_RankedSeason@@AEAAXXZ@QEBA@0H@Z@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1???R<lambda_4>@?9??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@QEBA@PEAV12@H@Z@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV0?1???R<lambda_4>@?9??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@QEBA@0H@Z@@Z@
@@ -2942,6 +2949,8 @@ $ent_weakpoint_hit
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_Tooltip_WinStreakBonus@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV0?1??UpdateDirtyPanel@CCitadel_Tooltip_WinStreakBonus@@UEAAXXZ@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_BuildSelector@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV0?1??UpdateDirtyPanel@CCitadel_UI_BuildSelector@@UEAAXXZ@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_PlayersList@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV0?1??UpdateDirtyPanel@CCitadel_UI_PlayersList@@UEAAXXZ@@Z@
+.?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_Popup_ItemChoice@@EEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV0?1??UpdateDirtyPanel@CCitadel_UI_Popup_ItemChoice@@EEAAXXZ@@Z@
+.?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_Popup_PlayerChoice@@EEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV0?1??UpdateDirtyPanel@CCitadel_UI_Popup_PlayerChoice@@EEAAXXZ@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_ScrollShortcuts@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV0?1??UpdateDirtyPanel@CCitadel_UI_ScrollShortcuts@@UEAAXXZ@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1??UpdateMatchHistoryTab@CCitadel_DB_Page_RankedSeason@@AEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV0?1??UpdateMatchHistoryTab@CCitadel_DB_Page_RankedSeason@@AEAAXXZ@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1??UpdateVoiceLines@CCitadel_DB_Page_HeroVOTest@@AEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV0?1??UpdateVoiceLines@CCitadel_DB_Page_HeroVOTest@@AEAAXXZ@@Z@
@@ -2966,6 +2975,7 @@ $ent_weakpoint_hit
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_2>@?1??UpdateDirtyPanel@CCitadel_UI_Radial@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_2>@?1??UpdateDirtyPanel@CCitadel_UI_Radial@@UEAAXXZ@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_2>@?1??UpdateRoster@CCitadel_DB_Page_HeroVOTest@@AEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_2>@?1??UpdateRoster@CCitadel_DB_Page_HeroVOTest@@AEAAXXZ@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_2>@?1??UpdateTeamPlayers@CCitadel_Hud_RankedPlayerSummary@@AEAAXPEAV12@H@Z@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_2>@?1??UpdateTeamPlayers@CCitadel_Hud_RankedPlayerSummary@@AEAAX0H@Z@@Z@
+.?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_2>@?CO@??UpdateDirtyPanel@CCitadel_DB_Page_Xmas2026@@MEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_2>@?CO@??UpdateDirtyPanel@CCitadel_DB_Page_Xmas2026@@MEAAXXZ@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_3>@?1???R<lambda_2>@?1??InitScreen@CCitadel_DB_PostGame_Progress_HeroReleaseVoteResults@@UEAAXAEBVCMsgPostGameProgressData@@_N@Z@QEBA@PEAV12@H@Z@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_3>@?1???R<lambda_2>@?1??InitScreen@CCitadel_DB_PostGame_Progress_HeroReleaseVoteResults@@UEAAXAEBVCMsgPostGameProgressData@@_N@Z@QEBA@0H@Z@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_3>@?1??InitScreen@CCitadel_DB_PostGame_Progress_HeroReleaseVoteResults@@UEAAXAEBVCMsgPostGameProgressData@@_N@Z@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_3>@?1??InitScreen@CCitadel_DB_PostGame_Progress_HeroReleaseVoteResults@@UEAAXAEBVCMsgPostGameProgressData@@_N@Z@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_3>@?1??UpdateAirMoveRow@CCitadel_AbilityHUDElement_Dash@@AEAAXPEAV12@0_NHH@Z@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_3>@?1??UpdateAirMoveRow@CCitadel_AbilityHUDElement_Dash@@AEAAX00_NHH@Z@@Z@
@@ -2983,7 +2993,7 @@ $ent_weakpoint_hit
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_4>@?1??Update@CCitadel_Hud_Health_Container@@QEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_4>@?1??Update@CCitadel_Hud_Health_Container@@QEAAXXZ@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_4>@?1??UpdateDirtyPanel@CCitadel_ShopModsFiltered@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_4>@?1??UpdateDirtyPanel@CCitadel_ShopModsFiltered@@UEAAXXZ@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_4>@?9??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_4>@?9??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@@Z@
-.?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_4>@?CA@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_4>@?CA@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@@Z@
+.?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_4>@?FI@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_4>@?FI@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_5>@?1??InitScreen@CCitadel_DB_PostGame_Progress_MVP@@UEAAXAEBVCMsgPostGameProgressData@@_N@Z@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_5>@?1??InitScreen@CCitadel_DB_PostGame_Progress_MVP@@UEAAXAEBVCMsgPostGameProgressData@@_N@Z@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_5>@?1??UpdateComponentModList@CCitadel_Tooltip_ModDetails@@AEAAXPEBUCitadelAbilityVData@@@Z@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_5>@?1??UpdateComponentModList@CCitadel_Tooltip_ModDetails@@AEAAXPEBUCitadelAbilityVData@@@Z@@Z@
 .?AV<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_5>@?1??UpdateShowcase@CCitadel_DB_Page_Profile@@AEAAXXZ@@panorama@@YAXPEAVCPanel2D@1@HPEBDAEBV<lambda_5>@?1??UpdateShowcase@CCitadel_DB_Page_Profile@@AEAAXXZ@@Z@
@@ -3006,6 +3016,7 @@ $ent_weakpoint_hit
 .?AV<lambda_1>@?1???R0?1??EventResetSelectedSettingsSections@CCitadel_PopupSettings@@AEAAXPEAVCUI_Popup@@@Z@QEBA@XZ@
 .?AV<lambda_1>@?1???R0?1??RecreateIconPanels@CCitadelModsPurchasedPanel@@QEAAXXZ@QEBA@PEAVCPanel2D@panorama@@H@Z@
 .?AV<lambda_1>@?1???R0?1??UTIL_UpdateEnemyAbilitiesWithBehaviorList@@YA_NPEAVCPanel2D@panorama@@PEBVCCitadelPlayerController@@W4EAbilityBehavior_t@@@Z@QEBA@0H@Z@
+.?AV<lambda_1>@?1???R0?1??UpdateDirtyPanel@CCitadel_UI_Popup_PlayerChoice@@EEAAXXZ@QEBA@PEAVCPanel2D@panorama@@H@Z@
 .?AV<lambda_1>@?1???R0?1??UpdateMatchHistoryTab@CCitadel_DB_Page_RankedSeason@@AEAAXXZ@QEBA@PEAVCPanel2D@panorama@@H@Z@
 .?AV<lambda_1>@?1???R<lambda_4>@?9??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@QEBA@PEAVCPanel2D@panorama@@H@Z@
 .?AV<lambda_1>@?1???R<lambda_8>@?1??UpdateLeaderboardEntries@CCitadel_UI_Popup_GlobalLeaderboards@@AEAAXXZ@QEBA@PEAVCPanel2D@panorama@@H@Z@
@@ -3057,6 +3068,8 @@ $ent_weakpoint_hit
 .?AV<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_BuildSelector@@UEAAXXZ@
 .?AV<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_FriendsListEntry@@UEAAXXZ@
 .?AV<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_PlayersList@@UEAAXXZ@
+.?AV<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_Popup_ItemChoice@@EEAAXXZ@
+.?AV<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_Popup_PlayerChoice@@EEAAXXZ@
 .?AV<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_ScrollShortcuts@@UEAAXXZ@
 .?AV<lambda_1>@?1??UpdateItemCategoryFilters@CCitadel_UI_ShopFilters@@AEAAXXZ@
 .?AV<lambda_1>@?1??UpdateMatchHistoryMiniDisplay@CCitadel_DB_Page_Profile@@AEAAXXZ@
@@ -3089,6 +3102,7 @@ $ent_weakpoint_hit
 .?AV<lambda_1>@?7???$RunCodeInSimulation@V<lambda_1>@?1??SetAG2ControlParameterBool@CGame_UI_ScenePanel@@QEAAXPEBD0_N@Z@@CGame_UI_ScenePanel@@QEAAXV0?1??SetAG2ControlParameterBool@1@QEAAXPEBD0_N@Z@@Z@
 .?AV<lambda_1>@?7???$RunCodeInSimulation@V<lambda_1>@?1??SetAG2ControlParameterSymbol@CGame_UI_ScenePanel@@QEAAXPEBD00@Z@@CGame_UI_ScenePanel@@QEAAXV0?1??SetAG2ControlParameterSymbol@1@QEAAXPEBD00@Z@@Z@
 .?AV<lambda_1>@?7???$RunCodeInSimulation@V<lambda_1>@?1??SpawnHeroRevealCard@CCitadel_Hud_Pregame_HeroReveal@@AEAAXHH@Z@@CGame_UI_ScenePanel@@QEAAXV0?1??SpawnHeroRevealCard@CCitadel_Hud_Pregame_HeroReveal@@AEAAXHH@Z@@Z@
+.?AV<lambda_1>@?7???$RunCodeInSimulation@V<lambda_2>@?1??UpdateDirtyPanel@CCitadel_Xmas2026PresentScene@@MEAAXXZ@@CGame_UI_ScenePanel@@QEAAXV<lambda_2>@?1??UpdateDirtyPanel@CCitadel_Xmas2026PresentScene@@MEAAXXZ@@Z@
 .?AV<lambda_1>@?7???$RunCodeInSimulation@V<lambda_2>@?BG@??UpdateDirtyPanel@CCitadel_UI_Popup_RankedSeasonCompleted@@EEAAXXZ@@CGame_UI_ScenePanel@@QEAAXV<lambda_2>@?BG@??UpdateDirtyPanel@CCitadel_UI_Popup_RankedSeasonCompleted@@EEAAXXZ@@Z@
 .?AV<lambda_1>@?7??CheckForScratchRenderTargetChanges@CRenderingPipelineCitadel@@QEAAXAEBURenderViewport_t@@_N@Z@
 .?AV<lambda_1>@?7??FireEntityInput@CGame_UI_ScenePanel@@QEAAXPEBD00@Z@
@@ -3233,6 +3247,7 @@ $ent_weakpoint_hit
 .?AV<lambda_2>@?BJ@??RefineNode@RayTracingEnvironment@@AEAAXHPEBHHPEBUTriangleBounds_t@@V?$Vec3D@M@@2HPEAVCUtlMultiJobProcessor@@@Z@
 .?AV<lambda_2>@?CF@??GameShutdown@CBuildCubemapsGameSystem@@UEAAXAEBUEventGameShutdown_t@@@Z@
 .?AV<lambda_2>@?CK@??GameShutdown@CSparseShadowTreeGameSystem@@UEAAXAEBUEventGameShutdown_t@@@Z@
+.?AV<lambda_2>@?CO@??UpdateDirtyPanel@CCitadel_DB_Page_Xmas2026@@MEAAXXZ@
 .?AV<lambda_2>@?DE@??QuarterSizeAttrWithBoxFilter@CSOAContainer@@QEAAXAEBV2@HHPEAVCCallQueue@@@Z@
 .?AV<lambda_2>@?O@??FireEventsOnBodyMovementAsync@CPathSimple@@UEAAXIAEBVVectorWS@@0AEAV?$CUtlLeanVector@V?$function@$$A6AXXZ@std@@HVCMemAllocAllocator@@@@@Z@
 .?AV<lambda_3>@?1???R<lambda_2>@?1??InitFilters@CCitadel_UI_ShopFilters@@AEAAXXZ@QEBA@PEAVCToggleButton@panorama@@@Z@
@@ -3282,7 +3297,7 @@ $ent_weakpoint_hit
 .?AV<lambda_4>@?2??InitScreen@CCitadel_DB_PostGame_Progress_MVP@@UEAAXAEBVCMsgPostGameProgressData@@_N@Z@
 .?AV<lambda_4>@?9??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@
 .?AV<lambda_4>@?BK@??FireEventsOnBodyMovementAsync@CPathSimple@@UEAAXIAEBVVectorWS@@0AEAV?$CUtlLeanVector@V?$function@$$A6AXXZ@std@@HVCMemAllocAllocator@@@@@Z@
-.?AV<lambda_4>@?CA@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@
+.?AV<lambda_4>@?FI@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@
 .?AV<lambda_5>@?1??InitScreen@CCitadel_DB_PostGame_Progress_MVP@@UEAAXAEBVCMsgPostGameProgressData@@_N@Z@
 .?AV<lambda_5>@?1??UpdateChallengeStatusRow@CCitadel_UI_HeroChallengeStatus@@QEAAXPEAVCPanel2D@panorama@@IPEAV?$CUtlVector@VHeroID_t@@HV?$CUtlVectorMemory_Growable@VHeroID_t@@H$0A@@@@@_N@Z@
 .?AV<lambda_5>@?1??UpdateComponentModList@CCitadel_Tooltip_ModDetails@@AEAAXPEBUCitadelAbilityVData@@@Z@
@@ -3524,6 +3539,7 @@ $ent_weakpoint_hit
 .?AV?$CClientMessagePB@$0EAD@VCCitadelClientMsg_HideoutInteract@@$00@@
 .?AV?$CClientMessagePB@$0EAE@VCCitadelClientMsg_HeroReleaseVote@@$00@@
 .?AV?$CClientMessagePB@$0EAF@VCCitadelClientMsg_MapTargetingCursor@@$00@@
+.?AV?$CClientMessagePB@$0EAK@VCCitadelClientMsg_HideoutViewingExit@@$00@@
 .?AV?$CComponentPredictionCopyDataOps@VCBodyComponentBaseAnimGraph@@@@
 .?AV?$CComponentPredictionCopyDataOps@VCBodyComponentBaseModelEntity@@@@
 .?AV?$CComponentPredictionCopyDataOps@VCBodyComponentPoint@@@@
@@ -4407,6 +4423,7 @@ $ent_weakpoint_hit
 .?AV?$CModifierFactory@VCCitadel_Modifier_Deadpack_MaxHeat@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Deadpack_OverloadedLaunch@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Deadpack_RocketSelfJump@@$0PPPP@@@
+.?AV?$CModifierFactory@VCCitadel_Modifier_Deadpack_ShootSound@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Deadpack_UltimateGoingDown@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_DeathTax@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_DeathTaxTechAmp@@$0PPPP@@@
@@ -4464,6 +4481,7 @@ $ent_weakpoint_hit
 .?AV?$CModifierFactory@VCCitadel_Modifier_EtherealBullets_BulletBuff@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_EtherealBullets_Watcher@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_ExplosiveShots@@$0PPPP@@@
+.?AV?$CModifierFactory@VCCitadel_Modifier_ExpressShotIntrinsic@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Extendable_HealthRegen@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_FamiliarHelper_InvisWatcher@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_FamiliarInfestOwnerWatcher@@$0PPPP@@@
@@ -4510,6 +4528,7 @@ $ent_weakpoint_hit
 .?AV?$CModifierFactory@VCCitadel_Modifier_Forge_MiniTurret_InnateModifier@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Frank_PainAura@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Frank_PainAura_Target@@$0PPPP@@@
+.?AV?$CModifierFactory@VCCitadel_Modifier_Frank_ReviveCooldownBuff@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Frank_Reviving@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Frank_SelfZap@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Frank_ShockFullyCharged@@$0PPPP@@@
@@ -4569,6 +4588,7 @@ $ent_weakpoint_hit
 .?AV?$CModifierFactory@VCCitadel_Modifier_Hero_Testing_Damage_AuraDebuff@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_HideoutIntro@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_HideoutIntroExit@@$0PPPP@@@
+.?AV?$CModifierFactory@VCCitadel_Modifier_HideoutViewing@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Hideout_Teleport@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_HoldingGoldenIdol@@$0JL@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_HollowPoint_Proc@@$0PPPP@@@
@@ -4671,6 +4691,7 @@ $ent_weakpoint_hit
 .?AV?$CModifierFactory@VCCitadel_Modifier_MoveChessPieceCooldown@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Muted@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_MysticReverbExplosion@@$0PPPP@@@
+.?AV?$CModifierFactory@VCCitadel_Modifier_MysticReverbLifesteal@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_MysticReverb_Proc@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_MysticShot@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_MysticalPianoAura@@$0PPPP@@@
@@ -4876,6 +4897,7 @@ $ent_weakpoint_hit
 .?AV?$CModifierFactory@VCCitadel_Modifier_StanceActive@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_StaticCharge@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_StickyBombAttached@@$0PPPP@@@
+.?AV?$CModifierFactory@VCCitadel_Modifier_StickyBombBonusDamage@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_StickyBombOnGround@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Stimpak_regen@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_StompDebuff@@$0PPPP@@@
@@ -5109,6 +5131,7 @@ $ent_weakpoint_hit
 .?AV?$CModifierFunctionTable@VC_BaseEntity@@@@
 .?AV?$CModifierHandleTyped@VCCitadelModifier@@@@
 .?AV?$CModifierHandleTyped@VCCitadel_Modifier_IcePath_Explode@@@@
+.?AV?$CModifierHandleTyped@VCCitadel_Modifier_StickyBombBonusDamage@@@@
 .?AV?$CMsgBase_t@UGCMsgHdrEx_t@GCSDK@@@GCSDK@@
 .?AV?$CMsgIDLink@$00$0BA@$0BBKL@VCMsgClientToGCAggregateMetrics@@@@
 .?AV?$CMsgIDLink@$00$0BA@$0CDDC@VCMsgClientToGCStartMatchmaking@@@@
@@ -5170,6 +5193,7 @@ $ent_weakpoint_hit
 .?AV?$CMsgIDLink@$00$0BA@$0DKJP@VCMsgClientToGCDevResetEventState@@@@
 .?AV?$CMsgIDLink@$00$0BA@$0DKKB@VCMsgClientToGCDevGrantEventAction@@@@
 .?AV?$CMsgIDLink@$00$0BA@$0DKKD@VCMsgClientToGCDevResetEventActions@@@@
+.?AV?$CMsgIDLink@$00$0BA@$0DKKM@VCMsgClientToGCClaimEventAction@@@@
 .?AV?$CMsgIDLink@$00$0BA@$0DKPM@VCMsgClientToGCGetPeriodicResource@@@@
 .?AV?$CMsgIDLink@$00$0BA@$0HNB@VCMsgDevNewItemRequest@@@@
 .?AV?$CMsgIDLink@$02$0BA@$0BLFI@VCMsgAnyToGCReportAsserts@@@@
@@ -5235,6 +5259,7 @@ $ent_weakpoint_hit
 .?AV?$CMsgIDLinkGenericClientToGCResponse@$00$0DKJP@VCMsgClientToGCDevResetEventState@@$0DKKA@VCMsgClientToGCDevResetEventStateResponse@@@@
 .?AV?$CMsgIDLinkGenericClientToGCResponse@$00$0DKKB@VCMsgClientToGCDevGrantEventAction@@$0DKKC@VCMsgClientToGCDevGrantEventActionResponse@@@@
 .?AV?$CMsgIDLinkGenericClientToGCResponse@$00$0DKKD@VCMsgClientToGCDevResetEventActions@@$0DKKE@VCMsgClientToGCDevResetEventActionsResponse@@@@
+.?AV?$CMsgIDLinkGenericClientToGCResponse@$00$0DKKM@VCMsgClientToGCClaimEventAction@@$0DKKN@VCMsgClientToGCClaimEventActionResponse@@@@
 .?AV?$CMsgIDLinkGenericClientToGCResponse@$00$0DKPM@VCMsgClientToGCGetPeriodicResource@@$0DKPN@VCMsgClientToGCGetPeriodicResourceResponse@@@@
 .?AV?$CMsgIDLinkGenericClientToGCResponse@$00$0HNB@VCMsgDevNewItemRequest@@$0HNC@VCMsgDevNewItemRequestResponse@@@@
 .?AV?$CMsgIDLinkGenericClientToGCResponse@$02$0BLFI@VCMsgAnyToGCReportAsserts@@$0BLFJ@VCMsgAnyToGCReportAssertsResponse@@@@
@@ -5292,6 +5317,7 @@ $ent_weakpoint_hit
 .?AV?$CMsgIDLinkResponse@$00$0BA@$0DKJP@VCMsgClientToGCDevResetEventState@@$0DKKA@VCMsgClientToGCDevResetEventStateResponse@@@@
 .?AV?$CMsgIDLinkResponse@$00$0BA@$0DKKB@VCMsgClientToGCDevGrantEventAction@@$0DKKC@VCMsgClientToGCDevGrantEventActionResponse@@@@
 .?AV?$CMsgIDLinkResponse@$00$0BA@$0DKKD@VCMsgClientToGCDevResetEventActions@@$0DKKE@VCMsgClientToGCDevResetEventActionsResponse@@@@
+.?AV?$CMsgIDLinkResponse@$00$0BA@$0DKKM@VCMsgClientToGCClaimEventAction@@$0DKKN@VCMsgClientToGCClaimEventActionResponse@@@@
 .?AV?$CMsgIDLinkResponse@$00$0BA@$0DKPM@VCMsgClientToGCGetPeriodicResource@@$0DKPN@VCMsgClientToGCGetPeriodicResourceResponse@@@@
 .?AV?$CMsgIDLinkResponse@$00$0BA@$0HNB@VCMsgDevNewItemRequest@@$0HNC@VCMsgDevNewItemRequestResponse@@@@
 .?AV?$CMsgIDLinkResponse@$02$0BA@$0BLFI@VCMsgAnyToGCReportAsserts@@$0BLFJ@VCMsgAnyToGCReportAssertsResponse@@@@
@@ -5426,6 +5452,7 @@ $ent_weakpoint_hit
 .?AV?$CNetMessagePB@$0EAD@VCCitadelClientMsg_HideoutInteract@@$0O@$00$00@@
 .?AV?$CNetMessagePB@$0EAE@VCCitadelClientMsg_HeroReleaseVote@@$0O@$00$00@@
 .?AV?$CNetMessagePB@$0EAF@VCCitadelClientMsg_MapTargetingCursor@@$0O@$00$00@@
+.?AV?$CNetMessagePB@$0EAK@VCCitadelClientMsg_HideoutViewingExit@@$0O@$00$00@@
 .?AV?$CNetMessagePB@$0GF@VCUserMessageAchievementEvent@@$0N@$00$00@@
 .?AV?$CNetMessagePB@$0GI@VCUserMessageCurrentTimescale@@$0N@$00$00@@
 .?AV?$CNetMessagePB@$0GJ@VCUserMessageDesiredTimescale@@$0N@$00$00@@
@@ -5788,6 +5815,7 @@ $ent_weakpoint_hit
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nActivelyCapturingTeam@CCitadelTriggerCapturePoint@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nAirborneAttackImpulses@CCitadel_Ability_Baba_BenchMelee@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nAmberGold@C_CitadelGameRules@@@@
+.?AV?$CNetworkVarBase@HVNetworkVar_m_nApexCount@C_Citadel_Hideout_Ball@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nBakeSpecularToCubemaps@C_BarnLight@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nBakedShadowIndex@CLightComponent@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nBakedShadowIndex@C_BarnLight@@@@
@@ -5870,7 +5898,6 @@ $ent_weakpoint_hit
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nModelID@ice_path_shard_model_desc_t@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nModelID@shard_model_desc_t@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nNumContinuousShots@CCitadel_Ability_PrimaryWeapon@@@@
-.?AV?$CNetworkVarBase@HVNetworkVar_m_nNumCorruptedItemsLimit@C_CitadelGameRules@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nNumHeroChangesUsed@C_CitadelPlayerPawn@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nNumStacks@CItem_RestorativeLocket@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nPathIdx@CCitadel_Ability_FlyingStrike@@@@
@@ -6050,8 +6077,6 @@ $ent_weakpoint_hit
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flBaseObjectiveHealth@C_CitadelTeam@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flBlastedCurrentDuration@CCitadel_Ability_PunkGoat_Blasted@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flBlendWeight@C_RagdollProp@@@@
-.?AV?$CNetworkVarBase@MVNetworkVar_m_flBombBonusHits@CCitadel_Ability_StickyBomb@@@@
-.?AV?$CNetworkVarBase@MVNetworkVar_m_flBombBonusKills@CCitadel_Ability_StickyBomb@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flBonusBulletBaseDamageFriendly@CCitadelBulletTimeWarp@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flBoostYaw@CCitadel_Ability_Bull_Leap@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flBounceScale@CLightComponent@@@@
@@ -6255,6 +6280,7 @@ $ent_weakpoint_hit
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flOrthoLightWidth@CLightComponent@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flOuterAngle@C_OmniLight@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flOverrideCooldown@CCitadel_Ability_Familiar_HealHost@@@@
+.?AV?$CNetworkVarBase@MVNetworkVar_m_flParryActiveTime@CCitadel_Ability_MeleeParry@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flParticleSpacing@C_PathParticleRope@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flParticleTimeScale@CCitadelAbilityComponent@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flPathLength@CCitadel_Ability_FlyingStrike@@@@
@@ -6638,6 +6664,7 @@ $ent_weakpoint_hit
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strIconHeroCardOverride@PlayerDataGlobal_t@@@@
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strInteractLocString@CCitadelHideoutInteractableProp@@@@
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strInteractLocString@CCitadelHideoutInteractableTrigger@@@@
+.?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strInteractParticle@CCitadelHideoutInteractableProp@@@@
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strOpacityCurveString@CCitadelHideoutInteractableProp@@@@
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strParentPathUniqueID@CPathNode@@@@
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strPathNodeParameter@CPathNode@@@@
@@ -6733,11 +6760,9 @@ $ent_weakpoint_hit
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flAttackableTime@CItemXP@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flAutoMantleLastPushTime@CCitadel_Ability_Mantle@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flAutoMantlePushStartTime@CCitadel_Ability_Mantle@@@@
-.?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flBeginReelHookTime@CCitadel_Ability_Hook@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flBoostEndTime@CCitadel_Ability_Lash_Ultimate@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flBrewLockTime@CCitadel_Ability_Baba_HexingBrew@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flBuffEndTime@CCitadel_Ability_InfinitySlash@@@@
-.?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flBulletShouldExpireTime@CCitadel_Ability_Hook@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flCancelHookTime@CCitadel_Ability_Hook@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flCastCompletedTime@C_CitadelBaseAbility@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flCastDelayStartTime@C_CitadelBaseAbility@@@@
@@ -6913,7 +6938,6 @@ $ent_weakpoint_hit
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_reloadQueuedStartTime@CCitadel_Ability_PrimaryWeapon@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_tAbandonTriggerEarlyTime@C_CitadelGameRules@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_tActivationTime@CCitadel_Ability_Deadpack_Flamethrower@@@@
-.?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_tActiveEndTime@CCitadel_Werewolf_UnloadGun2@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_tAmberRejuvExpireTime@C_CitadelGameRules@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_tBeginTimeWithPrewarm@PlayOfTheGamePlaybackData_t@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_tCancelHoverTime@CCitadel_Ability_Chessmaster_MoveChessPiece@@@@
@@ -7103,6 +7127,7 @@ $ent_weakpoint_hit
 .?AV?$CNetworkVarBase@W4EHideoutButtonAction@@VNetworkVar_m_eHideoutAction@CCitadelHideoutInteractableTrigger@@@@
 .?AV?$CNetworkVarBase@W4EHideoutButtonInteractStyle@@VNetworkVar_m_eInteractStyle@CCitadelHideoutInteractableProp@@@@
 .?AV?$CNetworkVarBase@W4EHideoutPropSlotType_t@@VNetworkVar_m_nSlotType@CCitadelHideoutPropSlot@@@@
+.?AV?$CNetworkVarBase@W4EItemDraftOptionType@@VNetworkVar_m_eType@ItemDraftOption_t@@@@
 .?AV?$CNetworkVarBase@W4ELashGrappleState@@VNetworkVar_m_EGrappleState@CCitadel_Ability_Lash_Ultimate@@@@
 .?AV?$CNetworkVarBase@W4ELeapState_t@@VNetworkVar_m_eLeapState@CCitadel_Ability_Bull_Leap@@@@
 .?AV?$CNetworkVarBase@W4ELockonState@@VNetworkVar_m_eLockonState@LockonTarget_t@@@@
@@ -7245,6 +7270,7 @@ $ent_weakpoint_hit
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bCardIsFlying@CCitadel_Ability_CardToss@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bCastWhileAttached@CCitadel_Ability_Familiar_Ability02@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bCheapEffect@C_EntityFlame@@@@
+.?AV?$CNetworkVarBase@_NVNetworkVar_m_bChristmasBrokerDisabledByLobby@C_CitadelGameRules@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bClientClothCreationSuppressed@CModelState@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bClientSide@C_ColorCorrection@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bClientSideRagdoll@C_BaseEntity@@@@
@@ -7308,7 +7334,6 @@ $ent_weakpoint_hit
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bFlaggedAsCheater@PlayerDataGlobal_t@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bFlashing@CGlowProperty@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bFlicker@CLightComponent@@@@
-.?AV?$CNetworkVarBase@_NVNetworkVar_m_bFloating@CCitadel_Ability_VampireBat_StealLife@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bFloating@CCitadel_MobileResupply@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bFlying@CCitadel_Ability_Artist_FlyingLion@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bFlying@CCitadel_Upgrade_MagicCarpet@@@@
@@ -7395,7 +7420,6 @@ $ent_weakpoint_hit
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsGrabbing@CCitadel_Ability_Tengu_AirLift@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsHelperAvailableNet@CNPC_FamiliarHelper@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsHoldingBomb@CCitadel_Ability_Tengu_AirLift@@@@
-.?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsInCatform@CCitadel_Ability_Nano_CatForm@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsInExpressShot@CCitadel_WeaponUpgrade_ExpressShot@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsInRecast@CCitadel_Ability_Necro_KillSummon@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsLeaping@CCitadel_Ability_Werewolf_KickFlip@@@@
@@ -7416,6 +7440,7 @@ $ent_weakpoint_hit
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsWorld@C_Citadel_DynamicProp@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsZoomed@CCitadel_Ability_PrimaryWeapon@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bJetpackDisabledUntilGrounded@CCitadel_Ability_Deadpack_Rocketeer@@@@
+.?AV?$CNetworkVarBase@_NVNetworkVar_m_bJuggleRunActive@C_Citadel_Hideout_Ball@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bJumped@CCitadel_Ability_Jump@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bKnownTeamMismatch@CBasePlayerController@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bLanded@CCitadel_Ability_Tengu_StoneForm@@@@
@@ -7594,9 +7619,13 @@ $ent_weakpoint_hit
 .?AV?$CObservableNetworkVarStorage@HVNetworkVar_m_iRemainingCharges@C_CitadelBaseAbility@@@@
 .?AV?$CObservableNetworkVarStorage@HVNetworkVar_m_iResonantHealingRegenStacks@CItem_ResonantHealing@@@@
 .?AV?$CObservableNetworkVarStorage@HVNetworkVar_m_nLevel@C_CitadelPlayerPawn@@@@
+.?AV?$CObservableNetworkVarStorage@MVNetworkVar_m_flBombBonusHits@CCitadel_Ability_StickyBomb@@@@
+.?AV?$CObservableNetworkVarStorage@MVNetworkVar_m_flBombBonusKills@CCitadel_Ability_StickyBomb@@@@
 .?AV?$CObservableNetworkVarStorage@MVNetworkVar_m_flZiplineAirDrag@CCitadel_Ability_ZipLine@@@@
 .?AV?$CObservableNetworkVarStorage@VCitadelAbilityUpgradeInfoPacked_t@@VNetworkVar_m_nUpgradeInfo@C_CitadelBaseAbility@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_flAttackTriggeredTime@CCitadel_Ability_Melee_Base@@@@
+.?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_flBeginReelHookTime@CCitadel_Ability_Hook@@@@
+.?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_flBulletShouldExpireTime@CCitadel_Ability_Hook@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_flCooldownEnd@C_CitadelBaseAbility@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_flMovementControlActiveTime@C_CitadelBaseAbility@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_flParrySuccessEndTime@CCitadel_Ability_MeleeParry@@@@
@@ -7609,13 +7638,16 @@ $ent_weakpoint_hit
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_flStateStartTime@CCitadel_Ability_HoldMelee@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_flSuccessfulRiposteTime@CCitadel_Ability_Fencer_Riposte@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_nFastFireEndTime@CCitadel_WeaponUpgrade_BurstFire@@@@
+.?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_tActiveEndTime@CCitadel_Werewolf_UnloadGun2@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_tDrainLifeStopTime@CCitadel_Ability_LifeDrain@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_tSlowStartTime@CCitadel_Ability_LifeDrain@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_tSlowStopTime@CCitadel_Ability_LifeDrain@@@@
 .?AV?$CObservableNetworkVarStorage@W4EFlightState@@VNetworkVar_m_eFlightState@CCitadel_Ability_Tengu_AirLift@@@@
 .?AV?$CObservableNetworkVarStorage@_NVNetworkVar_m_bChanneling@C_CitadelBaseAbility@@@@
+.?AV?$CObservableNetworkVarStorage@_NVNetworkVar_m_bFloating@CCitadel_Ability_VampireBat_StealLife@@@@
 .?AV?$CObservableNetworkVarStorage@_NVNetworkVar_m_bGroundJumpAirDragPenalty@CCitadel_Ability_Jump@@@@
 .?AV?$CObservableNetworkVarStorage@_NVNetworkVar_m_bInCastDelay@C_CitadelBaseAbility@@@@
+.?AV?$CObservableNetworkVarStorage@_NVNetworkVar_m_bIsInCatform@CCitadel_Ability_Nano_CatForm@@@@
 .?AV?$CObservableNetworkVarStorage@_NVNetworkVar_m_bIsSliding@CCitadel_Ability_Slide@@@@
 .?AV?$CObservableNetworkVarStorage@_NVNetworkVar_m_bLeaping@CCitadel_Ability_HornetLeap@@@@
 .?AV?$CObservableNetworkVarStorage@_NVNetworkVar_m_bNeedlesOut@CCitadel_Ability_Nurse_HealingNeedles@@@@
@@ -7959,6 +7991,7 @@ $ent_weakpoint_hit
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Deadpack_MaxHeat@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Deadpack_OverloadedLaunch@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Deadpack_RocketSelfJump@@VCBaseModifier@@@@
+.?AV?$CSubclassFactory@VCCitadel_Modifier_Deadpack_ShootSound@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Deadpack_UltimateGoingDown@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_DeathTax@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_DeathTaxTechAmp@@VCBaseModifier@@@@
@@ -8016,6 +8049,7 @@ $ent_weakpoint_hit
 .?AV?$CSubclassFactory@VCCitadel_Modifier_EtherealBullets_BulletBuff@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_EtherealBullets_Watcher@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_ExplosiveShots@@VCBaseModifier@@@@
+.?AV?$CSubclassFactory@VCCitadel_Modifier_ExpressShotIntrinsic@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Extendable_HealthRegen@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_FamiliarHelper_InvisWatcher@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_FamiliarInfestOwnerWatcher@@VCBaseModifier@@@@
@@ -8062,6 +8096,7 @@ $ent_weakpoint_hit
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Forge_MiniTurret_InnateModifier@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Frank_PainAura@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Frank_PainAura_Target@@VCBaseModifier@@@@
+.?AV?$CSubclassFactory@VCCitadel_Modifier_Frank_ReviveCooldownBuff@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Frank_Reviving@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Frank_SelfZap@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Frank_ShockFullyCharged@@VCBaseModifier@@@@
@@ -8121,6 +8156,7 @@ $ent_weakpoint_hit
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Hero_Testing_Damage_AuraDebuff@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_HideoutIntro@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_HideoutIntroExit@@VCBaseModifier@@@@
+.?AV?$CSubclassFactory@VCCitadel_Modifier_HideoutViewing@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Hideout_Teleport@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_HoldingGoldenIdol@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_HollowPoint_Proc@@VCBaseModifier@@@@
@@ -8223,6 +8259,7 @@ $ent_weakpoint_hit
 .?AV?$CSubclassFactory@VCCitadel_Modifier_MoveChessPieceCooldown@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Muted@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_MysticReverbExplosion@@VCBaseModifier@@@@
+.?AV?$CSubclassFactory@VCCitadel_Modifier_MysticReverbLifesteal@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_MysticReverb_Proc@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_MysticShot@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_MysticalPianoAura@@VCBaseModifier@@@@
@@ -8428,6 +8465,7 @@ $ent_weakpoint_hit
 .?AV?$CSubclassFactory@VCCitadel_Modifier_StanceActive@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_StaticCharge@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_StickyBombAttached@@VCBaseModifier@@@@
+.?AV?$CSubclassFactory@VCCitadel_Modifier_StickyBombBonusDamage@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_StickyBombOnGround@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Stimpak_regen@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_StompDebuff@@VCBaseModifier@@@@
@@ -8678,7 +8716,7 @@ $ent_weakpoint_hit
 .?AV?$CSubclassFactory@VCScaleFunctionAbilityProperty_TechRangeRounded@@VCScaleFunctionBase@@@@
 .?AV?$CSubclassFactory@VCScaleFunctionAbilityProperty_WeaponDamage@@VCScaleFunctionBase@@@@
 .?AV?$CSubclassFactoryDictionary@VCBaseModifier@@$01@@
-.?AV?$CSubclassFactoryDictionary@VCScaleFunctionBase@@$04@@
+.?AV?$CSubclassFactoryDictionary@VCScaleFunctionBase@@$05@@
 .?AV?$CSurfacePropReloadableDataTable@VCExplosionDebrisEffectElement@@@@
 .?AV?$CSurfacePropReloadableDataTable@VCGameSurfaceProperties@@@@
 .?AV?$CSurfacePropReloadableDataTable@VCImpactEffectElement@@@@
@@ -8858,6 +8896,7 @@ $ent_weakpoint_hit
 .?AV?$CUIEvent@$0A@HVCUtlStringToken@@PEBD_N@panorama@@
 .?AV?$CUIEvent@$0A@HVCUtlStringToken@@V1@@panorama@@
 .?AV?$CUIEvent@$0A@H_N@panorama@@
+.?AV?$CUIEvent@$0A@H_NM@panorama@@
 .?AV?$CUIEvent@$0A@I@panorama@@
 .?AV?$CUIEvent@$0A@IHH@panorama@@
 .?AV?$CUIEvent@$0A@IVHeroID_t@@@panorama@@
@@ -8865,6 +8904,7 @@ $ent_weakpoint_hit
 .?AV?$CUIEvent@$0A@IW4ECitadelMatchMode@@W4ECitadelGameMode@@@panorama@@
 .?AV?$CUIEvent@$0A@M@panorama@@
 .?AV?$CUIEvent@$0A@MM@panorama@@
+.?AV?$CUIEvent@$0A@MMMM@panorama@@
 .?AV?$CUIEvent@$0A@MM_NM@panorama@@
 .?AV?$CUIEvent@$0A@MPEAVIUIEvent@panorama@@@panorama@@
 .?AV?$CUIEvent@$0A@PEAV?$CUtlVector@ULifetimeHighScore_t@CCitadelAccountStatCache@@HV?$CUtlVectorMemory_Growable@ULifetimeHighScore_t@CCitadelAccountStatCache@@H$0A@@@@@@panorama@@
@@ -8958,6 +8998,7 @@ $ent_weakpoint_hit
 .?AV?$CUIEvent@$0A@_NV?$CPanelPtr@VCPanel2D@panorama@@@panorama@@@panorama@@
 .?AV?$CUIEvent@$0A@_NW4ECitadelGameMode@@W4ECitadelBotDifficulty@@@panorama@@
 .?AV?$CUIEvent@$0A@_N_N@panorama@@
+.?AV?$CUI_Canvas_DrawCommandLambda@V<lambda_1>@?1??DrawFilledCircle@CUI_Canvas@@QEAAXAEBV?$Vec2D@M@@MAEBVColor@@@Z@@@
 .?AV?$CUI_Canvas_DrawCommandLambda@V<lambda_1>@?1??DrawLine@CUI_Canvas@@QEAAXAEBV?$Vec2D@M@@0AEBVColor@@@Z@@@
 .?AV?$CUI_Canvas_DrawCommandLambda@V<lambda_1>@?1??DrawLineCircle@CUI_Canvas@@QEAAXAEBV?$Vec2D@M@@MAEBVColor@@@Z@@@
 .?AV?$CUI_Canvas_DrawCommandLambda@V<lambda_1>@?4??Clear@CUI_Canvas@@QEAAXAEBVColor@@@Z@@@
@@ -9237,6 +9278,7 @@ $ent_weakpoint_hit
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??BatchRequestData@?$CAsyncDataCache@VMatchID_t@@UMatchDetails_t@@@@QEAAXPEBVMatchID_t@@H@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??BatchRequestData@?$CAsyncDataCache@VMatchID_t@@VCMsgClientToGCGetAccountMatchReportsResponse@@@@QEAAXPEBVMatchID_t@@H@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??BatchRequestData@?$CAsyncDataCache@VMatchID_t@@VCMsgClientToGCGetMatchMetaDataResponse@@@@QEAAXPEBVMatchID_t@@H@Z@@GCSDK@@
+.?AV?$GCClientJobLambda@V<lambda_1>@?1??BatchRequestData@?$CAsyncDataCache@W4EEvent@@VCBaseEventUserData@@@@QEAAXPEBW4EEvent@@H@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??CancelFindMatch@CCitadel_PlayController@@QEAAXXZ@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??CancelPartyInvite@CCitadel_PlayController@@QEAAXI@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??CheckShowIntroPopups@CCitadelIntroPopupsController@@QEAAXPEAVCUI_PopupManager@@@Z@@GCSDK@@
@@ -9296,6 +9338,7 @@ $ent_weakpoint_hit
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??RequestCurrentData@?$CAsyncDataCache@VMatchID_t@@UMatchDetails_t@@@@QEAAPEBUMatchDetails_t@@AEBVMatchID_t@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??RequestCurrentData@?$CAsyncDataCache@VMatchID_t@@VCMsgClientToGCGetAccountMatchReportsResponse@@@@QEAAPEBVCMsgClientToGCGetAccountMatchReportsResponse@@AEBVMatchID_t@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??RequestCurrentData@?$CAsyncDataCache@VMatchID_t@@VCMsgClientToGCGetMatchMetaDataResponse@@@@QEAAPEBVCMsgClientToGCGetMatchMetaDataResponse@@AEBVMatchID_t@@@Z@@GCSDK@@
+.?AV?$GCClientJobLambda@V<lambda_1>@?1??RequestCurrentData@?$CAsyncDataCache@W4EEvent@@VCBaseEventUserData@@@@QEAAPEBVCBaseEventUserData@@AEBW4EEvent@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??RequestCurrentData@?$CPaginatedAsyncDataCache@HV?$CUtlVector@VCitadelNewsEntryID_t@@HV?$CUtlVectorMemory_Growable@VCitadelNewsEntryID_t@@H$0A@@@@@ULatestNewsEntriesPaginationInfo_t@@@@QEAAPEBV?$CUtlVector@VCitadelNewsEntryID_t@@HV?$CUtlVectorMemory_Growable@VCitadelNewsEntryID_t@@H$0A@@@@@AEBH@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??RequestCurrentData@?$CPaginatedAsyncDataCache@UMatchHistoryKey_t@@V?$CUtlVector@VCMsgClientToGCGetMatchHistoryResponse_Match@@HV?$CUtlVectorMemory_Growable@VCMsgClientToGCGetMatchHistoryResponse_Match@@H$0A@@@@@UMatchHistoryPaginationInfo_t@@@@QEAAPEBV?$CUtlVector@VCMsgClientToGCGetMatchHistoryResponse_Match@@HV?$CUtlVectorMemory_Growable@VCMsgClientToGCGetMatchHistoryResponse_Match@@H$0A@@@@@AEBUMatchHistoryKey_t@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??RequestMoreData@?$CPaginatedAsyncDataCache@HV?$CUtlVector@VCitadelNewsEntryID_t@@HV?$CUtlVectorMemory_Growable@VCitadelNewsEntryID_t@@H$0A@@@@@ULatestNewsEntriesPaginationInfo_t@@@@QEAAPEBV?$CUtlVector@VCitadelNewsEntryID_t@@HV?$CUtlVectorMemory_Growable@VCitadelNewsEntryID_t@@H$0A@@@@@AEBH@Z@@GCSDK@@
@@ -9312,6 +9355,7 @@ $ent_weakpoint_hit
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??ScheduleBatchRequest@?$CAsyncDataCache@VMatchID_t@@UMatchDetails_t@@@@AEAAXM@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??ScheduleBatchRequest@?$CAsyncDataCache@VMatchID_t@@VCMsgClientToGCGetAccountMatchReportsResponse@@@@AEAAXM@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??ScheduleBatchRequest@?$CAsyncDataCache@VMatchID_t@@VCMsgClientToGCGetMatchMetaDataResponse@@@@AEAAXM@Z@@GCSDK@@
+.?AV?$GCClientJobLambda@V<lambda_1>@?1??ScheduleBatchRequest@?$CAsyncDataCache@W4EEvent@@VCBaseEventUserData@@@@AEAAXM@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??SelectHero@CCitadel_PlayController@@QEAAXVHeroID_t@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??SetDefaultCastingMode@CCitadel_PopupSettings@@AEAAXH@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??SetDesiresLaningTogether@CCitadel_PlayController@@QEAAX_N@Z@@GCSDK@@
@@ -9322,7 +9366,7 @@ $ent_weakpoint_hit
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??SetPartyTeam@CCitadel_PlayController@@QEAAXW4ECitadelLobbyTeam@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??SetPrivateLobbyBotDifficulty@CCitadel_PlayController@@QEAAXW4ECitadelBotDifficulty@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??SetPrivateLobbyCheatsEnabled@CCitadel_PlayController@@QEAAX_N@Z@@GCSDK@@
-.?AV?$GCClientJobLambda@V<lambda_1>@?1??SetPrivateLobbyCorruptedItemShopSpawnMinutes@CCitadel_PlayController@@QEAAXI@Z@@GCSDK@@
+.?AV?$GCClientJobLambda@V<lambda_1>@?1??SetPrivateLobbyChristmasBrokerEnabled@CCitadel_PlayController@@QEAAX_N@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??SetPrivateLobbyDuplicateHeroesEnabled@CCitadel_PlayController@@QEAAX_N@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??SetPrivateLobbyGameMode@CCitadel_PlayController@@QEAAXW4ECitadelGameMode@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??SetPrivateLobbyPubliclyVisible@CCitadel_PlayController@@QEAAX_N@Z@@GCSDK@@
@@ -9344,6 +9388,7 @@ $ent_weakpoint_hit
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??ThinkIntroActions@CCitadelHideoutController@@AEAAXXZ@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??UnequipItem@CCitadelEconController@@QEAAXVitemid_t@@VHeroID_t@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??Update@CCitadelClientAccountEvent@@QEAAXXZ@@GCSDK@@
+.?AV?$GCClientJobLambda@V<lambda_1>@?1??Xmas2026ClaimHideoutPresent@@YAXPEBVCCitadelHideoutInteractableProp@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??citadel_build_tag_picker@@YAXAEBVCCommandContext@@AEBVCCommand@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??citadel_commend_player@@YAXAEBVCCommandContext@@AEBVCCommand@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??citadel_fetch_cheat_reports@@YAXAEBVCCommandContext@@AEBVCCommand@@@Z@@GCSDK@@
@@ -9359,7 +9404,6 @@ $ent_weakpoint_hit
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??event_reset_state@@YAXAEBVCCommandContext@@AEBVCCommand@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?1??mod_status@@YAXAEBVCCommandContext@@AEBVCCommand@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?4??EventRosterSelectCancel@CCitadel_UI_Popup_RosterSelect@@AEAA_NXZ@@GCSDK@@
-.?AV?$GCClientJobLambda@V<lambda_1>@?4??HandleHideoutInteractAction@@YAXPEAVC_BaseEntity@@PEAVIHideoutInteractable@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?4??OnBookUnlockItemConfirm@CCitadel_UI_UnlockItem@@AEAAXVBookID_t@@VBookUnlockID_t@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?5??AcceptPartyInvite@CCitadel_PlayController@@QEAAXVPartyID_t@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?6??CopyPlayerBuild@CCitadelHeroBuildsManager@@QEAA_NPEBDVMatchID_t@@AEBVCMsgMatchMetaDataContents_Players@@@Z@@GCSDK@@
@@ -9372,6 +9416,7 @@ $ent_weakpoint_hit
 .?AV?$GCClientJobLambda@V<lambda_1>@?BA@??ReconcileNewPlayerProgress@@YAXXZ@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?BD@??ConnectToLobby@CCitadelClientGCSystem@@QEAAX_N0@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?CE@??BGetReconnectInfo@CCitadelClientGCSystem@@AEAA_NPEAVCClientReconnectInfo@@@Z@@GCSDK@@
+.?AV?$GCClientJobLambda@V<lambda_1>@?L@??HandleHideoutInteractAction@@YAXPEAVC_BaseEntity@@PEAVIHideoutInteractable@@@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?L@??SendChatTextMessage@CCitadelChatController@@QEAAXAEBUChatChannelID_t@@PEBD@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?M@??ConnectToAddress@CCitadelClientGCSystem@@QEAAXPEBD_N@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_2>@?1??CopyPlayerBuild@CCitadelHeroBuildsManager@@QEAA_NPEBDVMatchID_t@@AEBVCMsgMatchMetaDataContents_Players@@@Z@@GCSDK@@
@@ -9534,15 +9579,14 @@ $ent_weakpoint_hit
 .?AV?$_Func_impl_no_alloc@V<lambda_12>@?1??Reset@CCitadelHud_DamageEvent_Indicator@@QEAA_NXZ@_NPEAVCPanel2D@panorama@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_12>@?1??UpdateDirtyPanel@CCitadel_Hud_Quickbuy@@EEAAXXZ@PEAVCPanel2D@panorama@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_13>@?1??UpdateDirtyPanel@CCitadel_Hud_Quickbuy@@EEAAXXZ@XPEAVCPanel2D@panorama@@H@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_14>@?6???R<lambda_17>@?1??UpdateKothCashInMeter@CCitadel_Hud_Koth@@AEAAXXZ@QEBA@H@Z@PEAVCCitadel_UI_HeroImage@@H@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_14>@?6???R<lambda_8>@?1??UpdateKothCashInMeter@CCitadel_Hud_Koth@@AEAAXXZ@QEBA@H@Z@PEAVCCitadel_UI_HeroImage@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_14>@?BI@??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@XPEAVCPanel2D@panorama@@H@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_15>@?6???R<lambda_17>@?1??UpdateKothCashInMeter@CCitadel_Hud_Koth@@AEAAXXZ@QEBA@H@Z@XPEAVCCitadel_UI_HeroImage@@H@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_16>@?1???R<lambda_18>@?CB@??UpdateDirtyPanel@CCitadel_DB_PostGame_Scoreboard_New@@EEAAXXZ@QEBA@PEAVCPanel2D@panorama@@H@Z@XPEAVCCitadelModIcon@@H@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_15>@?6???R<lambda_8>@?1??UpdateKothCashInMeter@CCitadel_Hud_Koth@@AEAAXXZ@QEBA@H@Z@XPEAVCCitadel_UI_HeroImage@@H@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_16>@?1???R<lambda_19>@?CG@??UpdateDirtyPanel@CCitadel_DB_PostGame_Scoreboard_New@@EEAAXXZ@QEBA@PEAVCPanel2D@panorama@@H@Z@XPEAVCCitadelModIcon@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_16>@?1??UpdateDirtyPanel@CCitadelHeroCard@@MEAAXXZ@XPEAVCCitadel_UI_AvatarImage@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_16>@?1??UpdateDirtyPanel@CCitadel_DB_Page_PostGame_New@@EEAAXXZ@XPEAVCPanel2D@panorama@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_16>@?1??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@XPEAVCPanel2D@panorama@@H@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_18>@?CB@??UpdateDirtyPanel@CCitadel_DB_PostGame_Scoreboard_New@@EEAAXXZ@XPEAVCPanel2D@panorama@@H@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_18>@?FM@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@XPEAVCPanel2D@panorama@@H@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_19>@?CG@??UpdateDirtyPanel@CCitadel_DB_PostGame_Scoreboard_New@@EEAAXXZ@XPEAVCPanel2D@panorama@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$IterateChildrenOfType@VCCitadel_Hud_PlayerIntents_Player@@@CPanel2D@panorama@@QEAA_NAEBV?$function@$$A6A_NPEAVCCitadel_Hud_PlayerIntents_Player@@@Z@std@@@Z@_NPEAV23@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$IterateChildrenOfType@VCCitadel_Hud_TopBar_Player@@@CPanel2D@panorama@@QEAA_NAEBV?$function@$$A6A_NPEAVCCitadel_Hud_TopBar_Player@@@Z@std@@@Z@_NPEAV23@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$IterateChildrenOfType@VCCitadel_ShopModView@@@CPanel2D@panorama@@QEAA_NAEBV?$function@$$A6A_NPEAVCCitadel_ShopModView@@@Z@std@@@Z@_NPEAV23@@std@@
@@ -9612,8 +9656,7 @@ $ent_weakpoint_hit
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_14>@?BI@??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_14>@?BI@??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_16>@?1??UpdateDirtyPanel@CCitadel_DB_Page_PostGame_New@@EEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_16>@?1??UpdateDirtyPanel@CCitadel_DB_Page_PostGame_New@@EEAAXXZ@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_16>@?1??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_16>@?1??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@@Z@PEAV32@H@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_18>@?CB@??UpdateDirtyPanel@CCitadel_DB_PostGame_Scoreboard_New@@EEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_18>@?CB@??UpdateDirtyPanel@CCitadel_DB_PostGame_Scoreboard_New@@EEAAXXZ@@Z@PEAV32@H@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_18>@?FM@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_18>@?FM@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@@Z@PEAV32@H@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_19>@?CG@??UpdateDirtyPanel@CCitadel_DB_PostGame_Scoreboard_New@@EEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_19>@?CG@??UpdateDirtyPanel@CCitadel_DB_PostGame_Scoreboard_New@@EEAAXXZ@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1???R3?1???R<lambda_4>@?9??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@QEBA@PEAV12@H@Z@QEBA@0H@Z@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV1?1???R1?1???R<lambda_4>@?9??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@QEBA@0H@Z@QEBA@0H@Z@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1???R3?1??UpdateMatchHistoryTab@CCitadel_DB_Page_RankedSeason@@AEAAXXZ@QEBA@PEAV12@H@Z@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV1?1???R1?1??UpdateMatchHistoryTab@CCitadel_DB_Page_RankedSeason@@AEAAXXZ@QEBA@0H@Z@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1???R<lambda_4>@?9??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@QEBA@PEAV12@H@Z@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV1?1???R<lambda_4>@?9??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@QEBA@0H@Z@@Z@PEAV32@H@std@@
@@ -9626,6 +9669,8 @@ $ent_weakpoint_hit
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_Tooltip_WinStreakBonus@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV1?1??UpdateDirtyPanel@CCitadel_Tooltip_WinStreakBonus@@UEAAXXZ@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_BuildSelector@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV1?1??UpdateDirtyPanel@CCitadel_UI_BuildSelector@@UEAAXXZ@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_PlayersList@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV1?1??UpdateDirtyPanel@CCitadel_UI_PlayersList@@UEAAXXZ@@Z@PEAV32@H@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_Popup_ItemChoice@@EEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV1?1??UpdateDirtyPanel@CCitadel_UI_Popup_ItemChoice@@EEAAXXZ@@Z@PEAV32@H@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_Popup_PlayerChoice@@EEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV1?1??UpdateDirtyPanel@CCitadel_UI_Popup_PlayerChoice@@EEAAXXZ@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_ScrollShortcuts@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV1?1??UpdateDirtyPanel@CCitadel_UI_ScrollShortcuts@@UEAAXXZ@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1??UpdateMatchHistoryTab@CCitadel_DB_Page_RankedSeason@@AEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV1?1??UpdateMatchHistoryTab@CCitadel_DB_Page_RankedSeason@@AEAAXXZ@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_1>@?1??UpdateVoiceLines@CCitadel_DB_Page_HeroVOTest@@AEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV1?1??UpdateVoiceLines@CCitadel_DB_Page_HeroVOTest@@AEAAXXZ@@Z@PEAV32@H@std@@
@@ -9650,6 +9695,7 @@ $ent_weakpoint_hit
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_2>@?1??UpdateDirtyPanel@CCitadel_UI_Radial@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_2>@?1??UpdateDirtyPanel@CCitadel_UI_Radial@@UEAAXXZ@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_2>@?1??UpdateRoster@CCitadel_DB_Page_HeroVOTest@@AEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_2>@?1??UpdateRoster@CCitadel_DB_Page_HeroVOTest@@AEAAXXZ@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_2>@?1??UpdateTeamPlayers@CCitadel_Hud_RankedPlayerSummary@@AEAAXPEAV12@H@Z@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_2>@?1??UpdateTeamPlayers@CCitadel_Hud_RankedPlayerSummary@@AEAAX0H@Z@@Z@PEAV32@H@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_2>@?CO@??UpdateDirtyPanel@CCitadel_DB_Page_Xmas2026@@MEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_2>@?CO@??UpdateDirtyPanel@CCitadel_DB_Page_Xmas2026@@MEAAXXZ@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_3>@?1???R<lambda_2>@?1??InitScreen@CCitadel_DB_PostGame_Progress_HeroReleaseVoteResults@@UEAAXAEBVCMsgPostGameProgressData@@_N@Z@QEBA@PEAV12@H@Z@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_3>@?1???R<lambda_2>@?1??InitScreen@CCitadel_DB_PostGame_Progress_HeroReleaseVoteResults@@UEAAXAEBVCMsgPostGameProgressData@@_N@Z@QEBA@0H@Z@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_3>@?1??InitScreen@CCitadel_DB_PostGame_Progress_HeroReleaseVoteResults@@UEAAXAEBVCMsgPostGameProgressData@@_N@Z@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_3>@?1??InitScreen@CCitadel_DB_PostGame_Progress_HeroReleaseVoteResults@@UEAAXAEBVCMsgPostGameProgressData@@_N@Z@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_3>@?1??UpdateAirMoveRow@CCitadel_AbilityHUDElement_Dash@@AEAAXPEAV12@0_NHH@Z@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_3>@?1??UpdateAirMoveRow@CCitadel_AbilityHUDElement_Dash@@AEAAX00_NHH@Z@@Z@PEAV32@H@std@@
@@ -9667,7 +9713,7 @@ $ent_weakpoint_hit
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_4>@?1??Update@CCitadel_Hud_Health_Container@@QEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_4>@?1??Update@CCitadel_Hud_Health_Container@@QEAAXXZ@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_4>@?1??UpdateDirtyPanel@CCitadel_ShopModsFiltered@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_4>@?1??UpdateDirtyPanel@CCitadel_ShopModsFiltered@@UEAAXXZ@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_4>@?9??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_4>@?9??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@@Z@PEAV32@H@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_4>@?CA@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_4>@?CA@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@@Z@PEAV32@H@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_4>@?FI@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_4>@?FI@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_5>@?1??InitScreen@CCitadel_DB_PostGame_Progress_MVP@@UEAAXAEBVCMsgPostGameProgressData@@_N@Z@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_5>@?1??InitScreen@CCitadel_DB_PostGame_Progress_MVP@@UEAAXAEBVCMsgPostGameProgressData@@_N@Z@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_5>@?1??UpdateComponentModList@CCitadel_Tooltip_ModDetails@@AEAAXPEBUCitadelAbilityVData@@@Z@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_5>@?1??UpdateComponentModList@CCitadel_Tooltip_ModDetails@@AEAAXPEBUCitadelAbilityVData@@@Z@@Z@PEAV32@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???$UpdateSnippetPanelList@VCPanel2D@panorama@@V<lambda_5>@?1??UpdateShowcase@CCitadel_DB_Page_Profile@@AEAAXXZ@@panorama@@YAXPEAVCPanel2D@2@HPEBDAEBV<lambda_5>@?1??UpdateShowcase@CCitadel_DB_Page_Profile@@AEAAXXZ@@Z@PEAV32@H@std@@
@@ -9690,6 +9736,7 @@ $ent_weakpoint_hit
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???R1?1??EventResetSelectedSettingsSections@CCitadel_PopupSettings@@AEAAXPEAVCUI_Popup@@@Z@QEBA@XZ@XPEAVCPanel2D@panorama@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???R1?1??RecreateIconPanels@CCitadelModsPurchasedPanel@@QEAAXXZ@QEBA@PEAVCPanel2D@panorama@@H@Z@PEAVCCitadelModIcon@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???R1?1??UTIL_UpdateEnemyAbilitiesWithBehaviorList@@YA_NPEAVCPanel2D@panorama@@PEBVCCitadelPlayerController@@W4EAbilityBehavior_t@@@Z@QEBA@0H@Z@PEAVCImagePanel@4@H@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???R1?1??UpdateDirtyPanel@CCitadel_UI_Popup_PlayerChoice@@EEAAXXZ@QEBA@PEAVCPanel2D@panorama@@H@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???R1?1??UpdateMatchHistoryTab@CCitadel_DB_Page_RankedSeason@@AEAAXXZ@QEBA@PEAVCPanel2D@panorama@@H@Z@XPEAV45@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???R<lambda_4>@?9??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@QEBA@PEAVCPanel2D@panorama@@H@Z@XPEAV56@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1???R<lambda_8>@?1??UpdateLeaderboardEntries@CCitadel_UI_Popup_GlobalLeaderboards@@AEAAXXZ@QEBA@PEAVCPanel2D@panorama@@H@Z@XPEAVCCitadel_UI_HeroImage@@H@std@@
@@ -9741,6 +9788,8 @@ $ent_weakpoint_hit
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_BuildSelector@@UEAAXXZ@XPEAVCPanel2D@panorama@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_FriendsListEntry@@UEAAXXZ@XPEAVCButton@panorama@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_PlayersList@@UEAAXXZ@XPEAVCPanel2D@panorama@@H@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_Popup_ItemChoice@@EEAAXXZ@XPEAVCPanel2D@panorama@@H@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_Popup_PlayerChoice@@EEAAXXZ@XPEAVCPanel2D@panorama@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??UpdateDirtyPanel@CCitadel_UI_ScrollShortcuts@@UEAAXXZ@XPEAVCPanel2D@panorama@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??UpdateItemCategoryFilters@CCitadel_UI_ShopFilters@@AEAAXXZ@_NPEAVCToggleButton@panorama@@@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??UpdateMatchHistoryMiniDisplay@CCitadel_DB_Page_Profile@@AEAAXXZ@XPEAVCCitadelMatchHistoryBlockLarge@@H@std@@
@@ -9774,6 +9823,7 @@ $ent_weakpoint_hit
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?7???$RunCodeInSimulation@V<lambda_1>@?1??SetAG2ControlParameterBool@CGame_UI_ScenePanel@@QEAAXPEBD0_N@Z@@CGame_UI_ScenePanel@@QEAAXV1?1??SetAG2ControlParameterBool@2@QEAAXPEBD0_N@Z@@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?7???$RunCodeInSimulation@V<lambda_1>@?1??SetAG2ControlParameterSymbol@CGame_UI_ScenePanel@@QEAAXPEBD00@Z@@CGame_UI_ScenePanel@@QEAAXV1?1??SetAG2ControlParameterSymbol@2@QEAAXPEBD00@Z@@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?7???$RunCodeInSimulation@V<lambda_1>@?1??SpawnHeroRevealCard@CCitadel_Hud_Pregame_HeroReveal@@AEAAXHH@Z@@CGame_UI_ScenePanel@@QEAAXV1?1??SpawnHeroRevealCard@CCitadel_Hud_Pregame_HeroReveal@@AEAAXHH@Z@@Z@X$$V@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_1>@?7???$RunCodeInSimulation@V<lambda_2>@?1??UpdateDirtyPanel@CCitadel_Xmas2026PresentScene@@MEAAXXZ@@CGame_UI_ScenePanel@@QEAAXV<lambda_2>@?1??UpdateDirtyPanel@CCitadel_Xmas2026PresentScene@@MEAAXXZ@@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?7???$RunCodeInSimulation@V<lambda_2>@?BG@??UpdateDirtyPanel@CCitadel_UI_Popup_RankedSeasonCompleted@@EEAAXXZ@@CGame_UI_ScenePanel@@QEAAXV<lambda_2>@?BG@??UpdateDirtyPanel@CCitadel_UI_Popup_RankedSeasonCompleted@@EEAAXXZ@@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?7??CheckForScratchRenderTargetChanges@CRenderingPipelineCitadel@@QEAAXAEBURenderViewport_t@@_N@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_1>@?7??FireEntityInput@CGame_UI_ScenePanel@@QEAAXPEBD00@Z@X$$V@std@@
@@ -9918,6 +9968,7 @@ $ent_weakpoint_hit
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?BJ@??RefineNode@RayTracingEnvironment@@AEAAXHPEBHHPEBUTriangleBounds_t@@V?$Vec3D@M@@2HPEAVCUtlMultiJobProcessor@@@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?CF@??GameShutdown@CBuildCubemapsGameSystem@@UEAAXAEBUEventGameShutdown_t@@@Z@XPEBX@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?CK@??GameShutdown@CSparseShadowTreeGameSystem@@UEAAXAEBUEventGameShutdown_t@@@Z@XPEBX@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_2>@?CO@??UpdateDirtyPanel@CCitadel_DB_Page_Xmas2026@@MEAAXXZ@XPEAVCPanel2D@panorama@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?DE@??QuarterSizeAttrWithBoxFilter@CSOAContainer@@QEAAXAEBV3@HHPEAVCCallQueue@@@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_2>@?O@??FireEventsOnBodyMovementAsync@CPathSimple@@UEAAXIAEBVVectorWS@@0AEAV?$CUtlLeanVector@V?$function@$$A6AXXZ@std@@HVCMemAllocAllocator@@@@@Z@X$$V@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_3>@?1???R<lambda_2>@?1??InitFilters@CCitadel_UI_ShopFilters@@AEAAXXZ@QEBA@PEAVCToggleButton@panorama@@@Z@_NPEAV56@@std@@
@@ -9968,7 +10019,7 @@ $ent_weakpoint_hit
 .?AV?$_Func_impl_no_alloc@V<lambda_4>@?2??InitScreen@CCitadel_DB_PostGame_Progress_MVP@@UEAAXAEBVCMsgPostGameProgressData@@_N@Z@XPEAVCCitadel_DB_PostGame_Award@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_4>@?9??UpdateDirtyPanel@CCitadel_UI_HideoutInWorldRanked@@UEAAXXZ@XPEAVCPanel2D@panorama@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_4>@?BK@??FireEventsOnBodyMovementAsync@CPathSimple@@UEAAXIAEBVVectorWS@@0AEAV?$CUtlLeanVector@V?$function@$$A6AXXZ@std@@HVCMemAllocAllocator@@@@@Z@X$$V@std@@
-.?AV?$_Func_impl_no_alloc@V<lambda_4>@?CA@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@XPEAVCPanel2D@panorama@@H@std@@
+.?AV?$_Func_impl_no_alloc@V<lambda_4>@?FI@??UpdateDirtyPanel@CCitadel_Tooltip_ModDetails@@EEAAXXZ@XPEAVCPanel2D@panorama@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_5>@?1??InitScreen@CCitadel_DB_PostGame_Progress_MVP@@UEAAXAEBVCMsgPostGameProgressData@@_N@Z@XPEAVCPanel2D@panorama@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_5>@?1??UpdateChallengeStatusRow@CCitadel_UI_HeroChallengeStatus@@QEAAXPEAVCPanel2D@panorama@@IPEAV?$CUtlVector@VHeroID_t@@HV?$CUtlVectorMemory_Growable@VHeroID_t@@H$0A@@@@@_N@Z@XPEAVCCitadel_UI_HeroImage@@H@std@@
 .?AV?$_Func_impl_no_alloc@V<lambda_5>@?1??UpdateComponentModList@CCitadel_Tooltip_ModDetails@@AEAAXPEBUCitadelAbilityVData@@@Z@XPEAVCPanel2D@panorama@@H@std@@
@@ -10406,6 +10457,8 @@ $ent_weakpoint_hit
 .?AVCCitadelClientMsg_HideoutUpdateHeroReleaseVoteTally@@
 .?AVCCitadelClientMsg_HideoutUpdateHeroReleaseVoteTally_VoteRoundToTallyEntry_DoNotUse@@
 .?AVCCitadelClientMsg_HideoutUpdateHeroReleaseVoteTally_t@@
+.?AVCCitadelClientMsg_HideoutViewingExit@@
+.?AVCCitadelClientMsg_HideoutViewingExit_t@@
 .?AVCCitadelClientMsg_HitMismatch@@
 .?AVCCitadelClientMsg_HitMismatch_t@@
 .?AVCCitadelClientMsg_MapLine@@
@@ -10451,7 +10504,6 @@ $ent_weakpoint_hit
 .?AVCCitadelFamiliarClonePlayerPawn@@
 .?AVCCitadelFamiliarClone_MovementServices@@
 .?AVCCitadelFlexUnlockMessage@@
-.?AVCCitadelFullscreenTriRenderer@@
 .?AVCCitadelGaffer@@
 .?AVCCitadelGafferToolObject@@
 .?AVCCitadelGameAccountClient@@
@@ -11553,6 +11605,7 @@ $ent_weakpoint_hit
 .?AVCCitadel_DB_Page_RankedSeason@@
 .?AVCCitadel_DB_Page_Training@@
 .?AVCCitadel_DB_Page_Watch@@
+.?AVCCitadel_DB_Page_Xmas2026@@
 .?AVCCitadel_DB_PostGame_Award@@
 .?AVCCitadel_DB_PostGame_PlayerContextMenu@@
 .?AVCCitadel_DB_PostGame_Progress_Accolade@@
@@ -11639,6 +11692,7 @@ $ent_weakpoint_hit
 .?AVCCitadel_Hud_ScreenEffect_Muted@@
 .?AVCCitadel_Hud_ScreenEffect_Silenced@@
 .?AVCCitadel_Hud_ScreenEffect_Stunned@@
+.?AVCCitadel_Hud_ScreenEffect_Whiteout@@
 .?AVCCitadel_Hud_Shields_Container@@
 .?AVCCitadel_Hud_SoulAP_Container@@
 .?AVCCitadel_Hud_TopBar@@
@@ -12065,6 +12119,7 @@ $ent_weakpoint_hit
 .?AVCCitadel_Modifier_Deadpack_MaxHeatVData@@
 .?AVCCitadel_Modifier_Deadpack_OverloadedLaunch@@
 .?AVCCitadel_Modifier_Deadpack_RocketSelfJump@@
+.?AVCCitadel_Modifier_Deadpack_ShootSound@@
 .?AVCCitadel_Modifier_Deadpack_UltimateGoingDown@@
 .?AVCCitadel_Modifier_DeathTax@@
 .?AVCCitadel_Modifier_DeathTaxTechAmp@@
@@ -12147,6 +12202,7 @@ $ent_weakpoint_hit
 .?AVCCitadel_Modifier_EtherealBullets_BulletBuff@@
 .?AVCCitadel_Modifier_EtherealBullets_Watcher@@
 .?AVCCitadel_Modifier_ExplosiveShots@@
+.?AVCCitadel_Modifier_ExpressShotIntrinsic@@
 .?AVCCitadel_Modifier_Extendable_HealthRegen@@
 .?AVCCitadel_Modifier_FamiliarHelper_InvisWatcher@@
 .?AVCCitadel_Modifier_FamiliarInfestOwnerWatcher@@
@@ -12216,6 +12272,7 @@ $ent_weakpoint_hit
 .?AVCCitadel_Modifier_Frank_PainAuraVData@@
 .?AVCCitadel_Modifier_Frank_PainAura_Target@@
 .?AVCCitadel_Modifier_Frank_PainAura_TargetVData@@
+.?AVCCitadel_Modifier_Frank_ReviveCooldownBuff@@
 .?AVCCitadel_Modifier_Frank_Reviving@@
 .?AVCCitadel_Modifier_Frank_SelfZap@@
 .?AVCCitadel_Modifier_Frank_ShockFullyCharged@@
@@ -12303,6 +12360,8 @@ $ent_weakpoint_hit
 .?AVCCitadel_Modifier_HideoutIntro@@
 .?AVCCitadel_Modifier_HideoutIntroExit@@
 .?AVCCitadel_Modifier_HideoutIntroVData@@
+.?AVCCitadel_Modifier_HideoutViewing@@
+.?AVCCitadel_Modifier_HideoutViewingVData@@
 .?AVCCitadel_Modifier_Hideout_Teleport@@
 .?AVCCitadel_Modifier_Hideout_TeleportVData@@
 .?AVCCitadel_Modifier_HoldingGoldenIdol@@
@@ -12359,6 +12418,7 @@ $ent_weakpoint_hit
 .?AVCCitadel_Modifier_Invis@@
 .?AVCCitadel_Modifier_InvisFading@@
 .?AVCCitadel_Modifier_InvisVData@@
+.?AVCCitadel_Modifier_ItemChoice@@
 .?AVCCitadel_Modifier_ItemPickupAura@@
 .?AVCCitadel_Modifier_ItemPickupAuraTarget@@
 .?AVCCitadel_Modifier_ItemPickupAuraVData@@
@@ -12454,6 +12514,7 @@ $ent_weakpoint_hit
 .?AVCCitadel_Modifier_MutedVData@@
 .?AVCCitadel_Modifier_MysticReverbExplosion@@
 .?AVCCitadel_Modifier_MysticReverbExplosionVData@@
+.?AVCCitadel_Modifier_MysticReverbLifesteal@@
 .?AVCCitadel_Modifier_MysticReverb_Proc@@
 .?AVCCitadel_Modifier_MysticReverb_ProcVData@@
 .?AVCCitadel_Modifier_MysticShot@@
@@ -12572,6 +12633,7 @@ $ent_weakpoint_hit
 .?AVCCitadel_Modifier_PetrifyVData@@
 .?AVCCitadel_Modifier_Pillar@@
 .?AVCCitadel_Modifier_PillarVData@@
+.?AVCCitadel_Modifier_PlayerChoice@@
 .?AVCCitadel_Modifier_PlayerDisconnected@@
 .?AVCCitadel_Modifier_PlayerPinged@@
 .?AVCCitadel_Modifier_PoisonJar_Debuff@@
@@ -12769,6 +12831,7 @@ $ent_weakpoint_hit
 .?AVCCitadel_Modifier_StaticChargeVData@@
 .?AVCCitadel_Modifier_StickyBombAttached@@
 .?AVCCitadel_Modifier_StickyBombAttachedVData@@
+.?AVCCitadel_Modifier_StickyBombBonusDamage@@
 .?AVCCitadel_Modifier_StickyBombOnGround@@
 .?AVCCitadel_Modifier_StickyBombOnGroundVData@@
 .?AVCCitadel_Modifier_Stimpak_regen@@
@@ -13022,6 +13085,7 @@ $ent_weakpoint_hit
 .?AVCCitadel_Neutral_SelfCastModifier@@
 .?AVCCitadel_Neutral_SelfCastModifierVData@@
 .?AVCCitadel_NewYears_Fireworks@@
+.?AVCCitadel_NewYears_FireworksVData@@
 .?AVCCitadel_ObjectivesTooltip@@
 .?AVCCitadel_Omnicharge_Pendant@@
 .?AVCCitadel_ParticleManager@@
@@ -13201,12 +13265,14 @@ $ent_weakpoint_hit
 .?AVCCitadel_UI_Popup_GlobalLeaderboards@@
 .?AVCCitadel_UI_Popup_HeroDebut@@
 .?AVCCitadel_UI_Popup_HeroSettingsNotice@@
+.?AVCCitadel_UI_Popup_ItemChoice@@
 .?AVCCitadel_UI_Popup_JoinForum@@
 .?AVCCitadel_UI_Popup_JoinOrCreateParty@@
 .?AVCCitadel_UI_Popup_Keybind@@
 .?AVCCitadel_UI_Popup_KeybindMap@@
 .?AVCCitadel_UI_Popup_MatchmakingIdle@@
 .?AVCCitadel_UI_Popup_PartyInviteFriend@@
+.?AVCCitadel_UI_Popup_PlayerChoice@@
 .?AVCCitadel_UI_Popup_PlayerFeedback@@
 .?AVCCitadel_UI_Popup_PlaytestUser@@
 .?AVCCitadel_UI_Popup_PostMatchSurvey@@
@@ -13329,6 +13395,7 @@ $ent_weakpoint_hit
 .?AVCCitadel_Werewolf_UnloadGun@@
 .?AVCCitadel_Werewolf_UnloadGunVData@@
 .?AVCCitadel_XPOrbVData@@
+.?AVCCitadel_Xmas2026PresentScene@@
 .?AVCCitadel_iConvarPanoramaSetter@@
 .?AVCClientAlphaProperty@@
 .?AVCClientAlphaPropertyMgr@@
@@ -14366,8 +14433,8 @@ $ent_weakpoint_hit
 .?AVCMsgEnableSatVolumesEvent@@
 .?AVCMsgEquippedItemList@@
 .?AVCMsgEventAction@@
-.?AVCMsgEventActionGrantLootListRewardData@@
 .?AVCMsgEventActionGrantResult@@
+.?AVCMsgEventActionGrantRewardData_LootList@@
 .?AVCMsgExtractGems@@
 .?AVCMsgExtractGemsResponse@@
 .?AVCMsgFireBullets@@
@@ -15466,6 +15533,10 @@ $ent_weakpoint_hit
 .?AVCSkyboxReference@@
 .?AVCSlider@panorama@@
 .?AVCSlottedSlider@panorama@@
+.?AVCSnowOcclusionCaptureRenderer@@
+.?AVCSnowTrailRenderer@@
+.?AVCSnowTrailViewRenderer@@
+.?AVCSnowfallRenderer@@
 .?AVCSocketIterator@@
 .?AVCSoundArea@@
 .?AVCSoundAreaGameSystem@@
@@ -16577,6 +16648,7 @@ $ent_weakpoint_hit
 .?AW4EHideoutButtonAction@@
 .?AW4EHideoutButtonInteractStyle@@
 .?AW4EHideoutPropSlotType_t@@
+.?AW4EItemDraftOptionType@@
 .?AW4EItemDraftPanelState@@
 .?AW4EItemPurchaseSource@@
 .?AW4EItemSlotTypes_t@@
@@ -16997,6 +17069,7 @@ $ent_weakpoint_hit
 :BAD OBJECT
 :Blowfish part of OpenSSL 1.0.2j  26 Sep 2016
 :EXTERNAL TYPE %s\n
+;<}\v<}\v<}\v<}\vC_TonemapController2
 ;sv_pausable;sv_cheats
 <!-- dmx encoding keyvalues2_noids 4 format vtex 1 -->\n"CDmeVtex"\n{\n\t"m_inputTextureArray" "element_array"\n\t[\n
 <%d:%llu>
@@ -17066,6 +17139,7 @@ $ent_weakpoint_hit
 <unsupported>
 == %d Entities Dumped\n
 == PulseGraphDef ==\n
+============= Attempt to find a deployment position =============
 ==============   %d items with overrides   ===============\n
 ==============   Corrupted Overrides   ===============\n
 ==============   Corrupted Penalties (%d items)   ===============\n
@@ -17128,6 +17202,7 @@ $ent_weakpoint_hit
 ?ToString@Value@v8@@QEBA?AV?$MaybeLocal@VString@v8@@@2@V?$Local@VContext@v8@@@2@@Z
 ?Value@External@v8@@QEBAPEAXXZ
 ?Value@Number@v8@@QEBANXZ
+@BKK3C
 @fff>fff>fff>fff>
 @keyframes 
 @keyframes '%s'\r\n{\r\n
@@ -17519,6 +17594,7 @@ ActiveBuild
 ActiveControllerTypeChanged
 ActiveFilterSigil%s
 ActiveMatchCount
+ActiveModifierHotEntries
 ActiveModifiers
 ActiveRadius
 ActiveReloadPercent
@@ -18755,9 +18831,9 @@ C:\buildworker\citadel_rel_win64\build\src\game\client\c_rope.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\client\c_te_effect_dispatch.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\client\c_triggers.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\client\cdll_client_int.cpp
-C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\c_citadel_player_pawn.cpp:2411
-C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\c_citadel_player_pawn.cpp:2769
-C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\c_citadel_player_pawn.cpp:2906
+C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\c_citadel_player_pawn.cpp:2432
+C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\c_citadel_player_pawn.cpp:2790
+C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\c_citadel_player_pawn.cpp:2927
 C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\c_playerspraydecal.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\citadel_musicmanager.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\citadel_thirdpersoncamera.cpp:1652
@@ -18766,6 +18842,8 @@ C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\fx_citadel_impact
 C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\renderingpipeline_citadel.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\renderingpipeline_citadel_helpers.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\renderingpipeline_citadel_shadows.cpp
+C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\renderingpipeline_citadel_snow.cpp
+C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\renderingpipeline_citadel_snow_trails.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\ui\citadel_ability_details_panel.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\ui\citadel_ability_hud_element_gun.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\client\citadel\ui\citadel_alt_info_panel.cpp
@@ -18827,8 +18905,8 @@ C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_accolades
 C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_audio_limiter.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_audio_util.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_base_ability_shared.cpp
-C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_base_ability_shared.cpp:6547
-C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_base_ability_shared.cpp:6722
+C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_base_ability_shared.cpp:6566
+C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_base_ability_shared.cpp:6741
 C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_base_hero.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_bot_schema.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_camera_controller.cpp:167
@@ -19240,6 +19318,7 @@ CCitadelClientMsg_HideoutMatchmakingState_t
 CCitadelClientMsg_HideoutSpawn_t
 CCitadelClientMsg_HideoutStart_t
 CCitadelClientMsg_HideoutUpdateHeroReleaseVoteTally_t
+CCitadelClientMsg_HideoutViewingExit_t
 CCitadelClientMsg_HitMismatch_t
 CCitadelClientMsg_MapLine_t
 CCitadelClientMsg_MapPing_t
@@ -20412,6 +20491,7 @@ CPathSimple_API::GetDistanceBetweenEntitiesAlongPath
 CPathSimple_API::GetPosAtTValue
 CPathSimple_API::GetTValueAtDistanceOffset
 CPathSimple_API::SetEntityAtTValue
+CPathWithDynamicNodesNodeMotionThink
 CPathWithDynamicNodes_API
 CPawnListGameSystem
 CPerFrameConCommandSystem
@@ -20973,7 +21053,6 @@ CUtlDict<struct flexsettinghdr_t const *,class CDefFastCaselessStringLess>::Inse
 CUtlDict<unsigned int,class CDefFastCaselessStringLess>::Insert
 CUtlHashtable
 CUtlLeanVectorBase<struct CUtlMultiListNode_t<struct watcher_t,unsigned short>,unsigned short,class CMemAllocAllocator>::EnsureCapacity
-CUtlLeanVectorBase<struct UtlLinkedListElem_t<class CBaseCubemap *,unsigned short>,unsigned short,class CMemAllocAllocator>::EnsureCapacity
 CUtlLeanVectorBase<struct UtlLinkedListElem_t<class CBaseModifier *,unsigned int>,unsigned int,class CMemAllocAllocator>::EnsureCapacity
 CUtlLeanVectorBase<struct UtlLinkedListElem_t<class CDataChangedEvent,unsigned short>,unsigned short,class CMemAllocAllocator>::EnsureCapacity
 CUtlLeanVectorBase<struct UtlLinkedListElem_t<class CGameParticleElement *,unsigned short>,unsigned short,class CMemAllocAllocator>::EnsureCapacity
@@ -21361,7 +21440,6 @@ Camera Back Offset Aiming
 Camera Height Crouching
 Camera Height Offset Ziplining
 Camera Height Standing
-Camera Hole Punch Tunnel
 Camera Parrot Offset
 Camera Pivot attachment found, but associated transform not found: %s \n 
 Camera Pivot found (%s), and loaded, but its position is very close to zero: [ %f, %f, %f ]  \n 
@@ -21664,6 +21742,9 @@ ChordModifiersAbove
 ChordRadios
 Choreo Component created without a valid CBaseModelEntity.\n
 Choreo Control State
+ChristmasBrokerEnabled
+ChristmasBrokerEnabledDropdown
+ChristmasDraftOptionInitialDelay
 Chunk hash not found.
 ChunkHashFraction_t::GetBLAKE3HashContents
 ChunkHashFraction_t::GetMD5HashContents
@@ -22084,6 +22165,7 @@ CitadelHudScreenEffects_LowHealth
 CitadelHudScreenEffects_Muted
 CitadelHudScreenEffects_Silenced
 CitadelHudScreenEffects_Stunned
+CitadelHudScreenEffects_Whiteout
 CitadelHudShieldsContainer
 CitadelHudSingleItemBarGraph
 CitadelHudSoulAPContainer
@@ -22103,6 +22185,7 @@ CitadelIntroPopupClosed
 CitadelIntroPopupsFinished
 CitadelInviteFriendMenu
 CitadelInviteFriendSelected
+CitadelItemChoiceChanged
 CitadelItemDefsReloaded
 CitadelItemDraftEnterState
 CitadelItemDraftOption
@@ -22161,6 +22244,8 @@ CitadelMatchmakingStateChanged
 CitadelMatchmakingStatus
 CitadelMatchmakingStatusScheduledUpdate
 CitadelMinimapManifest
+CitadelMinimapPulseArea
+CitadelMinimapPulseQuadrants
 CitadelMinimapToggle
 CitadelMinimapTooltip
 CitadelModBonusDisplay
@@ -22245,6 +22330,7 @@ CitadelPaused
 CitadelPingIndicator
 CitadelPlayPage
 CitadelPlayPageBots
+CitadelPlayerChoiceChanged
 CitadelPlayerContextMenuSetAudioVolume
 CitadelPlayerDraftRoundChanged
 CitadelPlayerLevel
@@ -22316,7 +22402,7 @@ CitadelPrivateLobbyPage
 CitadelPrivateLobbyReadyUp
 CitadelPrivateLobbySetBotDifficulty
 CitadelPrivateLobbySetCheatsEnabled
-CitadelPrivateLobbySetCorruptedItemShopSpawnMinutes
+CitadelPrivateLobbySetChristmasBrokerEnabled
 CitadelPrivateLobbySetDuplicateHeroesEnabled
 CitadelPrivateLobbySetGameMode
 CitadelPrivateLobbySetPartySlot
@@ -22538,7 +22624,7 @@ CitadelShopModsList
 CitadelShopModsRecommended
 CitadelShopModsTier
 CitadelShopNavActivate
-CitadelShopOpenCorruptItemPopup
+CitadelShopOpenBrokerPopup
 CitadelShopPreviewItemChanged
 CitadelShopPurchaseDialogCanceled
 CitadelShopPurchaseDialogCanceled()
@@ -22631,6 +22717,10 @@ CitadelShowThreeLaneMapUpdate
 CitadelShowTrainingPage
 CitadelShowWatchPage
 CitadelShowWinStreakBonusTooltip
+CitadelShowXmas2026Page
+CitadelSnowManifest
+CitadelSnowStencils
+CitadelSnowTrailsManifest
 CitadelSpectateAccountID
 CitadelSpectateMatchUpdate
 CitadelSpectatorTeamColorsChanged
@@ -22727,7 +22817,7 @@ CitadelUpdateEnableConsole
 CitadelUpdateHeroBadges
 CitadelUpdateItemsAppearCorruptedInShop
 CitadelUpdateItemsAppearEnhancedInShop
-CitadelUpdateStreetBrawlCorruptItemPopup
+CitadelUpdateStreetBrawlBrokerPopups
 CitadelUpscalingValueChanged
 CitadelUserControl
 CitadelUserName
@@ -22751,6 +22841,10 @@ CitadelWatchGotoMatch
 CitadelWatchPage
 CitadelWelcomeMessageReceived
 CitadelWinStreakBonusTooltip
+CitadelXmas2026Page
+CitadelXmas2026Playtest
+CitadelXmas2026PresentScene
+CitadelXmas2026RevealProgressStep
 CitadelZipLineNetwork::CCitadelZipLineNetwork
 CitadelZipLineNodeManifest
 CitadelZipLineSegment
@@ -23240,8 +23334,6 @@ CorruptedDown1
 CorruptedDown2
 CorruptedDown3
 CorruptedItem
-CorruptedItemShopSpawnTimeDropdown
-CorruptedItemShopSpawn_%u
 CorruptedUp1
 CorruptedUp2
 CorruptedUp3
@@ -24786,6 +24878,7 @@ Event ends (%s), but expires before that (%s.)
 Event starts (%s), but ends before that (%s.)
 EventAssignBuildTag
 EventDataUpdated
+EventEndCountdown
 EventFeed
 EventHudUpdate
 EventID
@@ -24941,6 +25034,7 @@ Failed to allocate a parser for '%s'. (Out of memory?)
 Failed to allocate a token stream for '%s'. (Out of memory?)
 Failed to allocate an instance of a class of type '%s'
 Failed to allocate an instance of class '%s' (type '%s')
+Failed to claim xmas present action %u: %s\n
 Failed to compile cubemaps\n
 Failed to connect to remote hideout %s - %s\n
 Failed to create KeyValues for key bindings.\n
@@ -25078,6 +25172,7 @@ Filename Cell Directory
 Filename too long
 Filesize Cell
 Filetype Cell
+Filled
 FilledRect2D
 Filter%u
 Filter0
@@ -25172,6 +25267,7 @@ Fired when the relay is triggered. If the relay is set to only trigger once, it 
 First valid class must be greater than 0.
 First valid class must be less than or equal to last valid class.
 First valid item slot must be less than or equal to last valid item slot.
+FirstChristmasBrokerItem
 FixationStacks
 Fixed Length
 Fixed Section
@@ -25404,7 +25500,7 @@ GBuffer0
 GBuffer1
 GBuffer2
 GBuffer3
-GBufferFlagsCopy
+GBufferFlagsAndNormalsCopy
 GC call failed
 GC replied with ClientRequestDropped, when we were expecting %u.  Simulating message timeout\n
 GC too busy
@@ -25728,6 +25824,7 @@ GetVersionExA
 GetViewRenderInstance() must be implemented by game.
 Gets the value of the given cvar, as a float.
 GettingStarted
+Gift
 Given a starting T value on the spline and a distance traveled on the spline, return the resulting T value.
 GlassImpact
 GlassImpact_global_client
@@ -25955,6 +26052,7 @@ HasHoldAction
 HasImage
 HasImbueTarget
 HasInput
+HasItems
 HasKeyBind
 HasKeybinds
 HasKeyline
@@ -25981,6 +26079,7 @@ HasPartyMembers
 HasPasteableBulid
 HasPatchVersion
 HasPlaytestSchedule
+HasPresent
 HasPreviousScreen
 HasPrivateLobbyError
 HasRebirth
@@ -26300,6 +26399,7 @@ HideoutSurveyOption4
 HideoutSurveyOption5
 HideoutSurveySkip
 HideoutToggleEditMode
+HideoutViewing
 HideoutWorld_HeroReleaseVoteStatus
 HideoutZone
 Hides the Mod Bonus Display Tooltip
@@ -26479,6 +26579,7 @@ IcePathShardRadius
 Icon
 Icon Target handle went invalid before the lesson started!
 Icon Target is using effect NODRAW and allow_nodraw_target is false!
+IconHeroImage
 IconLessonStarted
 IconLessonStopped
 IdolMsg
@@ -26927,6 +27028,7 @@ Item3
 Item4
 ItemBarGraph
 ItemCategoryFilters
+ItemChoice
 ItemCooldown
 ItemData
 ItemDisplay
@@ -27005,6 +27107,7 @@ JumpSpeed
 JumpVelocity
 JumpVelocityHidden
 Just ignore the calculations, you can zoom to this amount (will validate that this is <= maxscale)
+JustRevealed
 K-163
 K-233
 K-283
@@ -27129,8 +27232,6 @@ KothMsg
 KothParticipantsTeam1
 KothParticipantsTeam2
 KothSpawn
-KothTrailingBonus
-KothTrailingBonusGoldLabel
 L?fff?
 LARGE_CENTERED_HULL
 LARGE_HULL
@@ -27990,7 +28091,6 @@ MinimapPingWatch
 MinimapPlayerFoVConeSnippet
 MinimapPlayerSnippet
 MinimapRevealNotif
-MinimapRevealPanel
 MinimapTargetingReticle
 MinimapTier3BossSnippet
 MinimapTravelDestination
@@ -28323,6 +28423,7 @@ Name\t\t\t\t\tCount\t\tParticle Count\n
 NanoTechPerShot
 NativeFunctions
 Natural logarithm (base e)
+Naughty
 NavBackward
 NavigationBinding
 Near Blurry Distance
@@ -28703,6 +28804,7 @@ On True
 OnBookNavButtonUnlock
 OnCitadelHudUpdate
 OnCooldown
+OnDemandDraft
 OnEntText
 OnEntityOutputListen( %s, %s )\n
 OnEventSpecTargetUpdated
@@ -29353,6 +29455,7 @@ ParseEventList: invalid event id %d for '%s'\n
 ParseSubclass
 Parser encountered %d error(s)
 PartialChargeCost
+PartiallyFilled
 Particle (%s) (%s)
 Particle Binding
 Particle Binding (Real)
@@ -29585,6 +29688,7 @@ PlayerAlert.MajorDamage
 PlayerAssist%i
 PlayerBanUpdated
 PlayerButton%u
+PlayerChoice
 PlayerColor
 PlayerDamage
 PlayerDamageMedal1
@@ -29661,6 +29765,7 @@ PopupGeneric
 PopupGenericDropDown
 PopupGenericTextEntry
 PopupHeroSettingsNotice
+PopupItemChoice
 PopupJoinForum
 PopupJoinOrCreateParty
 PopupKeybind
@@ -29669,6 +29774,7 @@ PopupManager
 PopupPanel
 PopupPartyInviteFriend
 PopupPickEnhanceItem
+PopupPlayerChoice
 PopupPlayerFeedback
 PopupPlaytestUser
 PopupPrivateBots
@@ -29766,6 +29872,7 @@ Prereqs
 Prerequisite
 Prerequisite %s added by lesson %s doesn't exist!\n
 Prerequisites
+PresentsOpenCountdown
 PrevScopeButton
 PrevSearch
 PrevStatDesc
@@ -29995,6 +30102,7 @@ Pushes an identifier used to group overlays. Deletes all existing overlays using
 Pushes an identifier used to group overlays. Overlays marked with this identifier can be deleted in a big batch.
 QAngle
 QSlerp
+QuadrantPulse%d
 Quality definition %d: Duplicate quality name %s
 Quality definition %s: Missing required field "value"
 Quality definition %s: missing "color_name"
@@ -30539,6 +30647,8 @@ Required key "game_info" missing.\n
 Required key "qualities" missing.\n
 Required key "rarities" missing.\n
 Requirements m_linkedEventIDs[%d] m_bWaitUntilEnd[%s] 
+RerollChristmasBrokerBinder
+RerollChristmasBrokerHotkeyHint
 RerollCorruptedBinder
 RerollCorruptedHotkeyHint
 RerollCorruptedItems
@@ -31248,6 +31358,8 @@ SeasonActive
 SeasonFinished
 SeasonRewardScenePanel
 SeasonUpcoming
+Seasonal event claim button '%s' isn't an xmas 2026 present\n
+Seasonal.NyeCelebrate.Fireworks.Rand
 Seasonal2024
 Seasonal2025
 SeasonalAchievement
@@ -31589,7 +31701,7 @@ SetPopupBackgroundBlur
 SetPositionInPixels
 SetPrivateLobbyBotDifficulty
 SetPrivateLobbyCheatsEnabled
-SetPrivateLobbyCorruptedItemShopSpawnMinutes
+SetPrivateLobbyChristmasBrokerEnabled
 SetPrivateLobbyDuplicateHeroesEnabled
 SetPrivateLobbyGameMode
 SetPrivateLobbyPubliclyVisible
@@ -31886,6 +31998,7 @@ ShowPartyCode
 ShowPartyInfo
 ShowPartyMembers
 ShowPlayers
+ShowPlaytest
 ShowPregame
 ShowPriorityToken
 ShowPublicBuilds
@@ -32078,10 +32191,24 @@ Snap Frame (%s)
 SndOpEventGuid_t
 SnipeFOV
 SnipeZoomDuration
+Snow
+Snow Occlusion Capture
+Snow Occlusion Depth
+Snow Trails
+Snow Trails View
+Snow: capturing occlusion map, %dx%d over [%.0f %.0f %.0f] - [%.0f %.0f %.0f]\n
+Snow: carver "%s" in scripts/snow_carvers.vdata has an invalid control point, skipped\n
+Snow: stencil %s in scripts/snow_carvers.vdata did not load\n
+SnowOcclusionDepth
+SnowTrailVertex_t
+SnowTrails
 SnowballCount
 SnowballIcon
 SnowballSpeed
 SnowballSpreadDir
+Snowfall
+Snowfall Outline Suppress
+SnowfallColumns
 SoftwareKeyboardVisibilityChanged
 SoftwareKeyboardVisible
 SoldierCount
@@ -33586,8 +33713,6 @@ TurnRateMax
 TurnRateMaxDuringCast
 TurnRateSlowDuration
 TurretAttackDelay
-TurretAttackFalloffEnd
-TurretAttackFalloffStart
 TurretBaseHealth
 TurretBulletTargetAngle
 TurretBulletTargetRadius
@@ -33678,6 +33803,9 @@ UI.VoteResults.ShowCategory.MatchWon
 UI.VoteResults.StickerPlaced.DailyBonus
 UI.VoteResults.StickerPlaced.MatchCompleted
 UI.VoteResults.StickerPlaced.MatchWon
+UI.Xmas.Achievement
+UI.Xmas.Progress
+UI.Xmas.Progression.Toast
 UICanvas
 UIEngine()
 UIHideCustomLayoutTooltip
@@ -33960,6 +34088,7 @@ Usage: <event id> [override value]\n
 Usage: <event id> [points]\n
 Usage: <event id>\n
 Usage: camera_cut_to_datadriven_camera <path and filename>
+Usage: citadel_account_stat_modify <stat id> <amount>\n
 Usage: citadel_ag2_rename_param <current name> <new name>\n
 Usage: citadel_cooldown_scaling_vdata_tweak [scale, min_delta]\n
 Usage: citadel_cooldown_scaling_vdata_tweak_ult [scale, min_delta]\n
@@ -34640,6 +34769,12 @@ XInputPad
 XLabels
 XY warp curve blowout detected! Falling back to LERP!
 Xbox VDP is not supported on this platform.
+Xmas2026ClaimHideoutPresent
+Xmas2026ProgressToast
+Xmas2026ProgressToastTitle
+XmasPip
+XmasPip%d
+XmasPresentTooltip%d
 YAxisLabel
 YLabels
 YYYY
@@ -34755,6 +34890,7 @@ ZoomTime
 [RETURN]
 [StatDeps] Cross-entity ability values detected, suppressing caching:\n\tmodifier      = %s (%s)\n\tparent        = %d (%s) - where our dependency edges land\n\tcaster        = %d (%s) - whose stats scale our ability values\n\tconsequence   = caching is disabled for every stat consuming this modifier's values\n\t                while it is present. No markup needed, this is detected per instance.\n
 [StatDeps] RegisterScaleFunction skipped: %s\n\tregistration  = "%s" (owner: %s)\n\tprovided MV   = %s\n\tscaling stats =%s\n%s\tconsequence   = changes to the scaling stats will NOT invalidate cached stats through this registration\n%s
+[citadel_new_years_fireworks] starting show '%s' at %ds\n
 [deploy] %-6s %*s%s\n
 [deploy] ==== %s ====\n
 [dt %5.2f] velocity: %s
@@ -34769,6 +34905,10 @@ ZoomTime
 [removed]
 [signon]
 [unknown entity]
+[xmas heroes] match %llu start %u hero %u: won %d, match mode %d, game mode %d, lowpri %d, abandoned %u, in event %d\n
+[xmas heroes] progress %d -> hero %u\n
+[xmas heroes] progress %u, event window %u - %u, history %s (%d matches, more %d)\n
+[xmas heroes] win progress normal %u, brawl %u\n
 \%02X
 \U%04lX
 \W%08lX
@@ -35118,6 +35258,7 @@ ability_mauling_leap_success
 ability_name
 ability_name_clipped
 ability_name_icon
+ability_nano_catform/modifier_catform
 ability_not_ready
 ability_num
 ability_or_mod
@@ -35137,6 +35278,7 @@ ability_slide
 ability_slot
 ability_stacks
 ability_stat
+ability_status
 ability_subcasts
 ability_teleport
 ability_type
@@ -36046,7 +36188,6 @@ canAffordMod
 canAffordUpgrade
 canBindPerUnit
 canCancel
-canPurchaseItem
 canQuickCast
 canRefund
 canSupportSet
@@ -36254,6 +36395,8 @@ choice_prompt
 choices
 choosePreferred
 choose_item
+choosing_item_desc
+choosing_item_name
 choreo_fullbody_takeover
 choreoanchorclass
 choreohelper_animclip
@@ -36263,6 +36406,10 @@ choreohelper_gesture
 choreohelper_lookat
 choreohelper_sequence
 choreohelper_speak
+christmas
+christmas_broker
+christmas_broker_returning_soon
+christmas_broker_unavailable
 chrono_swap
 chunk >= 0
 chunkHashFraction.GetHashType() != ChunkHashFraction_t::EHashType::Unset
@@ -36405,6 +36552,8 @@ citadel_settings_language
 citadel_settings_mouse
 citadel_settings_video
 citadel_signature_ability_name
+citadel_snow_occlusion_depth.vtex
+citadel_snow_trails.vtex
 citadel_spec_lock_to_accountid = %u\n
 citadel_spectator_mode %d
 citadel_start_local_bot_match 
@@ -37706,6 +37855,7 @@ even
 evenodd
 event
 event:
+event_end_time
 event_gcmessages_client.proto
 event_gcmessages_common.proto
 event_gid=%llu
@@ -37713,7 +37863,9 @@ event_id
 event_is_far
 event_is_imminent
 event_is_soon
+event_progress
 event_ramp_curve
+event_start_time
 event_type
 events.proto
 events/events.vdata
@@ -37962,6 +38114,7 @@ file://{resources}/layout/citadel_db_page_ranked_history.xml
 file://{resources}/layout/citadel_db_page_ranked_season.xml
 file://{resources}/layout/citadel_db_page_training.xml
 file://{resources}/layout/citadel_db_page_watch.xml
+file://{resources}/layout/citadel_db_page_xmas_2026.xml
 file://{resources}/layout/citadel_dropdown.xml
 file://{resources}/layout/citadel_hero_abilities.xml
 file://{resources}/layout/citadel_hero_card.xml
@@ -38156,6 +38309,7 @@ file://{resources}/layout/hud_screen_effects_muted.xml
 file://{resources}/layout/hud_screen_effects_scope.xml
 file://{resources}/layout/hud_screen_effects_silenced.xml
 file://{resources}/layout/hud_screen_effects_stunned.xml
+file://{resources}/layout/hud_screen_effects_whiteout.xml
 file://{resources}/layout/hud_shields.xml
 file://{resources}/layout/hud_spectate_bar.xml
 file://{resources}/layout/hud_team_objective_health.xml
@@ -38195,6 +38349,7 @@ file://{resources}/layout/popups/popup_corrupt_item.xml
 file://{resources}/layout/popups/popup_generic.xml
 file://{resources}/layout/popups/popup_hero_settings_notice.xml
 file://{resources}/layout/popups/popup_idle_matchmaking.xml
+file://{resources}/layout/popups/popup_item_choice.xml
 file://{resources}/layout/popups/popup_join_or_create_party.xml
 file://{resources}/layout/popups/popup_keybind_map.xml
 file://{resources}/layout/popups/popup_manager.xml
@@ -38202,6 +38357,7 @@ file://{resources}/layout/popups/popup_match_survey.xml
 file://{resources}/layout/popups/popup_news_post.xml
 file://{resources}/layout/popups/popup_npe_heroes.xml
 file://{resources}/layout/popups/popup_party_invite_friend.xml
+file://{resources}/layout/popups/popup_player_choice.xml
 file://{resources}/layout/popups/popup_playtest_user.xml
 file://{resources}/layout/popups/popup_sell_max_items.xml
 file://{resources}/layout/popups/popup_settings.xml
@@ -38264,6 +38420,7 @@ file://{resources}/layout/tooltips/citadel_tooltip_roster_select_hero_hover.xml
 file://{resources}/layout/tooltips/citadel_tooltip_stat_formula.xml
 file://{resources}/layout/tooltips/citadel_tooltip_stats_panel.xml
 file://{resources}/layout/tooltips/citadel_tooltip_win_streak_bonus.xml
+file://{resources}/layout/tooltips/citadel_tooltip_xmas_2026_present.xml
 file://{resources}/layout/tooltips/tooltip_base.xml
 file://{resources}/layout/tooltips/tooltip_text.xml
 file://{resources}/layout/tooltips/tooltip_title_image_text.xml
@@ -38508,6 +38665,10 @@ g_GameEventManager.Init()
 g_ZiplineAttachments
 g_ZiplineSplineNodes
 g_flBrightnessExposureBias
+g_flCellSize
+g_flFarClip
+g_flFlakeSpacing
+g_flMaxSnowDepth
 g_flNPRPrimaryLightCameraWeight
 g_flRenderOnlyExposureBias
 g_iStylePropertyIndexNextFree < 255
@@ -38607,6 +38768,8 @@ gift_wrap
 giftable
 giftable after date
 gifter account id
+gifts_total
+gifts_unlocked
 give_up_warning
 givenName
 gives_normal_credit_in_turbo_mode
@@ -38746,6 +38909,7 @@ hasDecreasedDamage
 hasDesc
 hasEffectiveness
 hasGold
+hasIconHero
 hasIncreasedDamage
 hasJoinedForum
 hasMiniMatchBlocks
@@ -38796,7 +38960,6 @@ has_stacks
 has_store_custom_item_details_panel
 has_summary
 has_tech_shield
-has_trailing_bonus
 has_ultimate
 has_users_in_queue
 hash
@@ -38965,6 +39128,7 @@ hexing_brew_throw
 hexkey
 hidden-by
 hide
+hideCost
 hideMatchHistoryTab
 hideScoreboardMods
 hide_clip_ammo
@@ -38990,7 +39154,9 @@ hideout_in_intro
 hideout_in_map
 hideout_in_zone
 hideout_interact
+hideout_is_viewing_fireplace
 hideout_owner
+hideout_xmas_2026_present%d_earned
 high_end_only
 highdamage
 higher_than_base
@@ -39046,6 +39212,7 @@ horizontal-align
 horizontalalign
 horn_base_fx
 horn_tip_fx
+hostile
 hotdog_
 hotpink
 hour
@@ -39132,6 +39299,7 @@ ice_path_mesh_%i.vmesh
 ice_path_model_%s_%i.vmdl
 ice_path_phys_%i.vphys
 icepath_friendly_modifier
+icepathing
 icon
 icon name for ping = %s\n
 icon_and_name
@@ -39912,6 +40080,8 @@ item_sell_amount
 item_sets
 item_type_name
 item_weapon
+itemchoice
+itemchoice %s
 itemdef
 itemdraftreroll
 itemdraftskip
@@ -39952,8 +40122,8 @@ joy%d %s:  %s (%s)\n
 joy%d %s:  unmapped\n
 jsondata
 juggle
+juggle_ended
 juggle_event_type
-juggle_floor
 juggle_increment
 juggle_type
 jump
@@ -40641,11 +40811,16 @@ materials/dev/atrous_filter.vmat
 materials/dev/atrous_pack_depthnormal.vmat
 materials/dev/bloom_downsample.vmat
 materials/dev/blur.vmat
+materials/dev/citadel_snow.vmat
+materials/dev/citadel_snow_trail.vmat
+materials/dev/citadel_snow_trail_rebase.vmat
+materials/dev/citadel_snowfall.vmat
 materials/dev/colorblind_sim.vmat
 materials/dev/compute_reactive_mask.vmat
 materials/dev/copy_depth.vmat
 materials/dev/copy_gbuffer_flags_and_normals.vmat
 materials/dev/copytextureload.vmat
+materials/dev/custom_cubemap_001.vtex
 materials/dev/deferred_fogging.vmat
 materials/dev/deferred_lighting.vmat
 materials/dev/depthoffield_cs.vmat
@@ -40672,8 +40847,10 @@ materials/dev/render_portal.vmat
 materials/dev/reset_bounding_rects_cs.vmat
 materials/dev/saturation_volumes.vmat
 materials/dev/shadow_decal.vmat
+materials/dev/snow/snow_footprint.vtex
+materials/dev/snow/snow_impact.vtex
+materials/dev/snow/snow_round.vtex
 materials/dev/test_grading.vmat
-materials/dev/tunnel_fs.vmat
 materials/dev/upsample.vmat
 materials/dev/upsample_fsr.vmat
 materials/dev/upsample_rcas.vmat
@@ -40871,7 +41048,6 @@ minscale
 minsize=
 mintcream
 minute
-minutes
 mipmapgaussian
 mipmapgaussian( 
 mispredict_indicator
@@ -40934,6 +41110,7 @@ modType
 mod_annotation
 mod_bonus
 mod_category
+mod_christmas_broker
 mod_cost
 mod_icon
 mod_level
@@ -40994,6 +41171,9 @@ models/hideout/ranked_plaque_s0_platinum.vmdl
 models/hideout/ranked_plaque_s0_silver.vmdl
 models/hideout/ranked_plaque_s0_steel.vmdl
 models/hideout/ranked_plaque_s0_wood.vmdl
+models/hideout/winter_2026_gift_large.vmdl
+models/hideout/winter_2026_gift_medium.vmdl
+models/hideout/winter_2026_gift_small.vmdl
 models/match_intro/hero_reveal_card/hero_reveal_card.vmdl
 models/null.vmdl
 models/test/shield/shield.vmdl
@@ -41202,6 +41382,7 @@ modifier_citadel_halloween_mask
 modifier_citadel_hideout_intro
 modifier_citadel_hideout_intro_exit
 modifier_citadel_hideout_prop_edit
+modifier_citadel_hideout_viewing
 modifier_citadel_holding_golden_idol
 modifier_citadel_hookself
 modifier_citadel_hooktarget
@@ -41345,6 +41526,7 @@ modifier_deadpack_forcedtoairmovement
 modifier_deadpack_heat_pool
 modifier_deadpack_overloadedlaunch
 modifier_deadpack_rocketselfjump
+modifier_deadpack_shoot_sound
 modifier_deadpack_ultimate_goingdown
 modifier_deadpack_ultimate_target
 modifier_debuff_immunity
@@ -41402,6 +41584,7 @@ modifier_eternal_gift
 modifier_ethereal_bullets_buff
 modifier_ethereal_bullets_bullet_buff
 modifier_ethereal_bullets_watcher
+modifier_express_shot_intrinsic
 modifier_familiar_ai_physics
 modifier_familiar_attach_heal
 modifier_familiar_attach_launchoff
@@ -41441,6 +41624,7 @@ modifier_focus_lens_damage
 modifier_forge_mini_turret_innate_modifier
 modifier_frank_painaura
 modifier_frank_painaura_target
+modifier_frank_revive_cooldown_buff
 modifier_frank_reviving
 modifier_frank_selfzap
 modifier_frank_shockfullycharged
@@ -41582,6 +41766,7 @@ modifier_mod_disruptor
 modifier_movechesspiece
 modifier_movechesspiececooldown
 modifier_mystic_reverb_explosion
+modifier_mystic_reverb_lifesteal
 modifier_mystic_reverb_proc
 modifier_mystic_shot
 modifier_mystical_piano_aura
@@ -41768,6 +41953,7 @@ modifier_stacks
 modifier_stamina_regen_jump_reduction
 modifier_stance_active
 modifier_stasis_bomb_aura
+modifier_sticky_bomb_bonus_damage
 modifier_stimpak_regen
 modifier_stomp_debuff
 modifier_street_brawl_round_start_zipline_boost
@@ -42020,6 +42206,8 @@ name_modifier
 nameable
 named_curve
 named_value
+naughty_count
+naughty_games
 nav_class
 nav_text
 navajowhite
@@ -42222,7 +42410,6 @@ noKeyBinding
 noKiller
 noModifiedAbilities
 noRevAvail
-no_bonus_gold
 no_border
 no_dupe_loot_list_override
 no_equip_to_use
@@ -42875,6 +43062,7 @@ passed a null parameter
 passed null parameter
 passes
 passiveOffCooldown
+passive_rotation_speed
 password based MAC
 path length constraint exceeded
 path too long
@@ -43120,6 +43308,8 @@ player_level_changed
 player_level_up
 player_modifiers_changed
 player_name
+player_naughty_instances
+player_naughty_total_games
 player_opened_hero_selection
 player_opened_item_shop
 player_orbit_camera_mode_changed
@@ -43139,6 +43329,7 @@ player_used_ability
 player_used_item
 player_volume_map
 player_wait
+playerchoice %d
 playercontroller
 playerimage
 players_container
@@ -43266,6 +43457,11 @@ preparing
 prereleaseOnly
 prereq
 present
+present=%d
+present_name
+present_status
+present_wins
+present_wins_needed
 presentationAddress
 preserve_cycle
 preservefadedtoasts
@@ -44058,6 +44254,7 @@ scripts/ping_wheel_messages.vdata
 scripts/propdata.vdata
 scripts/ranked_seasons.vdata
 scripts/replay_compatability_settings.txt
+scripts/snow_carvers.vdata
 scripts/soundscapes_
 scripts/soundscapes_manifest.txt
 scripts/surfaceproperties_explosion_debris_effects.txt
@@ -44367,6 +44564,8 @@ setting.gpu_level
 setting.gpu_mem_level
 setting.mat_viewportscale
 setting.monitor_index
+setting.r_arealights
+setting.r_citadel_shader_quality
 setting.recommendedheight
 setting.resettodefaults
 setting.shaderquality
@@ -45391,6 +45590,8 @@ total_souls
 total_stat_value
 total_story_unlocks
 total_unlocks
+total_wins
+total_wins_needed
 total_xp
 tower_got_denied
 tpBasis
@@ -46090,10 +46291,15 @@ whileopen_events
 whirlpool
 white
 white-space
+whiteout
+whiteout_snow
+whiteout_strength
 whitesmoke
 width-percentage
 width-percentage( %s )
 win_
+win_brawl_matches
+win_normal_matches
 win_streak_amount
 win_streak_bonus
 win_streak_points
@@ -46172,6 +46378,8 @@ xegtao_ao_working
 xegtao_depth_pyramid.vtex
 xegtao_edges_working
 xform
+xmas_present
+xmas_present_claim
 xp_available
 xp_cost
 xp_earned

@@ -12,6 +12,7 @@ class EventActionDefinition_t
 	uint32 unImportant;
 	CUtlString strFriendsLeaderboard;
 	CUtlVector< item_definition_index_t > m_vecAnyOfRequiredItemDefs;
+	EventStartTimestamp_t rtClaimableStartTime;
 	CUtlVector< EventActionScoreDefinition_t > vecScoreRewards;
 	CUtlVector< EventActionPrerequisite_t > vecPrerequisiteActions;
 	bitfield:1 bClaimableIfPrerequisitesSatisfied;

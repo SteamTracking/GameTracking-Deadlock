@@ -320,6 +320,7 @@ CCitadelHideoutInteractableProp
 	EHideoutButtonInteractStyle m_eInteractStyle
 	EHideoutButtonAction m_eHideoutAction
 	float m_flInteractDistance
+	CUtlString m_strInteractParticle
 	CUtlString m_strWorldPanelEntity
 	CUtlString m_strOpacityCurveString
 
@@ -1096,8 +1097,8 @@ CCitadel_Ability_Hook
 	EHANDLE m_hHookVictim (sent as: ehandle; change callbacks: HookVictimChanged)
 	VectorWS m_vecHookTargetStartPos (user groups: LocalPlayerOwnerAndObserversExclusive)
 	GameTime_t m_flCancelHookTime (sent as: float32)
-	GameTime_t m_flBeginReelHookTime (sent as: float32)
-	GameTime_t m_flBulletShouldExpireTime (sent as: float32)
+	GameTime_t m_flBeginReelHookTime (sent as: float32; change callbacks: ObservableRecv_m_flBeginReelHookTime)
+	GameTime_t m_flBulletShouldExpireTime (sent as: float32; change callbacks: ObservableRecv_m_flBulletShouldExpireTime)
 
 CCitadel_Ability_HornetLeap
 	bool m_bLeaping (change callbacks: ObservableRecv_m_bLeaping)
@@ -1217,6 +1218,7 @@ CCitadel_Ability_MedicHeal
 
 CCitadel_Ability_MeleeParry
 	GameTime_t m_flParryStartTime (sent as: float32)
+	float m_flParryActiveTime
 	bool m_bAttackParried
 	GameTime_t m_flParrySuccessEndTime (sent as: float32; change callbacks: ObservableRecv_m_flParrySuccessEndTime)
 
@@ -1245,7 +1247,7 @@ CCitadel_Ability_NanoDash
 	bool m_bIsDashing (user groups: LocalPlayerOwnerAndObserversExclusive)
 
 CCitadel_Ability_Nano_CatForm
-	bool m_bIsInCatform
+	bool m_bIsInCatform (change callbacks: ObservableRecv_m_bIsInCatform)
 	GameTime_t m_flLastDamageTime (sent as: float32)
 	GameTime_t m_flTransformStartTime (sent as: float32)
 	GameTime_t m_flTransformEndTime (sent as: float32)
@@ -1588,8 +1590,8 @@ CCitadel_Ability_StaticCharge_V2
 CCitadel_Ability_StickyBomb
 	EHANDLE m_hAutoTarget (sent as: ehandle)
 	GameTime_t m_flHookEndTime (sent as: float32)
-	float m_flBombBonusHits
-	float m_flBombBonusKills
+	float m_flBombBonusHits (change callbacks: ObservableRecv_m_flBombBonusHits)
+	float m_flBombBonusKills (change callbacks: ObservableRecv_m_flBombBonusKills)
 
 CCitadel_Ability_Stomp
 
@@ -1780,7 +1782,7 @@ CCitadel_Ability_VampireBat_DoubleDagger
 CCitadel_Ability_VampireBat_LoveBites
 
 CCitadel_Ability_VampireBat_StealLife
-	bool m_bFloating
+	bool m_bFloating (change callbacks: ObservableRecv_m_bFloating)
 
 CCitadel_Ability_VandalOverflow
 
@@ -2243,7 +2245,7 @@ CCitadel_Werewolf_Transformation
 CCitadel_Werewolf_UnloadGun
 
 CCitadel_Werewolf_UnloadGun2
-	GameTime_t m_tActiveEndTime (sent as: float32)
+	GameTime_t m_tActiveEndTime (sent as: float32; change callbacks: ObservableRecv_m_tActiveEndTime)
 
 CCollisionProperty
 	VPhysicsCollisionAttribute_t m_collisionAttribute (change callbacks: CollisionAttributeChanged)
@@ -3072,7 +3074,7 @@ C_CitadelGameRules
 	CitadelTeam_t m_iWinningTeam
 	HeroID_t m_vecBannedHeroes (sent as: uint32)
 	uint32 m_nCorruptedPenaltySeed
-	int m_nNumCorruptedItemsLimit
+	bool m_bChristmasBrokerDisabledByLobby
 	TeamKothState_t m_vecTeamKothStates
 	CitadelTeam_t m_nKothScoringTeam
 	GameTime_t m_timeKothScoring (sent as: float32)
@@ -3304,6 +3306,8 @@ C_Citadel_GraveStone_Blocker
 	int m_iGravestoneState
 
 C_Citadel_Hideout_Ball
+	int m_nApexCount
+	bool m_bJuggleRunActive
 
 C_Citadel_Hideout_Clock
 
@@ -4461,6 +4465,7 @@ ItemDraftOption_t
 	ItemDraftItem_t m_BonusItem2
 	bool m_bHasBeenDrafted
 	bool m_bRare
+	EItemDraftOptionType m_eType
 
 ItemDraftRoundState_t
 	ItemDraftOption_t m_vecOptions

@@ -23,6 +23,7 @@ MODES
 FEATURES
 {
 	Feature( F_RENDER_BACKFACES, 0..1, "Rendering" );
+	Feature( F_WORLD_OVERLAY, 0..1, "Overlay" );
 }
 
 COMMON
@@ -370,6 +371,7 @@ PS
 {
 	StaticCombo( S_MODE_TOOLS_WIREFRAME, 0..1 );
 	StaticCombo( S_MODE_TOOLS_VIS, 0..1 );
+	StaticCombo( S_WORLD_OVERLAY, F_WORLD_OVERLAY );
 	StaticComboRule( Allow1( S_MODE_TOOLS_WIREFRAME, S_MODE_TOOLS_VIS ) );
 	DynamicCombo( D_BAKED_LIGHTING_FROM_LIGHTMAP, 0..1 );
 	DynamicComboRule( Allow1( S_MODE_TOOLS_WIREFRAME, D_BAKED_LIGHTING_FROM_LIGHTMAP ) );
@@ -385,12 +387,21 @@ PS
 	[[layer_constant]] ExternalDescriptorSet g_globalLateBoundBindlessSet < Source(ExternalDescSet); Attribute("g_globalLateBoundBindlessSet"); >;
 	[[layer_constant]] ExternalDescriptorSet g_lightBinnerGpuSet < Source(ExternalDescSet); Attribute("g_lightBinnerGpuSet"); >;
 	Texture2D g_tColor < Channel(RGB, Box(TextureColor), Srgb); Channel(A, Box(TextureTintMask), Linear); OutputFormat(BC7); SrgbRead(true); >;
+	Texture2D g_tColorWorldOverlay < Channel(RGB, ArtistDefined(TextureColorWorldOverlay), Srgb); OutputFormat(DXT1); SrgbRead(true); >;
 	float3 g_vFlatOverlayColor < Default3(1, 0, 1); Attribute("FlatOverlayColor"); UiType(VectorText); >;
 	float4 g_vShaderIDColor < Source(ShaderIDColor); UiType(VectorText); >;
 	
 	// Color
 	CreateInputTexture2D(TextureColor, Srgb, 8, "", "_color", "Color", Default4(0.5, 0.5, 0.5, 0));
 	CreateInputTexture2D(TextureTintMask, Linear, 8, "", "_mask", "Color", Default4(1, 1, 1, 0));
+	
+	// World Overlay
+	float g_flWorldOverlayTiling < Default(512); Range(1, 4096); UiType(Slider); UiGroup("World Overlay/Transform"); Expression(1/this); >;
+	float g_flWorldOverlayStrength < Default(1); UiType(Slider); UiGroup("World Overlay/1"); >;
+	bool g_bWorldOverlayUseTintMask < Default(1); UiType(CheckBox); UiGroup("World Overlay/5"); >;
+	CreateInputTexture2D(TextureColorWorldOverlay, Linear, 8, "", "_color", "World Overlay/10", Default4(0.5, 0.5, 0.5, 0));
+	float g_flWorldOverlayDarknessContrast < Default(1); Range(0.2, 2); UiType(Slider); UiGroup("World Overlay/20"); >;
+	float g_flWorldOverlayBrightnessContrast < Default(1); Range(0.2, 2); UiType(Slider); UiGroup("World Overlay/30"); >;
 	
 	#if (S_MODE_TOOLS_VIS == 1)
 		RenderState(CullMode, F_RENDER_BACKFACES ? None : Back);
@@ -499,8 +510,10 @@ RTX
 {
 	StaticCombo( S_MODE_TOOLS_WIREFRAME, 0..1 );
 	StaticCombo( S_MODE_TOOLS_VIS, 0..1 );
+	StaticCombo( S_WORLD_OVERLAY, F_WORLD_OVERLAY );
 	StaticComboRule( Allow1( S_MODE_TOOLS_WIREFRAME, S_MODE_TOOLS_VIS ) );
 	StaticComboRule( Allow0( S_MODE_TOOLS_VIS, S_MODE_TOOLS_WIREFRAME ) );
+	StaticComboRule( Allow0( S_WORLD_OVERLAY ) );
 	DynamicCombo( D_COMPRESSED_NORMALS_AND_TANGENTS, 0..1 );
 	DynamicCombo( D_CS_VERTEX_ANIMATION, 0..1 );
 	DynamicCombo( D_BAKED_LIGHTING_FROM_LIGHTMAP, 0..1 );

@@ -13,4 +13,5 @@ class CNPC_ShieldedSentry : public CNPC_SimpleAnimatingAI
 	float32 m_flTrackingSpeed;
 	float32 m_flDeployTime;
 	float32 m_flAttackDelay;
+	CHandle< CCitadelBaseAbility > m_hDeployingAbility;
 };

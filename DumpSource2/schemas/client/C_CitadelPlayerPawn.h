@@ -52,6 +52,8 @@ class C_CitadelPlayerPawn : public CCitadelPlayerPawnBase
 	bool m_bIgnoringZoom;
 	CCitadelAbilityComponent m_CCitadelAbilityComponent;
 	CCitadelHeroComponent m_CCitadelHeroComponent;
+	Vector2D m_vLowFrictionAnimVelocity;
+	bool m_bAnimLocoRunning;
 	Vector m_vLastVelocity;
 	float32 m_flRichPresenceUpdateInterval;
 	InputBitMask_t m_nQueuedAbility;

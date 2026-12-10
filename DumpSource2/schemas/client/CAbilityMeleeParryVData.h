@@ -7,6 +7,7 @@ class CAbilityMeleeParryVData : public CitadelAbilityVData
 	float32 m_flParryEndVisualTime;
 	float32 m_flSuccessActiveTime;
 	float32 m_flMashProtectTime; // = 0.25
+	float32 m_flHoldExtensionTime; // = 0.1
 	float32 m_flBossVictimNoMeleeTime; // = 7
 	float32 m_flBossVictimCalmTime; // = 2
 	// MPropertyStartGroup = "Visuals"

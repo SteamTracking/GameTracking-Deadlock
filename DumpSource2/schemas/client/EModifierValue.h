@@ -412,8 +412,17 @@ enum EModifierValue : uint16_t
 	MODIFIER_VALUE_ABILITY_CAST_SPEED_PERCENT = 253,
 	// MPropertyDescription = "Percentage of incoming damage whose health loss is deferred; the hit still counts as full damage for events, procs and interrupts"
 	MODIFIER_VALUE_DEFERRED_DAMAGE_PERCENT = 254,
+	// MPropertyDescription = "Percent reduction to knockback, knock-up and pull forces from enemies"
+	MODIFIER_VALUE_DISPLACEMENT_RESISTANCE = 255,
+	// MPropertyDescription = "Percent increase to the pickup drop chance of breakable props broken by the parent (30 = 1.3x)"
+	MODIFIER_VALUE_BREAKABLE_PROP_DROP_CHANCE_PERCENT = 256,
+	// MPropertyDescription = "Max time in seconds a parry can be held. Highest value wins, 0 = normal parry."
+	MODIFIER_VALUE_PARRY_MAX_HOLD_TIME = 257,
+	// MPropertyDescription = "Spirit Power per point of Weapon Damage. Replaces the parent's Spirit Power when above 0. Highest value wins."
+	MODIFIER_VALUE_TECH_POWER_PER_WEAPON_DAMAGE = 258,
+	MODIFIER_VALUE_SCREEN_WHITEOUT_REDUCTION_PERCENT = 259,
 	// MPropertySuppressEnumerator
-	MODIFIER_VALUE_COUNT = 255,
+	MODIFIER_VALUE_COUNT = 260,
 	// MPropertySuppressEnumerator
 	MODIFIER_VALUE_INVALID = 65535,
 };

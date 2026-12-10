@@ -2131,7 +2131,7 @@ CCitadelPassthroughFakeWall_API
 	output OnOpen -> (PVAL_EHANDLE:citadel_passthrough_fake_wall _Target "Target");
 }
 
-// fingerprint = 3170652040
+// fingerprint = 3145111772
 CCitadelPointPulseAPI
 {
 	// m_FriendlyName = "Get Fast Cooldowns Enabled"
@@ -2168,6 +2168,11 @@ CCitadelPointPulseAPI
 	// m_Description = "Get the number of players in the hideout lobby."
 	// supported_domains = {"ServerEntity":true}
 	function HideoutMemberCount(null) -> (PVAL_INT retval "Result");
+
+	// m_FriendlyName = "Is Broker Enabled"
+	// m_Description = "Get if the Broker is enabled for this match."
+	// supported_domains = {"ServerEntity":true}
+	function IsBrokerEnabled(null) -> (PVAL_BOOL retval "Result");
 
 	// m_FriendlyName = "OnGameStateChanged"
 	// m_Description = "Fired when the game state changes (in all game modes)."
@@ -3462,7 +3467,7 @@ CFuncMoveLinear_API
 	output OnFullyOpen -> (PVAL_EHANDLE:func_movelinear _Target "Target");
 }
 
-// fingerprint = 88800727
+// fingerprint = 2281030579
 CFuncMover_API
 {
 	// m_FriendlyName = "Clear Follow Mover Entity"
@@ -3643,6 +3648,12 @@ CFuncMover_API
 	// pulse_outflows = default {"allow_direct_return":true}
 	input SetSpeedImmediate(PVAL_EHANDLE:func_mover _Target "func_mover", PVAL_FLOAT param "param");
 
+	// m_FriendlyName = "Set T"
+	// m_Description = "Snap the mover to the given T value on its path."
+	// pulse_inflows = default
+	// pulse_outflows = default {"allow_direct_return":true}
+	input SetT(PVAL_EHANDLE:func_mover _Target "func_mover", PVAL_FLOAT flT "T");
+
 	// m_FriendlyName = "Set Time To Blend To New Orientation"
 	// hidden_in_tool
 	// pulse_inflows = default
@@ -3758,6 +3769,9 @@ CFuncMover_API
 
 	// m_FriendlyName = "On Node Passed"
 	output OnNodePassed -> (PVAL_EHANDLE:func_mover _Target "Target", PVAL_STRING param "param");
+
+	// m_FriendlyName = "On Remove"
+	output OnRemove -> (PVAL_EHANDLE:func_mover _Target "Target");
 
 	// m_FriendlyName = "On Start"
 	output OnStart -> (PVAL_EHANDLE:func_mover _Target "Target");
@@ -11910,7 +11924,7 @@ ServerEntity_CPointPulse
 @type:server.dll!PVAL_ENUM:ECitadelGameMode = 976678282
 @type:server.dll!PVAL_ENUM:ECitadelMatchMode = 3956350869
 @type:server.dll!PVAL_ENUM:EGameState = 1093534349
-@type:server.dll!PVAL_ENUM:EModifierState = 2057233199
+@type:server.dll!PVAL_ENUM:EModifierState = 3788841869
 @type:server.dll!PVAL_ENUM:EStreetBrawlGameState = 62714967
 @type:server.dll!PVAL_ENUM:Flags_t = 586122488
 @type:server.dll!PVAL_ENUM:GameAnimEventIndex_t = 1356365256

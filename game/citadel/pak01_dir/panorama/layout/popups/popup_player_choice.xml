@@ -1,0 +1,34 @@
+<!-- xml reconstructed by Source 2 Viewer - https://valveresourceformat.github.io -->
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/citadel_base_styles.vcss" />
+		<include src="s2r://panorama/styles/popups/popups_shared.vcss" />
+		<include src="s2r://panorama/styles/popups/popup_corrupt_item.vcss" />
+		<include src="s2r://panorama/styles/popups/popup_player_choice.vcss" />
+	</styles>
+	<snippets>
+		<snippet name="PlayerChoice">
+			<Panel class="playerChoice">
+				<CitadelHeroImage id="HeroImage" heroimagestyle="small" hittest="false" />
+				<Label class="playerChoiceName" text="{s:player_name}" hittest="false" />
+				<Label class="playerChoiceHero" text="{s:hero_name}" hittest="false" />
+				<Panel class="playerChoiceSouls" hittest="false">
+					<Panel class="goldIcon" />
+					<Label class="playerChoiceNetWorth" text="{i:net_worth}" />
+				</Panel>
+			</Panel>
+		</snippet>
+	</snippets>
+	<PopupPlayerChoice class="PopupPanel Hidden" popupbackground="dim">
+		<Panel id="Background" />
+		<Panel id="ModsCorruptContainer">
+			<Panel id="HeaderContainer">
+				<SplitLabel id="HeaderLabel" text="{s:choosing_item_name}" />
+				<Label class="headerDesc fade_in" text="{s:choosing_item_desc}" html="true" />
+			</Panel>
+			<Panel id="InventorySlots">
+				<Panel id="PlayersContainer" />
+			</Panel>
+		</Panel>
+	</PopupPlayerChoice>
+</root>

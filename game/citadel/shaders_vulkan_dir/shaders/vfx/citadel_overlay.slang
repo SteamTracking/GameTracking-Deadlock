@@ -226,7 +226,9 @@ PS
 	StaticCombo( S_MODE_TOOLS_VIS, 0..1 );
 	StaticCombo( S_RENDER_ON_TRANSLUCENT, F_RENDER_ON_TRANSLUCENT );
 	StaticCombo( S_DECAL_SPACE_NORMALS, F_DECAL_SPACE_NORMALS );
+	StaticCombo( S_SHADER_QUALITY, 0..1 );
 	StaticComboRule( Allow1( S_MODE_TOOLS_WIREFRAME, S_RENDER_ON_TRANSLUCENT, S_MODE_TOOLS_VIS ) );
+	StaticComboRule( Requires( S_SHADER_QUALITY, S_RENDER_ON_TRANSLUCENT ) );
 	DynamicCombo( D_BAKED_LIGHTING_FROM_LIGHTMAP, 0..1 );
 	DynamicCombo( D_OVERLAY_WRITE_DEPTH, 0..1 );
 	DynamicComboRule( Allow1( S_MODE_TOOLS_WIREFRAME, S_RENDER_ON_TRANSLUCENT, D_BAKED_LIGHTING_FROM_LIGHTMAP ) );
@@ -352,36 +354,39 @@ PS
 	
 	void main()
 	{
-	    float _21709;
-	    do
+	    if (PerViewConstantBufferCitadel_t._m6.z > 0.0)
 	    {
-	        bool _12885;
-	        if (PerViewConstantBufferCitadel_t._m4.w > 0.0)
+	        float _21709;
+	        do
 	        {
-	            _12885 = true;
-	        }
-	        else
-	        {
-	            _12885 = PerViewConstantBufferCitadel_t._m5.w > 0.0;
-	        }
-	        if (_12885)
-	        {
-	            vec3 _8407 = PerViewConstantBufferCitadel_t._m5.xyz - PerViewConstantBufferCitadel_t._m4.xyz;
-	            float _15380 = saturate(dot(input_2.xyz - PerViewConstantBufferCitadel_t._m4.xyz, normalize(_8407)) / length(_8407));
-	            float _8523 = mix(PerViewConstantBufferCitadel_t._m4.w, PerViewConstantBufferCitadel_t._m5.w, _15380);
-	            float _19396 = length(input_2.xyz - mix(PerViewConstantBufferCitadel_t._m4.xyz, PerViewConstantBufferCitadel_t._m5.xyz, vec3(_15380)));
-	            if (_19396 < _8523)
+	            bool _12885;
+	            if (PerViewConstantBufferCitadel_t._m4.w > 0.0)
 	            {
-	                _21709 = mix(PerViewConstantBufferCitadel_t._m6.y, 1.0, pow((saturate((_19396 - _8523) / ((_8523 * PerViewConstantBufferCitadel_t._m6.x) - _8523)) * (-1.0)) + 1.0, 2.0));
-	                break;
+	                _12885 = true;
 	            }
+	            else
+	            {
+	                _12885 = PerViewConstantBufferCitadel_t._m5.w > 0.0;
+	            }
+	            if (_12885)
+	            {
+	                vec3 _8407 = PerViewConstantBufferCitadel_t._m5.xyz - PerViewConstantBufferCitadel_t._m4.xyz;
+	                float _15380 = saturate(dot(input_2.xyz - PerViewConstantBufferCitadel_t._m4.xyz, normalize(_8407)) / length(_8407));
+	                float _8523 = mix(PerViewConstantBufferCitadel_t._m4.w, PerViewConstantBufferCitadel_t._m5.w, _15380);
+	                float _19396 = length(input_2.xyz - mix(PerViewConstantBufferCitadel_t._m4.xyz, PerViewConstantBufferCitadel_t._m5.xyz, vec3(_15380)));
+	                if (_19396 < _8523)
+	                {
+	                    _21709 = mix(PerViewConstantBufferCitadel_t._m6.y, 1.0, pow((saturate((_19396 - _8523) / ((_8523 * PerViewConstantBufferCitadel_t._m6.x) - _8523)) * (-1.0)) + 1.0, 2.0));
+	                    break;
+	                }
+	            }
+	            _21709 = 1.0;
+	            break;
+	        } while(false);
+	        if (_21709 < fract(texelFetch(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m0], ivec3(ivec2(gl_FragCoord.xy) & PerViewConstantBufferCitadel_t._m2, 0).xy, 0).x + PerViewConstantBufferCitadel_t._m3))
+	        {
+	            discard;
 	        }
-	        _21709 = 1.0;
-	        break;
-	    } while(false);
-	    if (_21709 < fract(texelFetch(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m0], ivec3(ivec2(gl_FragCoord.xy) & PerViewConstantBufferCitadel_t._m2, 0).xy, 0).x + PerViewConstantBufferCitadel_t._m3))
-	    {
-	        discard;
 	    }
 	    if (_Globals_.g_bForceApply == 0)
 	    {

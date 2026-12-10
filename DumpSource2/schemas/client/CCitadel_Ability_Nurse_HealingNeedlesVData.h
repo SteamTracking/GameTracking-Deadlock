@@ -7,7 +7,7 @@ class CCitadel_Ability_Nurse_HealingNeedlesVData : public CitadelAbilityVData
 	CEmbeddedSubclass< CCitadel_Modifier_Base_Buildup > m_BuildUpModifier;
 	CEmbeddedSubclass< CCitadelModifier > m_ProcModifier;
 	// MPropertyStartGroup = "Gameplay"
-	CSubclassName< 4 > m_NewWeaponAbility;
+	CSubclassName< 5 > m_NewWeaponAbility;
 	float32 m_flMinTimeBeforeSwappingBack; // = 0.2
 	// MPropertyStartGroup = "Animation"
 	// MPropertyDescription = "Value to set "hero_action" to while casting to put the needles away (m_strAG2CastingAction is used when getting them out)"

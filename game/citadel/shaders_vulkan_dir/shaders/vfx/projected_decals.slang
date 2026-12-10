@@ -471,104 +471,81 @@ PS
 	    vec3 _13528 = normalize((texelFetch(g_bindless_Texture2D_float_1[PerViewConstantBufferCitadel_t._m1], ivec3(ivec2(gl_FragCoord.xy), 0).xy, 0).xyz * 2.0) - vec3(1.0));
 	    vec3 _24386 = normalize(_13528 * _13976);
 	    vec3 _13136;
-	    vec4 _13960;
+	    vec4 _13961;
 	    vec4 _16305;
 	    vec4 _23265;
 	    if (_Globals_.g_bBiplanarProjection != 0)
 	    {
-	        vec3 _20506 = dFdxFine(_18404);
-	        vec3 _23854 = dFdyFine(_18404);
-	        vec3 _16408 = vec3(ivec3(sign(_24386)));
-	        vec3 _10629 = abs(_24386);
-	        vec3 _16409 = _10629;
-	        float _17349 = _10629.x;
-	        float _8043 = _10629.y;
+	        vec3 _15285 = dFdxFine(_18404);
+	        vec3 _16997 = dFdyFine(_18404);
+	        vec3 _23585 = abs(_24386);
+	        float _8233 = _23585.x;
+	        float _20540 = _23585.y;
 	        bool _12885;
-	        if (_17349 > _8043)
+	        if (_8233 > _20540)
 	        {
-	            _12885 = _17349 > _10629.z;
+	            _12885 = _8233 > _23585.z;
 	        }
 	        else
 	        {
 	            _12885 = false;
 	        }
-	        ivec3 _23727;
+	        vec3 _9718;
 	        if (_12885)
 	        {
-	            _23727 = ivec3(0, 1, 2);
+	            _9718 = vec3(1.0, 0.0, 0.0);
 	        }
 	        else
 	        {
-	            _23727 = mix(ivec3(2, 0, 1), ivec3(1, 2, 0), bvec3(_8043 > _10629.z));
+	            _9718 = mix(vec3(0.0, 0.0, 1.0), vec3(0.0, 1.0, 0.0), bvec3(_20540 > _23585.z));
 	        }
+	        vec3 _12727 = _23585 - (_9718 * 2.0);
+	        float _11725 = _12727.x;
+	        float _14572 = _12727.y;
 	        bool _12886;
-	        if (_17349 < _8043)
+	        if (_11725 >= _14572)
 	        {
-	            _12886 = _17349 < _10629.z;
+	            _12886 = _11725 >= _12727.z;
 	        }
 	        else
 	        {
 	            _12886 = false;
 	        }
-	        ivec3 _11775;
+	        vec3 _19321;
 	        if (_12886)
 	        {
-	            _11775 = ivec3(0, 1, 2);
+	            _19321 = vec3(1.0, 0.0, 0.0);
 	        }
 	        else
 	        {
-	            _11775 = mix(ivec3(2, 0, 1), ivec3(1, 2, 0), bvec3(_8043 < _10629.z));
+	            _19321 = mix(vec3(0.0, 0.0, 1.0), vec3(0.0, 1.0, 0.0), bvec3(_14572 >= _12727.z));
 	        }
-	        ivec3 _17390 = (ivec3(3) - _11775) - _23727;
-	        vec3 _16410 = _18404;
-	        vec3 _16411 = _18404;
-	        vec2 _6421 = vec2(_16410[_23727.y], _16411[_23727.z]);
-	        vec2 _6422 = vec2(_20506[_23727.y], _20506[_23727.z]);
-	        vec2 _22743 = vec2(_23854[_23727.y], _23854[_23727.z]);
-	        int _9637 = _17390.y;
-	        vec3 _16412 = _18404;
-	        int _17895 = _17390.z;
-	        vec3 _16413 = _18404;
-	        vec2 _6423 = vec2(_16412[_9637], _16413[_17895]);
-	        vec2 _6424 = vec2(_20506[_9637], _20506[_17895]);
-	        vec2 _24795 = vec2(_23854[_9637], _23854[_17895]);
-	        bool _7285 = _23727.x == 1;
-	        vec2 _21012;
-	        if (_7285)
+	        vec3 _9461 = vec3(_9718.y + _9718.z, _9718.x, 0.0);
+	        vec3 _18197 = vec3(0.0, _9718.z, _9718.x + _9718.y);
+	        vec3 _14382 = -_18197;
+	        vec3 _9462 = vec3(_19321.y + _19321.z, _19321.x, 0.0);
+	        vec3 _19470 = vec3(0.0, _19321.z, _19321.x + _19321.y);
+	        vec3 _23135 = -_19470;
+	        vec2 _13992 = vec2(dot(_18404, _9461), dot(_18404, _14382));
+	        vec2 _13993 = vec2(dot(_15285, _9461), dot(_15285, _14382));
+	        vec2 _13994 = vec2(dot(_16997, _9461), dot(_16997, _14382));
+	        vec2 _13995 = vec2(dot(_18404, _9462), dot(_18404, _23135));
+	        vec2 _13996 = vec2(dot(_15285, _9462), dot(_15285, _23135));
+	        vec2 _14676 = vec2(dot(_16997, _9462), dot(_16997, _23135));
+	        vec2 _19651 = saturate((vec2(dot(_23585, _9718), dot(_23585, _19321)) - vec2(0.577300012111663818359375)) * vec2(2.365744113922119140625));
+	        float _14451 = _19651.x + _19651.y;
+	        vec2 _21709;
+	        if (_14451 > 0.0)
 	        {
-	            _21012 = _6421.yx;
+	            _21709 = _19651 / vec2(_14451);
 	        }
 	        else
 	        {
-	            _21012 = _6421;
+	            _21709 = vec2(1.0, 0.0);
 	        }
-	        int _12772 = _17390.x;
-	        bool _14746 = _12772 == 1;
-	        vec2 _20195;
-	        if (_14746)
-	        {
-	            _20195 = _6423.yx;
-	        }
-	        else
-	        {
-	            _20195 = _6423;
-	        }
-	        vec2 _15176 = _21012;
-	        _15176.y = -_21012.y;
-	        vec2 _17788 = _20195;
-	        _17788.y = -_20195.y;
-	        mat3 _16414 = mat3(vec3(1.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0), vec3(0.0, 0.0, 1.0));
-	        mat3 _16415 = mat3(vec3(1.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0), vec3(0.0, 0.0, 1.0));
-	        mat3 _16416 = mat3(vec3(1.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0), vec3(0.0, 0.0, 1.0));
-	        mat3 _16417 = mat3(vec3(1.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0), vec3(0.0, 0.0, 1.0));
-	        mat3 _16418 = mat3(vec3(1.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0), vec3(0.0, 0.0, 1.0));
-	        mat3 _16419 = mat3(vec3(1.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0), vec3(0.0, 0.0, 1.0));
-	        vec2 _19651 = saturate((vec2(_16409[_23727.x], _16409[_12772]) - vec2(0.577300012111663818359375)) * vec2(2.365744113922119140625));
-	        vec2 _19317 = _19651 / vec2(_19651.x + _19651.y);
-	        float _13747 = _19317.y;
-	        vec4 _17962 = vec4(_13747);
-	        vec4 _14261 = textureGrad(sampler2D(g_bindless_Texture2D_float_1[_Globals_.g_tNormalRoughness], g_bindless_Sampler[_Globals_.g_sAniso]), _15176, _6422, _22743);
-	        vec4 _15367 = textureGrad(sampler2D(g_bindless_Texture2D_float_1[_Globals_.g_tNormalRoughness], g_bindless_Sampler[_Globals_.g_sAniso]), _17788, _6424, _24795);
+	        vec4 _17962 = vec4(_21709.y);
+	        vec4 _14261 = textureGrad(sampler2D(g_bindless_Texture2D_float_1[_Globals_.g_tNormalRoughness], g_bindless_Sampler[_Globals_.g_sAniso]), _13992, _13993, _13994);
+	        vec4 _15367 = textureGrad(sampler2D(g_bindless_Texture2D_float_1[_Globals_.g_tNormalRoughness], g_bindless_Sampler[_Globals_.g_sAniso]), _13995, _13996, _14676);
 	        float _8867 = _14261.x;
 	        float _18662 = _14261.y;
 	        float _16784 = (_8867 + _18662) - 1.00392162799835205078125;
@@ -579,11 +556,10 @@ PS
 	        float _16785 = (_23408 + _7081) - 1.00392162799835205078125;
 	        float _11178 = _23408 - _7081;
 	        vec3 _15730 = normalize(vec3(vec2(_16785, _11178), (1.0 - abs(_16785)) - abs(_11178)));
-	        vec3 _13758 = mix((((_16414[_7285 ? _23727.z : _23727.y].xyz * _15729.x).xyz + (_16415[_7285 ? _23727.y : _23727.z].xyz * (-_15729.y))).xyz + ((_16416[_23727.x] * _16408[_23727.x]).xyz * _15729.z)).xyz, (((_16417[_14746 ? _17895 : _9637].xyz * _15730.x).xyz + (_16418[_14746 ? _9637 : _17895].xyz * (-_15730.y))).xyz + ((_16419[_12772] * _16408[_12772]).xyz * _15730.z)).xyz, vec3(_13747)) * _13976;
-	        _13136 = normalize(_13758);
-	        _16305 = mix(textureGrad(sampler2D(g_bindless_Texture2D_float_1[_Globals_.g_tSelfIllum], g_bindless_Sampler[_Globals_.g_sAniso]), _15176, _6422, _22743), textureGrad(sampler2D(g_bindless_Texture2D_float_1[_Globals_.g_tSelfIllum], g_bindless_Sampler[_Globals_.g_sAniso]), _17788, _6424, _24795), _17962);
-	        _13960 = mix(_14261, _15367, _17962);
-	        _23265 = mix(textureGrad(sampler2D(g_bindless_Texture2D_float_1[_Globals_.g_tColor], g_bindless_Sampler[_Globals_.g_sAniso]), _15176, _6422, _22743), textureGrad(sampler2D(g_bindless_Texture2D_float_1[_Globals_.g_tColor], g_bindless_Sampler[_Globals_.g_sAniso]), _17788, _6424, _24795), _17962);
+	        _13136 = normalize(mix((((_9461.xyz * _15729.x).xyz + (_18197.xyz * (-_15729.y))).xyz + ((_9718 * ((dot(_24386, _9718) < 0.0) ? (-1.0) : 1.0)).xyz * _15729.z)).xyz, (((_9462.xyz * _15730.x).xyz + (_19470.xyz * (-_15730.y))).xyz + ((_19321 * ((dot(_24386, _19321) < 0.0) ? (-1.0) : 1.0)).xyz * _15730.z)).xyz, vec3(_21709.y)) * _13976);
+	        _16305 = mix(textureGrad(sampler2D(g_bindless_Texture2D_float_1[_Globals_.g_tSelfIllum], g_bindless_Sampler[_Globals_.g_sAniso]), _13992, _13993, _13994), textureGrad(sampler2D(g_bindless_Texture2D_float_1[_Globals_.g_tSelfIllum], g_bindless_Sampler[_Globals_.g_sAniso]), _13995, _13996, _14676), _17962);
+	        _13961 = mix(_14261, _15367, _17962);
+	        _23265 = mix(textureGrad(sampler2D(g_bindless_Texture2D_float_1[_Globals_.g_tColor], g_bindless_Sampler[_Globals_.g_sAniso]), _13992, _13993, _13994), textureGrad(sampler2D(g_bindless_Texture2D_float_1[_Globals_.g_tColor], g_bindless_Sampler[_Globals_.g_sAniso]), _13995, _13996, _14676), _17962);
 	    }
 	    else
 	    {
@@ -596,8 +572,8 @@ PS
 	            {
 	                break;
 	            }
-	            vec2 _16420 = _Globals_.g_vOoTileSize;
-	            if (_16420[_13039] > 0.0)
+	            vec2 _16408 = _Globals_.g_vOoTileSize;
+	            if (_16408[_13039] > 0.0)
 	            {
 	                mat4x3 _16446 = _10676;
 	                vec2 _16442 = _Globals_.g_vOoTileSize;
@@ -655,38 +631,38 @@ PS
 	        vec3 _15728 = normalize(vec3(vec2(_16783, _11176), (1.0 - abs(_16783)) - abs(_11176)));
 	        _13136 = normalize((((normalize(_10294).xyz * _15728.x).xyz + (normalize(_10295).xyz * (-_15728.y))).xyz + (_13528.xyz * _15728.z)).xyz);
 	        _16305 = textureGrad(sampler2D(g_bindless_Texture2D_float_1[_Globals_.g_tSelfIllum], g_bindless_Sampler[_Globals_.g_sAniso]), _19631.xy, _5218.xy, _5581.xy);
-	        _13960 = _13568;
+	        _13961 = _13568;
 	        _23265 = textureGrad(sampler2D(g_bindless_Texture2D_float_1[_Globals_.g_tColor], g_bindless_Sampler[_Globals_.g_sAniso]), _19629.xy, _5218.xy, _5581.xy);
 	    }
 	    vec3 _13043 = _23265.xyz * input_0.xyz;
 	    float _19494 = (_Globals_.g_flOpacityScale * input_0.w) * ((pow(saturate(dot(normalize(_9251), _13528)), _Globals_.g_flSlopeFadeSharpness) * _Globals_.g_flSlopeFade) + (1.0 - _Globals_.g_flSlopeFade));
-	    float _21709;
+	    float _21710;
 	    if (_Globals_.g_bMaskFacingCenter != 0)
 	    {
-	        _21709 = _19494 * ((saturate((dot(normalize(vec3(g_transformBuffer_1._m0[g_instanceBuffer_1._m0[input_2]._m1]._m0[0].w, g_transformBuffer_1._m0[g_instanceBuffer_1._m0[input_2]._m1]._m0[1].w, g_transformBuffer_1._m0[g_instanceBuffer_1._m0[input_2]._m1]._m0[2].w) - _22905.xyz), _13528) - (-0.0500000007450580596923828125)) * (-4.0)) * (-1.0)) + 1.0);
+	        _21710 = _19494 * ((saturate((dot(normalize(vec3(g_transformBuffer_1._m0[g_instanceBuffer_1._m0[input_2]._m1]._m0[0].w, g_transformBuffer_1._m0[g_instanceBuffer_1._m0[input_2]._m1]._m0[1].w, g_transformBuffer_1._m0[g_instanceBuffer_1._m0[input_2]._m1]._m0[2].w) - _22905.xyz), _13528) - (-0.0500000007450580596923828125)) * (-4.0)) * (-1.0)) + 1.0);
 	    }
 	    else
 	    {
-	        _21709 = _19494;
+	        _21710 = _19494;
 	    }
-	    float _21710;
+	    float _21711;
 	    if (_Globals_.g_flEdgeWidth > 0.0)
 	    {
 	        vec3 _13472 = min(_18404, vec3(1.0) - _18404);
-	        _21710 = _21709 * smoothstep(0.0, 1.0, saturate(min(_13472.x, min(_13472.y, _13472.z)) / _Globals_.g_flEdgeWidth));
+	        _21711 = _21710 * smoothstep(0.0, 1.0, saturate(min(_13472.x, min(_13472.y, _13472.z)) / _Globals_.g_flEdgeWidth));
 	    }
 	    else
 	    {
-	        _21710 = _21709;
+	        _21711 = _21710;
 	    }
 	    float _12628;
 	    if (_Globals_.g_bCutoff != 0)
 	    {
-	        _12628 = min(_Globals_.g_flOoCutoffWidth * ((_23265.w + _21710) - 1.0), 1.0);
+	        _12628 = min(_Globals_.g_flOoCutoffWidth * ((_23265.w + _21711) - 1.0), 1.0);
 	    }
 	    else
 	    {
-	        _12628 = _21710 * _23265.w;
+	        _12628 = _21711 * _23265.w;
 	    }
 	    if ((_12628 - 0.0039215688593685626983642578125) < 0.0)
 	    {
@@ -698,7 +674,7 @@ PS
 	        vec2 _4374 = _18404.xy - vec2(0.5);
 	        float _11498 = length(_4374);
 	        vec3 _13259 = normalize(vec3(normalize(_4374), 0.0) * _13976);
-	        vec3 _5057 = (((_13136 + (_13259 * (_Globals_.g_vRippleStrengths.x * pow(0.5 + (0.5 * sin((_Globals_.g_vRippleFrequencies.x * _11498) - (PerViewConstantBuffer_t._m1 * ((_Globals_.g_vRippleSpeeds.x + (_Globals_.g_vRippleAlphaPerturb.x * _23265.w)) + (_Globals_.g_vRippleRoughnessPerturb.x * _13960.z))))), _Globals_.g_vRippleSharpnesses.x)))) + (_13259 * (_Globals_.g_vRippleStrengths.y * pow(0.5 + (0.5 * sin((_Globals_.g_vRippleFrequencies.y * _11498) - (PerViewConstantBuffer_t._m1 * ((_Globals_.g_vRippleSpeeds.y + (_Globals_.g_vRippleAlphaPerturb.y * _23265.w)) + (_Globals_.g_vRippleRoughnessPerturb.y * _13960.z))))), _Globals_.g_vRippleSharpnesses.y)))) + (_13259 * (_Globals_.g_vRippleStrengths.z * pow(0.5 + (0.5 * sin((_Globals_.g_vRippleFrequencies.z * _11498) - (PerViewConstantBuffer_t._m1 * ((_Globals_.g_vRippleSpeeds.z + (_Globals_.g_vRippleAlphaPerturb.z * _23265.w)) + (_Globals_.g_vRippleRoughnessPerturb.z * _13960.z))))), _Globals_.g_vRippleSharpnesses.z)))) + (_13259 * (_Globals_.g_vRippleStrengths.w * pow(0.5 + (0.5 * sin((_Globals_.g_vRippleFrequencies.w * _11498) - (PerViewConstantBuffer_t._m1 * ((_Globals_.g_vRippleSpeeds.w + (_Globals_.g_vRippleAlphaPerturb.w * _23265.w)) + (_Globals_.g_vRippleRoughnessPerturb.w * _13960.z))))), _Globals_.g_vRippleSharpnesses.w)));
+	        vec3 _5057 = (((_13136 + (_13259 * (_Globals_.g_vRippleStrengths.x * pow(0.5 + (0.5 * sin((_Globals_.g_vRippleFrequencies.x * _11498) - (PerViewConstantBuffer_t._m1 * ((_Globals_.g_vRippleSpeeds.x + (_Globals_.g_vRippleAlphaPerturb.x * _23265.w)) + (_Globals_.g_vRippleRoughnessPerturb.x * _13961.z))))), _Globals_.g_vRippleSharpnesses.x)))) + (_13259 * (_Globals_.g_vRippleStrengths.y * pow(0.5 + (0.5 * sin((_Globals_.g_vRippleFrequencies.y * _11498) - (PerViewConstantBuffer_t._m1 * ((_Globals_.g_vRippleSpeeds.y + (_Globals_.g_vRippleAlphaPerturb.y * _23265.w)) + (_Globals_.g_vRippleRoughnessPerturb.y * _13961.z))))), _Globals_.g_vRippleSharpnesses.y)))) + (_13259 * (_Globals_.g_vRippleStrengths.z * pow(0.5 + (0.5 * sin((_Globals_.g_vRippleFrequencies.z * _11498) - (PerViewConstantBuffer_t._m1 * ((_Globals_.g_vRippleSpeeds.z + (_Globals_.g_vRippleAlphaPerturb.z * _23265.w)) + (_Globals_.g_vRippleRoughnessPerturb.z * _13961.z))))), _Globals_.g_vRippleSharpnesses.z)))) + (_13259 * (_Globals_.g_vRippleStrengths.w * pow(0.5 + (0.5 * sin((_Globals_.g_vRippleFrequencies.w * _11498) - (PerViewConstantBuffer_t._m1 * ((_Globals_.g_vRippleSpeeds.w + (_Globals_.g_vRippleAlphaPerturb.w * _23265.w)) + (_Globals_.g_vRippleRoughnessPerturb.w * _13961.z))))), _Globals_.g_vRippleSharpnesses.w)));
 	        _20940 = normalize(_5057);
 	    }
 	    else
@@ -728,7 +704,7 @@ PS
 	    }
 	    output_0 = vec4((_20940.xyz * 0.5) + vec3(0.5), _22733.x);
 	    output_1 = _22247;
-	    output_2 = vec4(_13960.z, 0.0, _19302, _22733.z);
+	    output_2 = vec4(_13961.z, 0.0, _19302, _22733.z);
 	}
 	
 	

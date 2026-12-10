@@ -6,7 +6,9 @@ class CitadelMusicCueData_t
 	float32 m_flExitTimeSeconds; // = -1
 	bool m_bInterruptStop; // = true
 	bool m_bSetToNoneStateWhenFinished; // = true
-	CitadelMusicSyncMode_t m_nSyncMode; // = "ESyncMode_None"
+	bool m_bResume;
+	bool m_bSeekToRandomMarker;
+	bool m_bDisableFirstSeek;
 	CUtlVector< float32 > m_SyncTimes;
 	float32 m_flSyncOffset;
 	CUtlOrderedMap< CUtlString, CitadelMusicChord_t > m_Chords;

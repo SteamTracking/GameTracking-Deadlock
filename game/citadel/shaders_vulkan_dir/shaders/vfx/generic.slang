@@ -246,9 +246,12 @@ PS
 	StaticCombo( S_ALPHA_TEST, F_ALPHA_TEST );
 	StaticCombo( S_TRANSLUCENT, F_TRANSLUCENT );
 	StaticCombo( S_MODE_TOOLS_VIS, 0..1 );
+	StaticCombo( S_SHADER_QUALITY, 0..1 );
 	StaticComboRule( Allow1( S_MODE_TOOLS_WIREFRAME, S_MODE_TOOLS_VIS ) );
 	StaticComboRule( Allow1( S_MODE_TOOLS_WIREFRAME, S_ALPHA_TEST ) );
 	StaticComboRule( Allow1( S_MODE_TOOLS_WIREFRAME, S_TRANSLUCENT ) );
+	StaticComboRule( Requires( S_SHADER_QUALITY, S_TRANSLUCENT ) );
+	StaticComboRule( Requires( S_SHADER_QUALITY, S_UNLIT==0 ) );
 	StaticComboRule( Allow1( S_TRANSLUCENT, S_ALPHA_TEST ) );
 	StaticComboRule( Allow1( S_PAINT_VERTEX_COLORS, S_TRANSLUCENT ) );
 	DynamicCombo( D_OPAQUE_FADE, 0..1 );
@@ -299,6 +302,9 @@ PS
 	// Normal Map
 	float g_flBumpStrength < Default(1); Range(0, 10); UiType(Slider); UiGroup("Normal Map"); >;
 	
+	#if (S_SHADER_QUALITY == 0)
+		RenderState(CullMode, F_RENDER_BACKFACES ? None : Back);
+	#endif
 	#if (S_ALPHA_TEST == 1)
 		RenderState(CullMode, F_RENDER_BACKFACES ? None : Back);
 		Texture2D g_tColor < Channel(RGB, AlphaWeighted(TextureColor, TextureTranslucency), Srgb); Channel(A, PreserveCoverage(TextureTranslucency), Linear); OutputFormat(DXT5); SrgbRead(true); >;
@@ -320,8 +326,10 @@ PS
 	#if (S_ALPHA_TEST == 0)
 		RenderState(CullMode, F_RENDER_BACKFACES ? None : Back);
 	#endif
-	
-	// Variant parameters
+	#if (S_SHADER_QUALITY == 1)
+		RenderState(CullMode, F_RENDER_BACKFACES ? None : Back);
+		Texture2D g_tColor < Channel(RGB, AlphaWeighted(TextureColor, TextureTranslucency), Srgb); Channel(A, Box(TextureTranslucency), Linear); OutputFormat(DXT5); SrgbRead(true); >;
+	#endif
 	
 	// SPIR-V reflection failed for backend HLSL:
 	// cbuffer ID 5618 (name: _Globals_), member index 3 (name: g_vColorTint) cannot be expressed with either HLSL packing layout or packoffset.
@@ -403,6 +411,9 @@ PS
 	BoolAttribute(SupportsMappingDimensions, true);
 	BoolAttribute(SupportsLightmapping, (F_UNLIT || F_RENDER_BACKFACES) ? 0 : 1);
 	
+	#if (S_TRANSLUCENT == 0)
+		BoolAttribute(alphatest, true);
+	#endif
 	#if (S_UNLIT == 1)
 		BoolAttribute(unlit, true);
 		BoolAttribute(ForwardLayerOnly, true);
@@ -419,9 +430,6 @@ PS
 		BoolAttribute(ForwardLayerOnly, true);
 		BoolAttribute(mapbuilder_donotcollapse, true);
 	#endif
-	#if (S_TRANSLUCENT == 0)
-		BoolAttribute(alphatest, true);
-	#endif
 	#if (S_TRANSLUCENT == 1)
 		BoolAttribute(translucent, true);
 		BoolAttribute(ForwardLayerOnly, true);
@@ -432,15 +440,30 @@ PS
 		BoolAttribute(ForwardLayerOnly, true);
 		BoolAttribute(mapbuilder_donotcollapse, true);
 	#endif
-	#if (S_MODE_TOOLS_WIREFRAME == 0)
+	#if (S_UNLIT == 0)
+		BoolAttribute(translucent, true);
+		BoolAttribute(ForwardLayerOnly, true);
+		BoolAttribute(mapbuilder_donotcollapse, true);
+	#endif
+	#if (S_SHADER_QUALITY == 0)
 		BoolAttribute(translucent, true);
 		BoolAttribute(unlit, true);
+		BoolAttribute(ForwardLayerOnly, true);
+		BoolAttribute(mapbuilder_donotcollapse, true);
+	#endif
+	#if (S_MODE_TOOLS_WIREFRAME == 0)
+		BoolAttribute(translucent, true);
 		BoolAttribute(ForwardLayerOnly, true);
 		BoolAttribute(mapbuilder_donotcollapse, true);
 	#endif
 	#if (S_PAINT_VERTEX_COLORS == 1)
 		BoolAttribute(alphatest, true);
 		BoolAttribute(unlit, true);
+		BoolAttribute(ForwardLayerOnly, true);
+		BoolAttribute(mapbuilder_donotcollapse, true);
+	#endif
+	#if (S_SHADER_QUALITY == 1)
+		BoolAttribute(translucent, true);
 		BoolAttribute(ForwardLayerOnly, true);
 		BoolAttribute(mapbuilder_donotcollapse, true);
 	#endif

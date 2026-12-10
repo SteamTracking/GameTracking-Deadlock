@@ -5,7 +5,7 @@ class CCitadel_Ability_Priest_WeaponSwapVData : public CitadelAbilityVData
 	CEmbeddedSubclass< CCitadelModifier > m_SelfModifier;
 	CEmbeddedSubclass< CCitadelModifier > m_SlowModifier;
 	// MPropertyStartGroup = "Gameplay"
-	CSubclassName< 4 > m_NewWeaponAbility;
+	CSubclassName< 5 > m_NewWeaponAbility;
 	float32 m_flMinTimeBeforeSwappingBack; // = 0.2
 	// MPropertyStartGroup = "Visuals"
 	CResourceNameTyped< CWeakHandle< InfoForResourceTypeIParticleSystemDefinition > > m_CrossbowEntImpactParticle;

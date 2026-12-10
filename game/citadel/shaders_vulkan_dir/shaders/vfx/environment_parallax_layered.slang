@@ -858,8 +858,8 @@ RTX
 	    float g_flJitterQuantizeDisplacement1;
 	    float _g_fl_AutoPad8_;
 	    float _g_fl_AutoPad9_;
-	    vec3 g_vJitterExpression;
-	    bool g_bUseSecondaryUvForJitterMask;
+	    vec3 g_vJitterExpression1;
+	    bool g_bUseSecondaryUvForJitterMask1;
 	    bool g_bSynchronizeJitter1;
 	    uint g_tJitterMask;
 	    int g_nScaleTexCoordUByModelScaleAxis;

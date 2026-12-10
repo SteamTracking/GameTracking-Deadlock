@@ -214,6 +214,11 @@ CitadelHudHeroShop,.joined_team #gameplay_hud.gShopOpen,#gameplay_hud.gShopOpen,
 	visibility: collapse;
 }
 
+.HideoutViewing #context_action_container,.HideoutViewing #context_action_container.context_action_available
+{
+	visibility: collapse;
+}
+
 CitadelHudHeroShop.gShopOpen
 {
 	visibility: visible;
@@ -262,7 +267,7 @@ CitadelHudHeroShop.gShopOpen
 	visibility: collapse;
 }
 
-#low_health_screen_effect,#stunned_screen_effect,#silenced_screen_effect,#scope_screen_effect
+#low_health_screen_effect,#stunned_screen_effect,#silenced_screen_effect,#whiteout_screen_effect,#scope_screen_effect
 {
 	width: 100%;
 	height: 100%;
@@ -847,6 +852,16 @@ CitadelHudModifierIcons
 }
 
 .in_shop_zone .action_upgrade,.in_corrupted_shop_zone .action_corrupted_shop,.alive .can_zip_line .action_zip_line
+{
+	visibility: visible;
+}
+
+.action_corrupted_shop .action_binding
+{
+	visibility: collapse;
+}
+
+.christmas_broker_returning_soon .christmas_broker_returning_soon_label
 {
 	visibility: visible;
 }
@@ -2416,15 +2431,16 @@ CitadelHudModifierIcons
 	margin-right: 24px;
 	y: -80px;
 	flow-children: down;
-	padding: 10px 14px 12px 14px;
-	border-radius: 6px;
-	background-color: gradient( linear, 0% 0%, 0% 100%, from( #1a1a1ae6 ), to( #0d0d0de6 ) );
-	border: 1px solid #ffefd722;
-	box-shadow: #000000aa 0px 2px 12px 0px;
+	padding: 12px 16px;
+	background-image: url("s2r://panorama/images/textures/paper_tile_1k_01_psd.vtex");
+	background-repeat: repeat;
+	background-size: 1024px;
+	opacity-mask: url("s2r://panorama/images/masks/rough_edge_02_png.vtex");
+	box-shadow: 0px 8px 12px -6px rgba(0, 0, 0, 0.5);
 	visibility: collapse;
-	opacity: 1;
-	transition-property: opacity;
-	transition-duration: 0.25s;
+	brightness: 1;
+	transition-property: brightness;
+	transition-duration: 0.2s;
 }
 
 .show_dps_meter #damage_meter
@@ -2434,38 +2450,34 @@ CitadelHudModifierIcons
 
 .show_dps_meter.out_of_combat #damage_meter
 {
-	opacity: 0.75;
+	brightness: 0.75;
 }
 
 .damage_meter_header
 {
 	width: 100%;
-	height: 20px;
 }
 
 .damage_meter_status_dot
 {
 	width: 8px;
 	height: 8px;
-	border-radius: 4px;
+	border-radius: 50%;
 	vertical-align: center;
-	background-color: #ff5a3c;
-	box-shadow: #ff5a3c88 0px 0px 6px 0px;
+	background-color: colorEnemy;
 }
 
 .out_of_combat .damage_meter_status_dot
 {
-	background-color: #ffefd755;
-	box-shadow: none;
+	background-color: offWhite&44;
 }
 
 .damage_meter_title
 {
-	font-family: block;
-	font-size: 16px;
-	color: baseText;
-	text-transform: uppercase;
-	letter-spacing: 1px;
+	font-family: oracle;
+	font-size: 18px;
+	font-weight: bold;
+	color: offWhite&88;
 	vertical-align: center;
 	margin-left: 16px;
 }
@@ -2474,9 +2486,12 @@ CitadelHudModifierIcons
 {
 	horizontal-align: right;
 	vertical-align: center;
-	font-size: 13px;
+	font-family: block;
+	font-size: 14px;
+	font-weight: bold;
 	text-transform: uppercase;
-	color: #ff5a3c;
+	letter-spacing: 1px;
+	color: colorEnemy;
 }
 
 .out_of_combat .damage_meter_state
@@ -2493,34 +2508,40 @@ CitadelHudModifierIcons
 
 .damage_meter_dps_value
 {
-	font-family: numericBlock;
-	font-size: 44px;
-	color: #ffc85a;
-	text-shadow: 0px 0px 6px 1.0 #ff8c0066;
+	font-family: numericOracle;
+	font-size: 40px;
+	font-weight: bold;
+	color: courageLightColor;
 }
 
 .out_of_combat .damage_meter_dps_value
 {
-	color: baseText;
-	text-shadow: none;
+	color: offWhite;
 }
 
 .damage_meter_dps_unit
 {
 	font-family: block;
-	font-size: 18px;
-	color: #ffefd799;
+	font-size: 16px;
+	font-weight: bold;
+	text-transform: uppercase;
+	color: offWhite&88;
 	vertical-align: bottom;
 	margin-left: 6px;
-	margin-bottom: 8px;
+	margin-bottom: 6px;
 }
 
 .damage_meter_divider
 {
 	width: 100%;
-	height: 1px;
-	margin: 4px 0px 6px 0px;
-	background-color: #ffefd722;
+	height: 4px;
+	margin: 4px 0px;
+	background-image: url("s2r://panorama/images/textures/line_1px_png.vtex");
+	background-repeat: repeat;
+	background-size: contain;
+	background-position: center;
+	wash-color: black;
+	opacity: 0.5;
 }
 
 .damage_meter_stat_row
@@ -2532,18 +2553,20 @@ CitadelHudModifierIcons
 .damage_meter_stat_label
 {
 	vertical-align: center;
-	font-size: 15px;
-	color: #ffefd799;
+	font-size: 14px;
+	font-weight: bold;
 	text-transform: uppercase;
+	color: offWhite&88;
 }
 
 .damage_meter_stat_value
 {
 	horizontal-align: right;
 	vertical-align: center;
-	font-family: numericSans;
-	font-size: 17px;
-	color: baseText;
+	font-family: numericOracle;
+	font-size: 18px;
+	font-weight: bold;
+	color: offWhite;
 }
 
 #mispredict_indicator
@@ -3801,43 +3824,6 @@ CitadelHudSoulAPContainer.ShowGoldAndAPOnHud
 	visibility: visible;
 }
 
-#MinimapRevealPanel
-{
-	horizontal-align: center;
-	vertical-align: center;
-	margin-top: 700px;
-	flow-children: right;
-}
-
-#MinimapRevealPanel Panel
-{
-	height: 40px;
-	width: 40px;
-	background-size: 100% 100%;
-	margin-right: 5px;
-	margin-left: 5px;
-}
-
-#EVisibleByEnemyPlayer
-{
-	background-image: url("s2r://panorama/images/misc/reveal_sight_png.vtex");
-}
-
-#EVisibleFromAttackingEnemyPlayer
-{
-	background-image: url("s2r://panorama/images/misc/reveal_dmg_png.vtex");
-}
-
-#EVisibleByNPC
-{
-	background-image: url("s2r://panorama/images/npcs/trooper_psd.vtex");
-}
-
-#EVisibleByObjective
-{
-	background-image: url("s2r://panorama/images/minimap/objective_icon_t1.vsvg");
-}
-
 #TopBar,#AbilitiesContainer,#health_and_abilities_container,#StatsAndModsContainer,#minimap_persp,#crosshair,#CitadelHudDamageReport,#hudActivePlayerStats,#HudEventIndicatorsPanel,#hud_hero_testing,#ability_resource,CitadelHudMovementSpeed,CitadelStatusEffect
 {
 	transition-property: opacity, pre-transform-scale2d, wash-color;
@@ -3845,7 +3831,7 @@ CitadelHudSoulAPContainer.ShowGoldAndAPOnHud
 	transition-timing-function: ease-in-out;
 }
 
-.InHideout #TopBar,.InHideout #AbilitiesContainer,.InHideout #health_and_abilities_container,.InHideout #StatsAndModsContainer,.InHideout #minimap_persp,.InHideout #crosshair,.InHideout #CitadelHudDamageReport,.InHideout #hudActivePlayerStats,.InHideout #HudEventIndicatorsPanel,.InHideout #hud_hero_testing,.InHideout #ability_resource,.InHideout CitadelHudMovementSpeed,.InHideout CitadelStatusEffect
+.InHideout #TopBar,.HideoutViewing #TopBar,.InHideout #AbilitiesContainer,.HideoutViewing #AbilitiesContainer,.InHideout #health_and_abilities_container,.HideoutViewing #health_and_abilities_container,.InHideout #StatsAndModsContainer,.HideoutViewing #StatsAndModsContainer,.InHideout #minimap_persp,.HideoutViewing #minimap_persp,.InHideout #crosshair,.HideoutViewing #crosshair,.InHideout #CitadelHudDamageReport,.HideoutViewing #CitadelHudDamageReport,.InHideout #hudActivePlayerStats,.HideoutViewing #hudActivePlayerStats,.InHideout #HudEventIndicatorsPanel,.HideoutViewing #HudEventIndicatorsPanel,.InHideout #hud_hero_testing,.HideoutViewing #hud_hero_testing,.InHideout #ability_resource,.HideoutViewing #ability_resource,.InHideout CitadelHudMovementSpeed,.HideoutViewing CitadelHudMovementSpeed,.InHideout CitadelStatusEffect,.HideoutViewing CitadelStatusEffect
 {
 	opacity: 0;
 	pre-transform-scale2d: .9;

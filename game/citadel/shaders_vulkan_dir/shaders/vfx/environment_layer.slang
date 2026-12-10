@@ -22,6 +22,7 @@ MODES
 
 FEATURES
 {
+	Feature( F_WORLD_OVERLAY, 0..1, "Overlay" );
 }
 
 COMMON
@@ -364,6 +365,7 @@ PS
 {
 	StaticCombo( S_MODE_TOOLS_WIREFRAME, 0..1 );
 	StaticCombo( S_MODE_TOOLS_VIS, 0..1 );
+	StaticCombo( S_WORLD_OVERLAY, F_WORLD_OVERLAY );
 	StaticComboRule( Allow1( S_MODE_TOOLS_WIREFRAME, S_MODE_TOOLS_VIS ) );
 	DynamicCombo( D_BAKED_LIGHTING_FROM_LIGHTMAP, 0..1 );
 	DynamicCombo( D_BAKED_LIGHTING_FROM_VERTEX_STREAM, 0..1 );
@@ -382,6 +384,7 @@ PS
 	float4x4 g_mAlbedoColorCorrect1 < Expression(MatrixColorCorrect2(g_vAlbedoContrastSaturationBrightness1,TextureAverageColor(g_tColor1))); >;
 	float4x4 g_mTextureColorTint1 < Expression(MatrixColorTint3(SrgbGammaToLinear(g_vColorTint1),.85,g_nTextureColorTintMode1)); >;
 	Texture2D g_tColor1 < Channel(RGB, Box(TextureColor1), Srgb); Channel(A, Box(TextureTintMask1), Linear); OutputFormat(BC7); SrgbRead(true); >;
+	Texture2D g_tColorWorldOverlay < Channel(RGB, ArtistDefined(TextureColorWorldOverlay), Srgb); OutputFormat(DXT1); SrgbRead(true); >;
 	Texture2D g_tNormalRoughness1 < Channel(RGBA, HemiOctIsoRoughness_RG_B(TextureNormal1, TextureRoughness1), Linear); OutputFormat(BC7); SrgbRead(false); >;
 	Texture2D g_tPacked1 < Channel(R, Box(TextureSelfIllum1), Linear); Channel(G, Box(TextureMetalness1), Linear); OutputFormat(ATI2N); SrgbRead(false); >;
 	float3 g_vFlatOverlayColor < Default3(1, 0, 1); Attribute("FlatOverlayColor"); UiType(VectorText); >;
@@ -407,6 +410,16 @@ PS
 	float2 g_vLayerRoughnessContrastBrightness1 < Default(1); Range2(0, -0.5, 2, 0.5); UiType(VectorText); UiGroup("ENVIRONMENT_LAYER 1 / Roughness"); >;
 	float3 g_vLayerSelfIllumTint1 < Default3(1, 1, 1); UiType(Color); UiGroup("ENVIRONMENT_LAYER 1 / SelfIllum"); >;
 	float2 g_vLayerTintMaskContrastBrightness1 < Default(1); Range2(0, -0.5, 2, 0.5); UiType(VectorText); UiGroup("ENVIRONMENT_LAYER 1 / Tint Mask"); >;
+	
+	// World Overlay
+	float g_flWorldOverlayTiling < Default(512); Range(1, 4096); UiType(Slider); UiGroup("World Overlay/Transform"); Expression(1/this); >;
+	CreateInputTexture2D(TextureColorWorldOverlay, Linear, 8, "", "_color", "World Overlay/10", Default4(0.5, 0.5, 0.5, 0));
+	float g_flWorldOverlayDarknessContrast < Default(1); Range(0.2, 2); UiType(Slider); UiGroup("World Overlay/20"); >;
+	float g_flWorldOverlayBrightnessContrast < Default(1); Range(0.2, 2); UiType(Slider); UiGroup("World Overlay/30"); >;
+	
+	// Layer 1
+	float g_flWorldOverlayStrength1 < Default(1); UiType(Slider); UiGroup("Layer 1/World Overlay/10"); >;
+	bool g_bWorldOverlayUseTintMask1 < Default(1); UiType(CheckBox); UiGroup("Layer 1/World Overlay/20"); >;
 	
 	// SPIR-V reflection failed for backend HLSL:
 	// cbuffer ID 5618 (name: _Globals_), member index 7 (name: g_mTextureColorTint1) cannot be expressed with either HLSL packing layout or packoffset.
@@ -517,8 +530,10 @@ RTX
 {
 	StaticCombo( S_MODE_TOOLS_WIREFRAME, 0..1 );
 	StaticCombo( S_MODE_TOOLS_VIS, 0..1 );
+	StaticCombo( S_WORLD_OVERLAY, F_WORLD_OVERLAY );
 	StaticComboRule( Allow1( S_MODE_TOOLS_WIREFRAME, S_MODE_TOOLS_VIS ) );
 	StaticComboRule( Allow0( S_MODE_TOOLS_VIS, S_MODE_TOOLS_WIREFRAME ) );
+	StaticComboRule( Allow0( S_WORLD_OVERLAY ) );
 	DynamicCombo( D_COMPRESSED_NORMALS_AND_TANGENTS, 0..1 );
 	DynamicCombo( D_CS_VERTEX_ANIMATION, 0..1 );
 	DynamicCombo( D_BAKED_LIGHTING_FROM_LIGHTMAP, 0..1 );

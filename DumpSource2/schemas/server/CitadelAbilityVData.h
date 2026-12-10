@@ -76,7 +76,7 @@ class CitadelAbilityVData : public CEntitySubclassVDataBase
 	// MPropertyStartGroup = ""
 	CUtlDict< CitadelAbilityProperty_t > m_mapAbilityProperties;
 	// MPropertyMapKeyLeafChoiceProviderFn
-	CUtlOrderedMap< CSubclassName< 4 >, AbilityDependencyDescription_t > m_mapDependentAbilities;
+	CUtlOrderedMap< CSubclassName< 5 >, AbilityDependencyDescription_t > m_mapDependentAbilities;
 	CUtlVector< AbilityUpgrade_t > m_vecAbilityUpgrades;
 	// MPropertyStartGroup = "AnimGraph2"
 	// MPropertyDescription = "When true, suppress the out of combat anim state for 2s on cast."

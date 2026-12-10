@@ -2,7 +2,7 @@
 class CCitadel_Ability_Chessmaster_MoveChessPieceVData : public CitadelAbilityVData
 {
 	// MPropertyStartGroup = "Gameplay"
-	CUtlOrderedMap< EChessPieceType, CSubclassName< 4 > > m_mapChessAbilities;
+	CUtlOrderedMap< EChessPieceType, CSubclassName< 5 > > m_mapChessAbilities;
 	// MPropertyStartGroup = "Modifiers"
 	CEmbeddedSubclass< CCitadelModifier > m_MoveBishopModifier;
 	CEmbeddedSubclass< CCitadelModifier > m_MoveAllyModifier;

@@ -13,6 +13,8 @@ enum EHideoutButtonAction : uint32_t
 	k_eSeasonalEvent = 10,
 	k_eRankedHub = 12,
 	k_eServerCallback = 13,
+	k_eClaimSeasonalEvent = 14,
 	k_eHeroReleaseVoteInGame = 18,
 	k_eVoiceLines = 19,
+	k_eFireplaceViewing = 20,
 };

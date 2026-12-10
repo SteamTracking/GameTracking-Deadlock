@@ -362,7 +362,7 @@ PS
 	    vec4 _m10;
 	};
 	
-	struct _1866
+	struct _2911
 	{
 	    _2036 _m0[128];
 	};
@@ -389,7 +389,7 @@ PS
 	    vec3 _m7;
 	};
 	
-	struct _1114
+	struct _1415
 	{
 	    _1664 _m0[400];
 	};
@@ -496,7 +496,7 @@ PS
 	
 	layout(set = 1) uniform _2218 _Globals_;
 	
-	struct _243
+	struct _2705
 	{
 	    vec4 _m0;
 	    _2016 _m1;
@@ -507,7 +507,7 @@ PS
 	    uvec4 _m6;
 	    vec4 _m7;
 	    vec4 _m8;
-	    _1866 _m9;
+	    _2911 _m9;
 	    vec4 _m10;
 	    vec4 _m11;
 	    vec4 _m12;
@@ -526,19 +526,19 @@ PS
 	    _1079 _m25;
 	};
 	
-	layout(set = 3) uniform _243 PerViewLightingConstantBufferGpu_t;
+	layout(set = 3) uniform _2705 PerViewLightingConstantBufferGpu_t;
 	
 	layout(set = 3, binding = 30, std430) readonly buffer g_CullBits
 	{
 	    uint _m0[];
 	} g_CullBits_1;
 	
-	struct _176
+	struct _778
 	{
-	    _1114 _m0;
+	    _1415 _m0;
 	};
 	
-	layout(set = 1) uniform _176 PerViewLightProbeVolumeConstantBuffer_t;
+	layout(set = 1) uniform _778 PerViewLightProbeVolumeConstantBuffer_t;
 	
 	layout(set = 3, binding = 31, std430) readonly buffer g_BarnLights
 	{
@@ -1237,7 +1237,7 @@ PS
 	    vec3 _12200 = vec3(1.0) + (vec3(0.039999999105930328369140625) * (2.0 * _17197));
 	    vec3 _7264 = _6893.xyz;
 	    vec3 _9451 = normalize(_18290);
-	    uvec2 _12083 = uvec2(_7190 - PerViewConstantBuffer_t._m3.xy) >> uvec2(PerViewLightingConstantBufferGpu_t._m6.x);
+	    uvec2 _12083 = uvec2(_7190 - PerViewConstantBuffer_t._m2.xy) >> uvec2(PerViewLightingConstantBufferGpu_t._m6.x);
 	    uint _7520 = (_12083.y * PerViewLightingConstantBufferGpu_t._m6.y) + _12083.x;
 	    uint _13530 = PerViewLightingConstantBufferGpu_t._m5.y + (_7520 * PerViewLightingConstantBufferGpu_t._m5.z);
 	    uint _6274 = uint(clamp(_15303 * PerViewLightingConstantBufferGpu_t._m7.x, 0.0, PerViewLightingConstantBufferGpu_t._m7.y));
@@ -1964,7 +1964,7 @@ PS
 	        _17024 = _21570;
 	        continue;
 	    }
-	    vec3 _3543 = (((((_13160 + ((_24040 * (vec3(1.0) - (_8738 + _23170))).xyz * vec3(1.000099658966064453125))) + _16328) + ((((_8738 * ((_17123 + (vec3(dot(PerViewLightingConstantBufferGpu_t._m1._m0[0].xyzw, _23875), dot(PerViewLightingConstantBufferGpu_t._m1._m0[1].xyzw, _23875), dot(PerViewLightingConstantBufferGpu_t._m1._m0[2].xyzw, _23875)) * _6275)) * min(dot(_24040.xyz, vec3(0.2125000059604644775390625, 0.7153999805450439453125, 0.07209999859333038330078125)) / dot(_19344, (_16317 + (PerViewLightingConstantBufferGpu_t._m2 * _6275)).xyzw), max(PerViewLightingConstantBufferGpu_t._m0.x + PerViewLightingConstantBufferGpu_t._m0.y, 1.0)))) * 1.0) + ((_23170 * _24040) * 1.0)).xyz * saturate(pow(saturate(dot(_18290, _13353)) + 1.0, 1.0)))) * 1.0).xyz * mix(_Globals_.g_flMinOcclusion, 1.0, _13149)) * _Globals_.g_vColor;
+	    vec3 _13397 = ((((_13160 + ((_24040 * (vec3(1.0) - (_8738 + _23170))).xyz * vec3(1.000099658966064453125))) + _16328) + ((((_8738 * ((_17123 + (vec3(dot(PerViewLightingConstantBufferGpu_t._m1._m0[0].xyzw, _23875), dot(PerViewLightingConstantBufferGpu_t._m1._m0[1].xyzw, _23875), dot(PerViewLightingConstantBufferGpu_t._m1._m0[2].xyzw, _23875)) * _6275)) * vec3(min(dot(_24040.xyz, vec3(0.2125000059604644775390625, 0.7153999805450439453125, 0.07209999859333038330078125)) / dot(_19344, (_16317 + (PerViewLightingConstantBufferGpu_t._m2 * _6275)).xyzw), max(PerViewLightingConstantBufferGpu_t._m0.x + PerViewLightingConstantBufferGpu_t._m0.y, 1.0))))) * 1.0) + ((_23170 * _24040) * 1.0)).xyz * saturate(pow(saturate(dot(_18290, _13353)) + 1.0, 1.0)))) * 1.0).xyz * mix(_Globals_.g_flMinOcclusion, 1.0, _13149);
 	    vec4 _20322 = texture(sampler2D(g_bindless_Texture2D[PerViewConstantBufferCitadel_t._m2], g_bindless_Sampler[_Globals_.g_sPointClamp]), (gl_FragCoord.xy * PerViewConstantBuffer_t._m5.xy).xy);
 	    float _24202 = _20322.x;
 	    if (!((0.01600000075995922088623046875 - (abs(_24388 - _24202) / max(_24388, _24202))) > 0.0))
@@ -1972,15 +1972,17 @@ PS
 	        discard;
 	    }
 	    vec2 _13326;
-	    vec2 _22265;
+	    vec2 _19932;
 	    vec2 _22914;
-	    vec2 _21412 = (gl_FragCoord.xy - PerViewConstantBuffer_t._m3.xy).xy * PerViewConstantBuffer_t._m4.xy;
+	    vec2 _23213;
+	    vec2 _21412 = (gl_FragCoord.xy - PerViewConstantBuffer_t._m2.xy).xy * PerViewConstantBuffer_t._m4.xy;
 	    vec4 _12904;
 	    do
 	    {
 	        _22914 = saturate(_21412.xy);
-	        _22265 = PerViewConstantBuffer_t._m2.xy;
-	        _13326 = (_22914 * _22265).xy;
+	        _23213 = PerViewConstantBuffer_t._m3.xy;
+	        _19932 = PerViewConstantBuffer_t._m5.xy;
+	        _13326 = (((_22914 * _23213) + PerViewConstantBuffer_t._m2.xy) * _19932).xy;
 	        if (textureLod(sampler2D(g_bindless_Texture2D[PerViewConstantBufferCitadel_t._m2], g_bindless_Sampler[_Globals_.g_sPointClamp]), _13326, 0.0).x == 0.0)
 	        {
 	            _12904 = vec4(0.0);
@@ -2094,18 +2096,18 @@ PS
 	        vec4 _12505;
 	        do
 	        {
-	            vec2 _11492 = saturate(_21412.xy);
-	            if (textureLod(sampler2D(g_bindless_Texture2D[PerViewConstantBufferCitadel_t._m2], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11492 * _22265).xy, 0.0).x == 0.0)
+	            vec2 _12442 = saturate(_21412.xy);
+	            if (textureLod(sampler2D(g_bindless_Texture2D[PerViewConstantBufferCitadel_t._m2], g_bindless_Sampler[_Globals_.g_sPointClamp]), (((_12442 * _23213) + PerViewConstantBuffer_t._m2.xy) * _19932).xy, 0.0).x == 0.0)
 	            {
 	                _12505 = vec4(0.0);
 	                break;
 	            }
-	            _12505 = vec4(textureLod(sampler2D(g_bindless_Texture2D[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_11492 * PerViewConstantBuffer_t._m9.zw).xy, 0.0).xyz, 1.0);
+	            _12505 = vec4(textureLod(sampler2D(g_bindless_Texture2D[_Globals_.g_tFrameBufferCopyTexture], g_bindless_Sampler[_Globals_.g_sPointClamp]), (_12442 * PerViewConstantBuffer_t._m9.zw).xy, 0.0).xyz, 1.0);
 	            break;
 	        } while(false);
 	        _19648 = _12505;
 	    }
-	    vec3 _18755 = mix(_19648.xyz, _3543, vec3(1.0 - _15600));
+	    vec3 _18755 = mix(_19648.xyz, _13397 * _Globals_.g_vColor, vec3(1.0 - _15600));
 	    vec3 _19321;
 	    do
 	    {

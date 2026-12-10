@@ -21,7 +21,7 @@ class CitadelItemVData : public CitadelAbilityVData
 	bool m_bAllowItemStacking; // = true
 	// MPropertyFriendlyName = "Corrupted Item"
 	CorruptedItemInfo_t m_CorruptedItemInfo;
-	CUtlVector< CSubclassName< 4 > > m_vecComponentItems;
+	CUtlVector< CSubclassName< 5 > > m_vecComponentItems;
 	// MPropertyCustomFGDType = "vdata_choice:scripts/heroes.vdata"
 	CUtlVector< CUtlString > m_vecDisabledOnHeroes;
 };

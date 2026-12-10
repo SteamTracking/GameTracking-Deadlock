@@ -159,7 +159,7 @@ VS
 	int g_nGlitchQuantizeType < Default(2); Attribute("GlitchQuantizeType"); UiType(Slider); >;
 	ByteAddressBuffer g_prevFrameAnimatedVertexCache < Attribute("PrevFrameAnimatedVertexCache"); >;
 	[[layer_constant]] StructuredBuffer g_prevFrameTransformBuffer < Attribute("PrevFrameTransformBuffer"); >;
-	Texture2D g_tJitterMask < Channel(R, None(TextureJitterMask), Linear); OutputFormat(ATI1N); SrgbRead(false); >;
+	Texture2D g_tJitterMask < Channel(R, None(TextureJitterMask1), Linear); OutputFormat(ATI1N); SrgbRead(false); >;
 	Texture2D g_tNprOutlineMask < Channel(R, Box(TextureNprOutlineMask1), Linear); OutputFormat(ATI1N); SrgbRead(false); >;
 	[[layer_constant]] StructuredBuffer g_transformBuffer < Attribute("TransformBuffer"); >;
 	float2 g_vTexCoord2ScaleByModelOrigin < UiType(VectorText); Expression(float2(g_nScaleTexCoord2UByModelScaleOrigin/2,g_nScaleTexCoord2VByModelScaleOrigin/2)); >;
@@ -170,12 +170,12 @@ VS
 	float4 g_vTexCoordScaleByModelV < UiType(VectorText); Expression(float4((g_nScaleTexCoordVByModelScaleAxis==1) ? 1 : 0,(g_nScaleTexCoordVByModelScaleAxis==2) ? 1 : 0,(g_nScaleTexCoordVByModelScaleAxis==3) ? 1 : 0,(g_nScaleTexCoordVByModelScaleAxis==0) ? 1 : 0)); >;
 	
 	// Vertex Animation
-	CreateInputTexture2D(TextureJitterMask, Linear, 8, "", "_mask", "Vertex Animation,90", Default4(1, 0, 0, 0));
+	CreateInputTexture2D(TextureJitterMask1, Linear, 8, "", "_mask", "Vertex Animation,90", Default4(1, 0, 0, 0));
 	bool g_bSynchronizeJitter1 < Default(1); UiType(CheckBox); UiGroup("Vertex Animation,90"); >;
-	bool g_bUseSecondaryUvForJitterMask < UiType(CheckBox); UiGroup("Vertex Animation,90"); >;
+	bool g_bUseSecondaryUvForJitterMask1 < UiType(CheckBox); UiGroup("Vertex Animation,90"); >;
 	float g_flJitterQuantizeDisplacement1 < UiType(Slider); UiGroup("Vertex Animation,90"); >;
 	float g_flJitterQuantizeTime1 < UiType(Slider); UiGroup("Vertex Animation,90"); >;
-	float3 g_vJitterExpression < Range3(-1024, -1024, -1024, 1024, 1024, 1024); UiType(VectorText); UiGroup("Vertex Animation,90"); >;
+	float3 g_vJitterExpression1 < Range3(-1024, -1024, -1024, 1024, 1024, 1024); UiType(VectorText); UiGroup("Vertex Animation,90"); >;
 	float g_flJitterSpeedA1 < Default(10); Range(0, 40); UiType(Slider); UiGroup("Vertex Animation,90 / Jitter Waves A,10"); >;
 	float3 g_vJitterAmplitudesXA1 < Default(4); Range3(0, 0, 0, 64, 64, 64); UiType(VectorText); UiGroup("Vertex Animation,90 / Jitter Waves A,10"); >;
 	float3 g_vJitterAmplitudesYA1 < Default2(0, 4); Range3(0, 0, 0, 64, 64, 64); UiType(VectorText); UiGroup("Vertex Animation,90 / Jitter Waves A,10"); >;
@@ -189,7 +189,11 @@ VS
 	
 	// NPR
 	CreateInputTexture2D(TextureNprOutlineMask1, Linear, 8, "", "_mask", "NPR,100 / NPR Outline, 30", Default4(1, 0, 0, 0));
-	float g_flOverrideNprOutlineThickness < Default(0.2); Range(0, 2); UiType(Slider); UiGroup("NPR,100 / NPR Outline, 30"); UiVisibility(F_OVERRIDE_NPR_OUTLINE && !F_DISABLE_NPR_OUTLINE); >;
+	float g_flOverrideNprOutlineThickness1 < Default(0.2); Range(0, 2); UiType(Slider); UiGroup("NPR,100 / NPR Outline, 30"); UiVisibility(F_OVERRIDE_NPR_OUTLINE && !F_DISABLE_NPR_OUTLINE); >;
+	
+	// Rendering
+	bool g_bHideInMirrors1 < UiType(CheckBox); UiGroup("Rendering,200"); >;
+	bool g_bMirrorOnly1 < UiType(CheckBox); UiGroup("Rendering,200"); >;
 	
 	// Texture Coordinates
 	int g_nScaleTexCoordUByModelScaleAxis < Range4(0, 0, 0, 0, 3, 3, 3, 3); UiOptions("0=None,1=X,2=Y,3=Z"); UiType(Enum); UiGroup("Texture Coordinates/Scale/40"); >;
@@ -449,6 +453,8 @@ VS
 	BoolAttribute(NprLitOutline, (F_USE_NPR_LIGHTING && !(F_DISABLE_NPR_OUTLINE || F_TRANSLUCENT || F_UNLIT || F_CLOAK || F_GLASS) && !F_SOLID_COLOR_OUTLINE) ? 1 : 0);
 	BoolAttribute(NprSolidOutline, (F_USE_NPR_LIGHTING && !(F_DISABLE_NPR_OUTLINE || F_TRANSLUCENT || F_UNLIT || F_CLOAK || F_GLASS) && F_SOLID_COLOR_OUTLINE) ? 1 : 0);
 	BoolAttribute(UseStatusEffectsProxy, F_USE_STATUS_EFFECTS_PROXY ? 1 : 0);
+	BoolAttribute(HideInMirrors, g_bHideInMirrors1);
+	BoolAttribute(MirrorOnly, g_bMirrorOnly1);
 	
 	#if (S_VERTEX_COLOR == 1)
 		Float3Attribute(OcclusionCullingBoundsExpand, float3(dot3(abs(g_vJitterAmplitudesXA1),1.x),dot3(abs(g_vJitterAmplitudesYA1),1.x),dot3(abs(g_vJitterAmplitudesZA1),1.x)));
@@ -484,6 +490,7 @@ PS
 	StaticCombo( S_ENABLE_TEXTURE_TRANSFORMS, F_ENABLE_TEXTURE_TRANSFORMS );
 	StaticCombo( S_DETAIL, F_DETAIL );
 	StaticCombo( S_MODE_TOOLS_VIS, 0..1 );
+	StaticCombo( S_SHADER_QUALITY, 0..1 );
 	StaticCombo( S_CLOAK, F_CLOAK );
 	StaticCombo( S_UNLIT, F_UNLIT );
 	StaticCombo( S_ADVANCED_TRANSLUCENCY, F_ADVANCED_TRANSLUCENCY );
@@ -497,6 +504,8 @@ PS
 	StaticComboRule( Allow1( S_MODE_TOOLS_WIREFRAME, S_ENABLE_TEXTURE_TRANSFORMS ) );
 	StaticComboRule( Allow1( S_MODE_TOOLS_WIREFRAME, S_SHEEN ) );
 	StaticComboRule( Allow1( S_MODE_DEPTH, S_MODE_OUTLINE, S_MODE_TOOLS_WIREFRAME, S_MODE_TOOLS_VIS ) );
+	StaticComboRule( Requires( S_MODE_TOOLS_VIS, S_SHADER_QUALITY ) );
+	StaticComboRule( Allow1( S_MODE_DEPTH, S_MODE_OUTLINE, S_SHADER_QUALITY ) );
 	StaticComboRule( Allow1( S_MODE_TOOLS_WIREFRAME, S_ALPHA_TEST ) );
 	StaticComboRule( Allow1( S_MODE_TOOLS_WIREFRAME, S_MODE_OUTLINE, S_TRANSLUCENT ) );
 	StaticComboRule( Allow1( S_MODE_TOOLS_WIREFRAME, S_MODE_OUTLINE, S_UNLIT ) );
@@ -654,8 +663,6 @@ PS
 	float g_flNPRRimLightFalloff < Attribute("g_flNPRRimLightFalloff"); UiType(Slider); >;
 	float g_flNPRRimLightStrength < Attribute("g_flNPRRimLightStrength"); UiType(Slider); >;
 	float g_flNPRRimLightWrap < Attribute("g_flNPRRimLightWrap"); UiType(Slider); >;
-	float g_flNPRRimOcclusionDepthToleranceMin < Attribute("g_flNPRRimOcclusionDepthToleranceMin"); UiType(Slider); >;
-	float g_flNPRRimOcclusionDepthToleranceRange < Attribute("g_flNPRRimOcclusionDepthToleranceRange"); UiType(Slider); >;
 	float g_flNPRRimOcclusionSampleDistance < Attribute("g_flNPRRimOcclusionSampleDistance"); UiType(Slider); >;
 	float g_flNPRSpecularReflectance < Attribute("g_flNPRSpecularReflectance"); UiType(Slider); >;
 	float g_flNPRSpecularStepSharpness < Attribute("g_flNPRSpecularStepSharpness"); UiType(Slider); >;
@@ -687,19 +694,19 @@ PS
 	float4x4 g_mTextureColorTint < Expression(MatrixColorTint3(SrgbGammaToLinear(g_vColorTint1),.85,g_nTextureColorTintMode1)); >;
 	int g_nIgnoreDepthTestGlowColor < Attribute("g_nIgnoreDepthTestGlowColor"); UiType(Slider); >;
 	float g_nNPRSpecularSteps < Attribute("g_nNPRSpecularSteps"); UiType(Slider); >;
-	Texture2D g_tAltColor_Reveal < Channel(RGB, Box(TextureAltColor1), Srgb); Channel(A, Box(TextureAltTextureReveal), Linear); OutputFormat(BC7); SrgbRead(true); >;
+	Texture2D g_tAltColor_Reveal < Channel(RGB, Box(TextureAltColor1), Srgb); Channel(A, Box(TextureAltTextureReveal1), Linear); OutputFormat(BC7); SrgbRead(true); >;
 	Texture2D g_tAltTranslucency < Channel(R, Box(TextureAltTranslucency1), Linear); OutputFormat(ATI1N); SrgbRead(false); >;
 	Texture2D g_tAmbientOcclusion < Channel(R, Box3(TextureAmbientOcclusion1), Linear); OutputFormat(ATI1N); SrgbRead(false); >;
 	Texture2D g_tColor < Channel(RGB, Box(TextureColor1), Srgb); Channel(A, Box(TextureMetalness1), Linear); OutputFormat(BC7); SrgbRead(true); >;
 	Texture2D g_tColor < Channel(RGB, AlphaWeighted(TextureColor1, TextureTranslucency1), Srgb); Channel(A, PreserveCoverage(TextureTranslucency1), Linear); OutputFormat(BC7); SrgbRead(true); >;
 	Texture2D g_tColor < Channel(RGB, AlphaWeighted(TextureColor1, TextureTranslucency1), Srgb); Channel(A, Box(TextureTranslucency1), Linear); OutputFormat(BC7); SrgbRead(true); >;
-	Texture2D g_tDetail < Channel(RGBA, Box(TextureDetail), Srgb); OutputFormat(BC7); SrgbRead(true); >;
+	Texture2D g_tDetail < Channel(RGBA, Box(TextureDetail1), Srgb); OutputFormat(BC7); SrgbRead(true); >;
 	Texture2D g_tFrameBufferCopyTexture < Attribute("FrameBufferCopyTexture"); SrgbRead(false); >;
 	Texture2D g_tGlass < Channel(R, Box(TextureGlassMask1), Linear); OutputFormat(ATI1N); SrgbRead(false); >;
 	Texture2D g_tGlowIndex < Attribute("GlowIndexTexture"); SrgbRead(false); >;
 	Texture2D g_tGpuPreviewLightingBakedShadow < Attribute("GpuPreviewLightingBakedShadow"); SrgbRead(false); >;
 	Texture2D g_tGpuPreviewLightingIndirectDiffuse < Attribute("GpuPreviewLightingIndirectDiffuse"); SrgbRead(false); >;
-	Texture2D g_tMasks1 < Channel(R, Box(TextureDetailMask), Linear); OutputFormat(ATI1N); SrgbRead(false); >;
+	Texture2D g_tMasks1 < Channel(R, Box(TextureDetailMask1), Linear); OutputFormat(ATI1N); SrgbRead(false); >;
 	Texture2D g_tMetalness < Channel(R, Box(TextureMetalness1), Linear); OutputFormat(ATI1N); SrgbRead(false); >;
 	Texture2D g_tNormalRoughness < Channel(RGBA, HemiOctIsoRoughness_RG_B(TextureNormal1, TextureRoughness1), Linear); OutputFormat(BC7); SrgbRead(false); >;
 	Texture2D g_tNprTransmissiveColor < Channel(RGB, Box(TextureNprTramsissiveColor1), Srgb); OutputFormat(BC7); SrgbRead(true); >;
@@ -803,13 +810,13 @@ PS
 	
 	// Alt Textures
 	CreateInputTexture2D(TextureAltColor1, Srgb, 8, "", "_color", "Alt Textures,100", Default4(0.5, 0.5, 0.5, 0));
-	CreateInputTexture2D(TextureAltTextureReveal, Linear, 8, "", "_blend", "Alt Textures,100", Default4(0.5, 0.5, 0.5, 0));
-	float g_flAltTextureAmount < UiType(Slider); UiGroup("Alt Textures,100"); >;
-	float g_flAltTextureRevealSoftness < Default(0.05); Range(0, 0.5); UiType(Slider); UiGroup("Alt Textures,100"); >;
+	CreateInputTexture2D(TextureAltTextureReveal1, Linear, 8, "", "_blend", "Alt Textures,100", Default4(0.5, 0.5, 0.5, 0));
+	float g_flAltTextureAmount1 < UiType(Slider); UiGroup("Alt Textures,100"); >;
+	float g_flAltTextureRevealSoftness1 < Default(0.05); Range(0, 0.5); UiType(Slider); UiGroup("Alt Textures,100"); >;
 	
 	// Translucency
-	bool g_bUseSecondaryUvForAltTranslucency < UiType(CheckBox); UiGroup("Translucency,80 / Uvs,-1"); >;
-	bool g_bUseSecondaryUvForTranslucency < UiType(CheckBox); UiGroup("Translucency,80 / Uvs,-1"); >;
+	bool g_bUseSecondaryUvForAltTranslucency1 < UiType(CheckBox); UiGroup("Translucency,80 / Uvs,-1"); >;
+	bool g_bUseSecondaryUvForTranslucency1 < UiType(CheckBox); UiGroup("Translucency,80 / Uvs,-1"); >;
 	float g_flTranslucentScrollQuantize0_1 < UiType(Slider); UiGroup("Translucency,80 / Uvs,-1"); >;
 	float g_flTranslucentScrollQuantize1_1 < UiType(Slider); UiGroup("Translucency,80 / Uvs,-1"); >;
 	float g_flTranslucentTexcoordRotation0_1 < Range(0, 360); UiType(Slider); UiGroup("Translucency,80 / Uvs,-1"); >;
@@ -823,29 +830,29 @@ PS
 	CreateInputTexture2D(TextureAltTranslucency1, Linear, 8, "", "_trans", "Translucency,80", Default4(1, 1, 1, 0));
 	CreateInputTexture2D(TextureTranslucency1, Linear, 8, "", "_trans", "Translucency,80", Default4(1, 1, 1, 0));
 	float g_flAlphaAnglePower1 < Range(-8, 8); UiType(Slider); UiGroup("Translucency,80"); >;
-	float g_flAlphaBoostDistance < Default(20000); Range(5000, 20000); UiType(Slider); UiGroup("Translucency,80"); >;
-	float g_flAlphaBoostStrength < Default(3); Range(1, 20); UiType(Slider); UiGroup("Translucency,80"); >;
+	float g_flAlphaBoostDistance1 < Default(20000); Range(5000, 20000); UiType(Slider); UiGroup("Translucency,80"); >;
+	float g_flAlphaBoostStrength1 < Default(3); Range(1, 20); UiType(Slider); UiGroup("Translucency,80"); >;
 	float g_flAlphaTestReference1 < Default(0.5); Range(0.01, 0.99); UiType(Slider); UiGroup("Translucency,80"); >;
-	float g_flCloakBlurAmount < Default(0.005); Range(0, 0.1); UiStep(0.001); UiType(Slider); UiGroup("Translucency,80"); >;
-	float g_flCloakBlurFactorMaxRoughness < Default(1); Range(0, 4); UiType(Slider); UiGroup("Translucency,80"); >;
-	float g_flCloakBlurFactorMinRoughness < Default(1); Range(0, 4); UiType(Slider); UiGroup("Translucency,80"); >;
-	float g_flCloakBlurNoiseAmount < Default(0.5); Range(0, 8); UiType(Slider); UiGroup("Translucency,80"); >;
+	float g_flCloakBlurAmount1 < Default(0.005); Range(0, 0.1); UiStep(0.001); UiType(Slider); UiGroup("Translucency,80"); >;
+	float g_flCloakBlurFactorMaxRoughness1 < Default(1); Range(0, 4); UiType(Slider); UiGroup("Translucency,80"); >;
+	float g_flCloakBlurFactorMinRoughness1 < Default(1); Range(0, 4); UiType(Slider); UiGroup("Translucency,80"); >;
+	float g_flCloakBlurNoiseAmount1 < Default(0.5); Range(0, 8); UiType(Slider); UiGroup("Translucency,80"); >;
 	float g_flCloakFactor1 < Default(1); UiType(Slider); UiGroup("Translucency,80"); >;
-	float g_flCloakIntensity < Default(0.85); UiType(Slider); UiGroup("Translucency,80"); >;
-	float g_flCloakRefractAmount < Default(0.075); Range(-1, 1); UiType(Slider); UiGroup("Translucency,80"); >;
+	float g_flCloakIntensity1 < Default(0.85); UiType(Slider); UiGroup("Translucency,80"); >;
+	float g_flCloakRefractAmount1 < Default(0.075); Range(-1, 1); UiType(Slider); UiGroup("Translucency,80"); >;
 	float g_flFullyCloakedRefractFactor1 < Default(1); UiType(Slider); UiGroup("Translucency,80"); >;
 	float g_flOpacityScale1 < Default(1); UiType(Slider); UiGroup("Translucency,80"); >;
 	float g_flUnlitAdditiveScale1 < Default(1); Range(0, 32); UiType(Slider); UiGroup("Translucency,80"); Expression(F_ADDITIVE_BLEND ? this : 1); UiVisibility(F_ADDITIVE_BLEND ? 1 : 0); >;
 	int g_nTranslucencyBlendMode1 < Range(0, 2); Attribute("0=Multiply,1=Add,2=Subtract"); UiType(Slider); UiGroup("Translucency,80"); >;
-	float3 g_vCloakColorTint < Default3(1, 1, 1); UiType(Color); UiGroup("Translucency,80"); >;
+	float3 g_vCloakColorTint1 < Default3(1, 1, 1); UiType(Color); UiGroup("Translucency,80"); >;
 	
 	// Occlusion
 	float g_flAmbientOcclusionTexcoordRotation1 < Range(0, 360); UiType(Slider); UiGroup("Occlusion,50 / Uvs,-1"); >;
 	float2 g_vAmbientOcclusionTexcoordOffset1 < Range2(-1, -1, 1, 1); UiType(VectorText); UiGroup("Occlusion,50 / Uvs,-1"); >;
 	float2 g_vAmbientOcclusionTexcoordScale1 < Default2(1, 1); Range2(0, 0, 8, 8); UiType(VectorText); UiGroup("Occlusion,50 / Uvs,-1"); >;
 	CreateInputTexture2D(TextureAmbientOcclusion1, Linear, 8, "", "_ao", "Occlusion,50", Default4(1, 1, 1, 0));
-	bool g_bAcceptSsao < Default(1); UiType(CheckBox); UiGroup("Occlusion,50"); >;
-	bool g_bUseSecondaryUvForAmbientOcclusion < UiType(CheckBox); UiGroup("Occlusion,50"); >;
+	bool g_bAcceptSsao1 < Default(1); UiType(CheckBox); UiGroup("Occlusion,50"); >;
+	bool g_bUseSecondaryUvForAmbientOcclusion1 < UiType(CheckBox); UiGroup("Occlusion,50"); >;
 	
 	// Color
 	float g_flAlbedoScrollQuantize1 < UiType(Slider); UiGroup("Color,10 / Uvs,-1"); >;
@@ -855,7 +862,7 @@ PS
 	float2 g_vAlbedoTexcoordScale1 < Default2(1, 1); Range2(0, 0, 8, 8); UiType(VectorText); UiGroup("Color,10 / Uvs,-1"); >;
 	CreateInputTexture2D(TextureColor1, Srgb, 8, "", "_color", "Color,10", Default4(0.5, 0.5, 0.5, 0));
 	CreateInputTexture2D(TextureTintMask1, Linear, 8, "", "_mask", "Color,10", Default4(1, 1, 1, 0));
-	bool g_bApplyTintToVertexColors < UiType(CheckBox); UiGroup("Color,10"); >;
+	bool g_bApplyTintToVertexColors1 < UiType(CheckBox); UiGroup("Color,10"); >;
 	bool g_bMaskColorTint1 < Default(1); UiType(CheckBox); UiGroup("Color,10"); >;
 	bool g_bMaskVertexColorTint1 < Default(1); UiType(CheckBox); UiGroup("Color,10"); >;
 	float g_fVertexColorStrength1 < Default(1); UiType(Slider); UiGroup("Color,10"); >;
@@ -867,12 +874,12 @@ PS
 	bool g_bUseSecondaryUvForDetail1 < UiType(CheckBox); UiGroup("Detail,60"); >;
 	float g_flDetailBlendFactor1 < Default(1); UiType(Slider); UiGroup("Detail,60"); >;
 	float g_flDetailTexCoordRotation1 < Range(0, 360); UiType(Slider); UiGroup("Detail,60"); >;
-	int g_nDetailBlendMode < Range4(0, 0, 0, 0, 2, 2, 2, 2); UiOptions("0=Add,1=Add Self Illum (requires self illum),2=Mod2X"); UiType(Enum); UiGroup("Detail,60"); >;
+	int g_nDetailBlendMode1 < Range4(0, 0, 0, 0, 2, 2, 2, 2); UiOptions("0=Add,1=Add Self Illum (requires self illum),2=Mod2X"); UiType(Enum); UiGroup("Detail,60"); >;
 	float3 g_vDetailColorTint1 < Default3(1, 1, 1); UiType(Color); UiGroup("Detail,60"); Expression(SrgbGammaToLinear(this)); >;
 	float2 g_vDetailTexCoordOffset1 < Range2(-1, -1, 1, 1); UiType(VectorText); UiGroup("Detail,60"); >;
 	float2 g_vDetailTexCoordScale1 < Default2(1, 1); Range2(0, 0, 8, 8); UiType(VectorText); UiGroup("Detail,60"); >;
-	CreateInputTexture2D(TextureDetail, Srgb, 8, "", "_detail", "Detail,80/10", Default4(1, 1, 1, 1));
-	CreateInputTexture2D(TextureDetailMask, Linear, 8, "", "_detailmask", "Detail,80/20", Default4(1, 1, 1, 1));
+	CreateInputTexture2D(TextureDetail1, Srgb, 8, "", "_detail", "Detail,80/10", Default4(1, 1, 1, 1));
+	CreateInputTexture2D(TextureDetailMask1, Linear, 8, "", "_detailmask", "Detail,80/20", Default4(1, 1, 1, 1));
 	
 	// Glass
 	CreateInputTexture2D(TextureGlassMask1, Linear, 8, "", "_mask", "Glass,53", Default4(1, 0, 0, 0));
@@ -891,13 +898,16 @@ PS
 	CreateInputTexture2D(TextureRoughness1, Linear, 8, "Inverse", "_rough", "Normal and Roughness,30", Default4(0.5, 0.5, 0.5, 0));
 	
 	// NPR
-	float g_fSolidOutlineVertexColorTint < UiType(Slider); UiGroup("NPR,100 / NPR Outline, 30"); UiVisibility(!F_DISABLE_NPR_OUTLINE); >;
-	float3 g_vSolidOutlineTint < Default3(0.1, 0.1, 0.1); UiType(Color); UiGroup("NPR,100 / NPR Outline, 30"); Expression(SrgbGammaToLinear(this)); UiVisibility(!F_DISABLE_NPR_OUTLINE); >;
+	float g_fSolidOutlineVertexColorTint1 < UiType(Slider); UiGroup("NPR,100 / NPR Outline, 30"); UiVisibility(!F_DISABLE_NPR_OUTLINE); >;
+	float3 g_vSolidOutlineTint1 < Default3(0.1, 0.1, 0.1); UiType(Color); UiGroup("NPR,100 / NPR Outline, 30"); Expression(SrgbGammaToLinear(this)); UiVisibility(!F_DISABLE_NPR_OUTLINE); >;
 	CreateInputTexture2D(TextureRimLightMask1, Linear, 8, "", "_mask", "NPR,100 / NPR Rim Light, 40", Default4(1, 1, 1, 0));
+	float g_flNPRRimOcclusionDepthToleranceMin1 < Default(2.5); Range(0.5, 10); UiType(Slider); UiGroup("NPR,100 / NPR Rim Light, 40"); >;
+	float g_flNPRRimOcclusionDepthToleranceRange1 < Default(0.5); Range(0.5, 10); UiType(Slider); UiGroup("NPR,100 / NPR Rim Light, 40"); >;
+	float3 g_vNPRRimLightTint1 < Default3(1, 1, 1); UiType(Color); UiGroup("NPR,100 / NPR Rim Light, 40"); Expression(SrgbGammaToLinear(this)); >;
 	CreateInputTexture2D(TextureNprTramsissiveColor1, Srgb, 8, "", "_color", "NPR,100 / NPR Transmissive, 50", "materials/default/default_black_mask.tga");
 	
 	// Self Illum
-	float g_flSelfIllumFresnelMaskExponent < Default(5); Range(0.001, 10); UiType(Slider); UiGroup("Self Illum,70 / Fresnel Mask,-2"); UiVisibility(F_SELF_ILLUM ? 1 : 0); >;
+	float g_flSelfIllumFresnelMaskExponent1 < Default(5); Range(0.001, 10); UiType(Slider); UiGroup("Self Illum,70 / Fresnel Mask,-2"); UiVisibility(F_SELF_ILLUM ? 1 : 0); >;
 	float2 g_vSelfIllumFresnelMaskRange1 < Default2(0, 1); UiType(VectorText); UiGroup("Self Illum,70 / Fresnel Mask,-2"); UiVisibility(F_SELF_ILLUM ? 1 : 0); >;
 	float3 g_vSelfIllumFresnelMaskTint1 < Default3(1, 1, 1); UiType(Color); UiGroup("Self Illum,70 / Fresnel Mask,-2"); UiVisibility(F_SELF_ILLUM ? 1 : 0); >;
 	bool g_bUseSecondaryUvForSelfIllum1 < UiType(CheckBox); UiGroup("Self Illum,70 / UVs,-1"); UiVisibility(F_SELF_ILLUM); >;
@@ -922,28 +932,17 @@ PS
 	float3 g_vSheenColorTint1 < Default3(1, 1, 1); UiType(Color); UiGroup("Sheen,51"); >;
 	
 	// Rendering
-	bool g_bCustomHolePunch < UiType(CheckBox); UiGroup("Rendering,200"); >;
-	float g_flCubmapFogAmount < Default(1); UiType(Slider); UiGroup("Rendering,200"); >;
-	float g_flGradientFogAmount < Default(1); UiType(Slider); UiGroup("Rendering,200"); >;
-	float g_flVolumeFogAmount < Default(1); UiType(Slider); UiGroup("Rendering,200"); >;
+	bool g_bAlwaysHolePunch1 < UiType(CheckBox); UiGroup("Rendering,200"); >;
+	bool g_bCustomHolePunch1 < UiType(CheckBox); UiGroup("Rendering,200"); >;
+	float g_flCubemapFogAmount1 < Default(1); UiType(Slider); UiGroup("Rendering,200"); >;
+	float g_flGradientFogAmount1 < Default(1); UiType(Slider); UiGroup("Rendering,200"); >;
+	float g_flVolumeFogAmount1 < Default(1); UiType(Slider); UiGroup("Rendering,200"); >;
 	
 	// Fog
 	float g_flCubemapFogStrength1 < Default(1); UiType(Slider); UiGroup("Fog,300"); >;
 	float g_flGradientFogStrength1 < Default(1); UiType(Slider); UiGroup("Fog,300"); >;
 	float g_flVolumeFogStrength1 < Default(1); UiType(Slider); UiGroup("Fog,300"); >;
 	
-	#if (S_USE_STATUS_EFFECTS_PROXY == 0)
-		RenderState(CullMode, F_RENDER_BACKFACES ? None : Back);
-	#endif
-	#if (S_MODE_OUTLINE == 0)
-		RenderState(CullMode, F_RENDER_BACKFACES ? None : Back);
-	#endif
-	#if (S_ALPHA_TEST == 0)
-		RenderState(CullMode, F_RENDER_BACKFACES ? None : Back);
-		RenderState(DepthFunc, GreaterEqual);
-		RenderState(DepthWriteEnable, F_DISABLE_DEPTH_WRITE ? false : true);
-		Texture2D g_tColor < Channel(RGB, AlphaWeighted(TextureColor1, TextureTranslucency1), Srgb); Channel(A, Box(TextureTranslucency1), Linear); OutputFormat(BC7); SrgbRead(true); >;
-	#endif
 	#if (S_ALPHA_TEST == 1)
 		Texture2D g_tColor < Channel(RGB, AlphaWeighted(TextureColor1, TextureTranslucency1), Srgb); Channel(A, PreserveCoverage(TextureTranslucency1), Linear); OutputFormat(BC7); SrgbRead(true); >;
 	#endif
@@ -954,9 +953,6 @@ PS
 		Texture2D g_tColor < Channel(RGB, AlphaWeighted(TextureColor1, TextureTranslucency1), Srgb); Channel(A, Box(TextureTranslucency1), Linear); OutputFormat(BC7); SrgbRead(true); >;
 	#endif
 	#if (S_DETAIL == 1)
-		RenderState(CullMode, F_RENDER_BACKFACES ? None : Back);
-	#endif
-	#if (S_USE_NPR_LIGHTING == 0)
 		RenderState(CullMode, F_RENDER_BACKFACES ? None : Back);
 	#endif
 	#if (S_MODE_DEPTH == 1)
@@ -973,6 +969,13 @@ PS
 		RenderState(StencilRef, 6);
 		RenderState(StencilRef, 16);
 	#endif
+	#if (S_CLOAK == 1)
+		RenderState(CullMode, F_RENDER_BACKFACES ? None : Back);
+		RenderState(DepthFunc, GreaterEqual);
+		RenderState(DepthWriteEnable, F_DISABLE_DEPTH_WRITE ? false : true);
+		RenderState(StencilRef, 2);
+		RenderState(StencilWriteMask, 2);
+	#endif
 	#if (S_GLASS == 1)
 		RenderState(CullMode, F_RENDER_BACKFACES ? None : Back);
 		RenderState(DepthFunc, GreaterEqual);
@@ -981,15 +984,11 @@ PS
 	#if (S_ENABLE_TEXTURE_TRANSFORMS == 1)
 		RenderState(CullMode, F_RENDER_BACKFACES ? None : Back);
 	#endif
-	#if (S_MODE_TOOLS_VIS == 1)
+	#if (S_SHADER_QUALITY == 1)
 		RenderState(CullMode, F_RENDER_BACKFACES ? None : Back);
 	#endif
-	#if (S_CLOAK == 1)
+	#if (S_MODE_TOOLS_VIS == 1)
 		RenderState(CullMode, F_RENDER_BACKFACES ? None : Back);
-		RenderState(DepthFunc, GreaterEqual);
-		RenderState(DepthWriteEnable, F_DISABLE_DEPTH_WRITE ? false : true);
-		RenderState(StencilRef, 2);
-		RenderState(StencilWriteMask, 2);
 	#endif
 	#if (S_UNLIT == 1)
 		RenderState(CullMode, F_RENDER_BACKFACES ? None : Back);
@@ -1004,7 +1003,7 @@ PS
 	RenderState(StencilWriteMask, 6);
 	
 	// SPIR-V reflection failed for backend HLSL:
-	// cbuffer ID 5618 (name: _Globals_), member index 9 (name: g_vSelfIllumTint1) cannot be expressed with either HLSL packing layout or packoffset.
+	// cbuffer ID 5618 (name: _Globals_), member index 10 (name: g_vSelfIllumTint1) cannot be expressed with either HLSL packing layout or packoffset.
 	//
 	// Re-attempting reflection with the GLSL backend.
 	
@@ -1014,7 +1013,15 @@ PS
 	#version 460
 	#extension GL_EXT_samplerless_texture_functions : require
 	
-	struct _2582
+	struct _1033
+	{
+	    float _m0;
+	    vec3 _m1;
+	};
+	
+	layout(set = 1) uniform _1033 PerViewConstantBuffer_t;
+	
+	struct _2948
 	{
 	    uint g_sAniso;
 	    uint g_sTrilinearWrap;
@@ -1024,18 +1031,19 @@ PS
 	    uint g_tSelfIllumMask;
 	    int g_bOverrideBloomAmount;
 	    int g_bUseFrontFaceNormalsForBackFaces;
-	    int g_bAcceptSsao;
+	    int g_bAcceptSsao1;
+	    int g_bAlwaysHolePunch1;
 	    vec3 g_vSelfIllumTint1;
 	    float g_flSelfIllumScale1;
 	    float g_flSelfIllumAlbedoFactor1;
 	    float g_flOverrideBloomAmount1;
 	    vec3 g_vSelfIllumFresnelMaskTint1;
 	    vec2 g_vSelfIllumFresnelMaskRange1;
-	    float g_flSelfIllumFresnelMaskExponent;
+	    float g_flSelfIllumFresnelMaskExponent1;
 	    int g_bSelfIllum;
 	    int g_bMaskColorTint1;
 	    int g_bMaskVertexColorTint1;
-	    int g_bApplyTintToVertexColors;
+	    int g_bApplyTintToVertexColors1;
 	    float g_fVertexColorStrength1;
 	    vec2 g_vAlbedoScrollSpeed1;
 	    float g_flAlbedoScrollQuantize1;
@@ -1048,29 +1056,26 @@ PS
 	    int g_bUseSecondaryUvForSelfIllum1;
 	};
 	
-	layout(set = 1) uniform _2582 _Globals_;
+	layout(set = 1) uniform _2948 _Globals_;
 	
-	struct _985
-	{
-	    float _m0;
-	};
-	
-	layout(set = 1) uniform _985 PerViewConstantBuffer_t;
-	
-	struct _1011
+	struct _1409
 	{
 	    uint _m0;
 	    ivec2 _m1;
+	    float _m2;
+	    vec4 _m3;
+	    vec4 _m4;
+	    vec4 _m5;
 	};
 	
-	layout(set = 1) uniform _1011 PerViewConstantBufferCitadel_t;
+	layout(set = 1) uniform _1409 PerViewConstantBufferCitadel_t;
 	
 	layout(set = 4, binding = 46) uniform texture2D g_bindless_Texture2D_float4[65536];
 	layout(set = 4, binding = 29) uniform sampler g_bindless_Sampler[2048];
 	
+	layout(location = 2) in vec3 input_2;
 	layout(location = 0) in vec3 input_0;
 	layout(location = 1) in vec4 input_1;
-	layout(location = 2) in vec3 input_2;
 	layout(location = 3) in vec4 input_3;
 	layout(location = 4) in vec4 input_4;
 	layout(location = 0) out vec4 output_0;
@@ -1080,6 +1085,41 @@ PS
 	
 	void main()
 	{
+	    if (_Globals_.g_bAlwaysHolePunch1 != 0)
+	    {
+	        vec3 _23353 = (input_2.xyz + PerViewConstantBuffer_t._m1.xyz).xyz;
+	        float _21709;
+	        do
+	        {
+	            bool _12885;
+	            if (PerViewConstantBufferCitadel_t._m3.w > 0.0)
+	            {
+	                _12885 = true;
+	            }
+	            else
+	            {
+	                _12885 = PerViewConstantBufferCitadel_t._m4.w > 0.0;
+	            }
+	            if (_12885)
+	            {
+	                vec3 _8407 = PerViewConstantBufferCitadel_t._m4.xyz - PerViewConstantBufferCitadel_t._m3.xyz;
+	                float _15380 = saturate(dot(_23353 - PerViewConstantBufferCitadel_t._m3.xyz, normalize(_8407)) / length(_8407));
+	                float _8523 = mix(PerViewConstantBufferCitadel_t._m3.w, PerViewConstantBufferCitadel_t._m4.w, _15380);
+	                float _19396 = length(_23353 - mix(PerViewConstantBufferCitadel_t._m3.xyz, PerViewConstantBufferCitadel_t._m4.xyz, vec3(_15380)));
+	                if (_19396 < _8523)
+	                {
+	                    _21709 = mix(PerViewConstantBufferCitadel_t._m5.y, 1.0, pow((saturate((_19396 - _8523) / ((_8523 * PerViewConstantBufferCitadel_t._m5.x) - _8523)) * (-1.0)) + 1.0, 2.0));
+	                    break;
+	                }
+	            }
+	            _21709 = 1.0;
+	            break;
+	        } while(false);
+	        if (_21709 < fract(texelFetch(g_bindless_Texture2D_float4[PerViewConstantBufferCitadel_t._m0], ivec3(ivec2(gl_FragCoord.xy) & PerViewConstantBufferCitadel_t._m1, 0).xy, 0).x + PerViewConstantBufferCitadel_t._m2))
+	        {
+	            discard;
+	        }
+	    }
 	    bool _21316;
 	    if (!gl_FrontFacing)
 	    {
@@ -1114,19 +1154,19 @@ PS
 	    float _17476 = _19068.x;
 	    vec4 _19414 = texture(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tColor], g_bindless_Sampler[_Globals_.g_sAniso]), _11084);
 	    vec3 _14791 = _19414.xyz;
-	    vec3 _21709;
-	    if (_Globals_.g_bApplyTintToVertexColors != 0)
+	    vec3 _21710;
+	    if (_Globals_.g_bApplyTintToVertexColors1 != 0)
 	    {
-	        _21709 = mix(_14791, _14791 * input_3.xyz, vec3(((_Globals_.g_bMaskVertexColorTint1 != 0) ? _17476 : 1.0) * _Globals_.g_fVertexColorStrength1));
+	        _21710 = mix(_14791, _14791 * input_3.xyz, vec3(((_Globals_.g_bMaskVertexColorTint1 != 0) ? _17476 : 1.0) * _Globals_.g_fVertexColorStrength1));
 	    }
 	    else
 	    {
-	        _21709 = _14791;
+	        _21710 = _14791;
 	    }
-	    vec3 _13630 = (vec4(_21709, 1.0) * _Globals_.g_mAlbedoColorCorrect).xyz;
+	    vec3 _13630 = (vec4(_21710, 1.0) * _Globals_.g_mAlbedoColorCorrect).xyz;
 	    vec3 _20944 = mix(_13630, (vec4(_13630, 1.0) * _Globals_.g_mTextureColorTint).xyz, vec3((_Globals_.g_bMaskColorTint1 != 0) ? _17476 : 1.0));
 	    vec3 _21785;
-	    if (_Globals_.g_bApplyTintToVertexColors == 0)
+	    if (_Globals_.g_bApplyTintToVertexColors1 == 0)
 	    {
 	        _21785 = mix(_20944, _20944 * input_3.xyz, vec3(((_Globals_.g_bMaskVertexColorTint1 != 0) ? _17476 : 1.0) * _Globals_.g_fVertexColorStrength1));
 	    }
@@ -1152,20 +1192,20 @@ PS
 	    vec3 _9822 = abs(_13706);
 	    vec2 _16475 = (-vec2(_13706.x, (-1.0) * _13706.y)) / vec2(max(_9822.z, 0.0078125 * max(_9822.x, _9822.y)));
 	    vec3 _24566 = normalize(_19363 - (((input_4.xyz * _12157) * _16475.x) + (((cross(input_0, input_4.xyz) * ((input_4.w > 0.0) ? 1.0 : (-1.0))) * _12157) * _16475.y)));
-	    bool _14875 = _Globals_.g_bSelfIllum != 0;
+	    bool _14876 = _Globals_.g_bSelfIllum != 0;
 	    float _13136;
 	    float _16343;
 	    vec3 _16863;
-	    if (_14875)
+	    if (_14876)
 	    {
-	        vec2 _21710;
+	        vec2 _21711;
 	        if (_Globals_.g_bUseSecondaryUvForSelfIllum1 != 0)
 	        {
-	            _21710 = input_1.zw;
+	            _21711 = input_1.zw;
 	        }
 	        else
 	        {
-	            _21710 = input_1.xy;
+	            _21711 = input_1.xy;
 	        }
 	        float _7469;
 	        if (_Globals_.g_flSelfIllumScrollQuantize1 != 0.0)
@@ -1177,7 +1217,7 @@ PS
 	            _7469 = PerViewConstantBuffer_t._m0;
 	        }
 	        _13136 = _Globals_.g_flSelfIllumScale1;
-	        _16343 = texture(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tSelfIllumMask], g_bindless_Sampler[_Globals_.g_sTrilinearWrap]), (_21710 + fract(_Globals_.g_vSelfIllumScrollSpeed1.xy * _7469)).xy).x;
+	        _16343 = texture(sampler2D(g_bindless_Texture2D_float4[_Globals_.g_tSelfIllumMask], g_bindless_Sampler[_Globals_.g_sTrilinearWrap]), (_21711 + fract(_Globals_.g_vSelfIllumScrollSpeed1.xy * _7469)).xy).x;
 	        _16863 = mix(_Globals_.g_vSelfIllumTint1.xyz, _Globals_.g_vSelfIllumTint1.xyz * _21785.xyz, vec3(_Globals_.g_flSelfIllumAlbedoFactor1));
 	    }
 	    else
@@ -1188,9 +1228,9 @@ PS
 	    }
 	    vec3 _11008;
 	    vec3 _13456;
-	    if (_14875)
+	    if (_14876)
 	    {
-	        vec3 _22811 = mix(_Globals_.g_vSelfIllumFresnelMaskTint1, vec3(1.0), vec3(saturate((pow(max(0.0, dot(-normalize(input_2), _24566)), _Globals_.g_flSelfIllumFresnelMaskExponent) - _Globals_.g_vSelfIllumFresnelMaskRange1.x) / (_Globals_.g_vSelfIllumFresnelMaskRange1.y - _Globals_.g_vSelfIllumFresnelMaskRange1.x))));
+	        vec3 _22811 = mix(_Globals_.g_vSelfIllumFresnelMaskTint1, vec3(1.0), vec3(saturate((pow(max(0.0, dot(-normalize(input_2), _24566)), _Globals_.g_flSelfIllumFresnelMaskExponent1) - _Globals_.g_vSelfIllumFresnelMaskRange1.x) / (_Globals_.g_vSelfIllumFresnelMaskRange1.y - _Globals_.g_vSelfIllumFresnelMaskRange1.x))));
 	        _11008 = _16863 * _22811;
 	        _13456 = _21785 * mix(vec3(1.0), _22811, vec3(_16343));
 	    }
@@ -1223,7 +1263,7 @@ PS
 	        _19133 = _16190;
 	    }
 	    output_0 = vec4((_24566.xyz * 0.5) + vec3(0.5), 0.0);
-	    output_1 = vec4(((_13298 * 0.100000001490116119384765625) + _14631) / vec3(0.100000001490116119384765625 + _19929), float(uint((_Globals_.g_bAcceptSsao != 0) ? 32 : 0)) * 0.0039215688593685626983642578125);
+	    output_1 = vec4(((_13298 * 0.100000001490116119384765625) + _14631) / vec3(0.100000001490116119384765625 + _19929), float(uint((_Globals_.g_bAcceptSsao1 != 0) ? 32 : 0)) * 0.0039215688593685626983642578125);
 	    output_2 = vec4(_19372.z, _8768, _19133, _19414.w);
 	    output_3 = vec2(0.0);
 	}
@@ -1348,7 +1388,7 @@ RTX
 	float2 g_vAlbedoScrollSpeed1 < Range2(-10, -10, 10, 10); UiType(VectorText); UiGroup("Color,10 / Uvs,-1"); >;
 	CreateInputTexture2D(TextureColor1, Srgb, 8, "", "_color", "Color,10", Default4(0.5, 0.5, 0.5, 0));
 	CreateInputTexture2D(TextureTintMask1, Linear, 8, "", "_mask", "Color,10", Default4(1, 1, 1, 0));
-	bool g_bApplyTintToVertexColors < UiType(CheckBox); UiGroup("Color,10"); >;
+	bool g_bApplyTintToVertexColors1 < UiType(CheckBox); UiGroup("Color,10"); >;
 	bool g_bMaskColorTint1 < Default(1); UiType(CheckBox); UiGroup("Color,10"); >;
 	bool g_bMaskVertexColorTint1 < Default(1); UiType(CheckBox); UiGroup("Color,10"); >;
 	float g_fVertexColorStrength1 < Default(1); UiType(Slider); UiGroup("Color,10"); >;
@@ -1382,6 +1422,10 @@ RTX
 	float g_flAlphaAnglePower1 < Range(-8, 8); UiType(Slider); UiGroup("Translucency,80"); >;
 	float g_flAlphaTestReference1 < Default(0.5); Range(0.01, 0.99); UiType(Slider); UiGroup("Translucency,80"); >;
 	float g_flOpacityScale1 < Default(1); UiType(Slider); UiGroup("Translucency,80"); >;
+	
+	// Rendering
+	bool g_bHideInMirrors1 < UiType(CheckBox); UiGroup("Rendering,200"); >;
+	bool g_bMirrorOnly1 < UiType(CheckBox); UiGroup("Rendering,200"); >;
 	
 	// Texture Coordinates
 	int g_nScaleTexCoordUByModelScaleAxis < Range4(0, 0, 0, 0, 3, 3, 3, 3); UiOptions("0=None,1=X,2=Y,3=Z"); UiType(Enum); UiGroup("Texture Coordinates/Scale/40"); >;
@@ -1489,8 +1533,8 @@ RTX
 	    float g_flJitterQuantizeDisplacement1;
 	    float _g_fl_AutoPad10_;
 	    float _g_fl_AutoPad11_;
-	    vec3 g_vJitterExpression;
-	    bool g_bUseSecondaryUvForJitterMask;
+	    vec3 g_vJitterExpression1;
+	    bool g_bUseSecondaryUvForJitterMask1;
 	    bool g_bSynchronizeJitter1;
 	    uint g_tJitterMask;
 	    int g_nScaleTexCoordUByModelScaleAxis;
@@ -1512,9 +1556,12 @@ RTX
 	    vec4 g_vTexCoord2ScaleByModelV;
 	    vec2 g_vTexCoord2ScaleByModelOrigin;
 	    uint g_tNprOutlineMask;
-	    bool g_bUseSecondaryUvForNprOutlineMask;
+	    bool g_bUseSecondaryUvForNprOutlineMask1;
+	    float g_flOverrideNprOutlineThickness1;
+	    bool g_bSynchronizeScroll1;
 	    bool g_bOverrideNprOutline;
-	    float g_flOverrideNprOutlineThickness;
+	    bool g_bHideInMirrors1;
+	    bool g_bMirrorOnly1;
 	    uint g_tColor;
 	    uint g_tTintMask;
 	    uint g_tNormalRoughness;
@@ -1524,58 +1571,59 @@ RTX
 	    bool g_bOverrideBloomAmount;
 	    bool g_bRenderBackfaces;
 	    bool g_bUseFrontFaceNormalsForBackFaces;
-	    bool g_bUseSecondaryUvForAmbientOcclusion;
-	    bool g_bAcceptSsao;
+	    bool g_bUseSecondaryUvForAmbientOcclusion1;
+	    bool g_bAcceptSsao1;
+	    float g_flGradientFogAmount1;
+	    float g_flCubemapFogAmount1;
+	    float g_flVolumeFogAmount1;
+	    bool g_bAlwaysHolePunch1;
+	    bool g_bCustomHolePunch1;
 	    bool g_bNoSpecularAtFullRoughness;
-	    float g_flGradientFogAmount;
-	    float g_flCubmapFogAmount;
-	    float g_flVolumeFogAmount;
-	    bool g_bCustomHolePunch;
 	    float g_flOpacityScale1;
 	    float g_flAlphaTestReference1;
 	    float g_flAlphaAnglePower1;
 	    float _g_fl_AutoPad14_;
 	    vec2 g_flAlphaAngleScaleBias1;
-	    float g_flGrazingAngleMask;
-	    float g_flAlphaBoostStrength;
-	    float g_flAlphaBoostDistance;
+	    float g_flAlphaBoostStrength1;
+	    float g_flAlphaBoostDistance1;
 	    float _g_fl_AutoPad15_;
+	    float _g_fl_AutoPad16_;
 	    vec3 g_vSelfIllumTint1;
 	    float g_flSelfIllumScale1;
 	    float g_flSelfIllumAlbedoFactor1;
 	    float g_flOverrideBloomAmount1;
-	    float _g_fl_AutoPad16_;
 	    float _g_fl_AutoPad17_;
-	    vec3 g_vSelfIllumFresnelMaskTint1;
 	    float _g_fl_AutoPad18_;
+	    vec3 g_vSelfIllumFresnelMaskTint1;
+	    float _g_fl_AutoPad19_;
 	    vec2 g_vSelfIllumFresnelMaskRange1;
-	    float g_flSelfIllumFresnelMaskExponent;
+	    float g_flSelfIllumFresnelMaskExponent1;
 	    bool g_bSelfIllum;
-	    float g_flAltTextureAmount;
-	    float g_flAltTextureRevealSoftness;
+	    float g_flAltTextureAmount1;
+	    float g_flAltTextureRevealSoftness1;
 	    float g_flVertexAOAmount1;
 	    float g_flCloakFactor1;
 	    float g_flFullyCloakedRefractFactor1;
-	    float _g_fl_AutoPad19_;
 	    float _g_fl_AutoPad20_;
 	    float _g_fl_AutoPad21_;
-	    vec3 g_vAlbedoContrastSaturationBrightness1;
 	    float _g_fl_AutoPad22_;
+	    vec3 g_vAlbedoContrastSaturationBrightness1;
+	    float _g_fl_AutoPad23_;
 	    vec3 g_vColorTint1;
 	    int g_nTextureColorTintMode1;
 	    bool g_bMaskColorTint1;
 	    bool g_bMaskVertexColorTint1;
-	    bool g_bApplyTintToVertexColors;
+	    bool g_bApplyTintToVertexColors1;
 	    float g_fVertexColorStrength1;
 	    vec2 g_vAlbedoTexcoordScale1;
 	    float g_flAlbedoTexcoordRotation1;
-	    float _g_fl_AutoPad23_;
+	    float _g_fl_AutoPad24_;
 	    vec2 g_vAlbedoScrollSpeed1;
 	    float g_flAlbedoScrollQuantize1;
-	    float _g_fl_AutoPad24_;
-	    vec2 g_vAlbedoTexcoordOffset1;
 	    float _g_fl_AutoPad25_;
+	    vec2 g_vAlbedoTexcoordOffset1;
 	    float _g_fl_AutoPad26_;
+	    float _g_fl_AutoPad27_;
 	    mat4 g_mTextureColorTint;
 	    mat4 g_mAlbedoColorCorrect;
 	    float g_flGlassReflectance1;
@@ -1584,28 +1632,28 @@ RTX
 	    float g_flVolumeFogStrength1;
 	    vec2 g_vNormalTexcoordScale1;
 	    float g_flNormalTexcoordRotation1;
-	    float _g_fl_AutoPad27_;
+	    float _g_fl_AutoPad28_;
 	    vec2 g_vNormalAndRoughnessScrollSpeed1;
 	    float g_flNormalAndRoughnessScrollQuantize1;
-	    float _g_fl_AutoPad28_;
+	    float _g_fl_AutoPad29_;
 	    vec2 g_vNormalTexcoordOffset1;
 	    vec2 g_vSelfIllumTexcoordScale1;
 	    float g_flSelfIllumTexcoordRotation1;
-	    float _g_fl_AutoPad29_;
+	    float _g_fl_AutoPad30_;
 	    vec2 g_vSelfIllumScrollSpeed1;
 	    float g_flSelfIllumScrollQuantize1;
-	    float _g_fl_AutoPad30_;
+	    float _g_fl_AutoPad31_;
 	    vec2 g_vSelfIllumTexcoordOffset1;
 	    bool g_bUseSecondaryUvForSelfIllum1;
-	    float _g_fl_AutoPad31_;
+	    float _g_fl_AutoPad32_;
 	    vec2 g_vAmbientOcclusionTexcoordScale1;
 	    float g_flAmbientOcclusionTexcoordRotation1;
-	    float _g_fl_AutoPad32_;
+	    float _g_fl_AutoPad33_;
 	    vec2 g_vAmbientOcclusionTexcoordOffset1;
 	    float g_flUnlitAdditiveScale1;
 	    float g_flIsAdditive;
-	    float _g_fl_AutoPad33_;
 	    float _g_fl_AutoPad34_;
+	    float _g_fl_AutoPad35_;
 	};
 	
 	struct MaterialDataMinimal_t
@@ -1664,7 +1712,7 @@ RTX
 	    vec2 barycentrics;
 	};
 	
-	vec2 _743;
+	vec2 _747;
 	
 	struct PayloadShadow_t
 	{
@@ -1774,394 +1822,246 @@ RTX
 	
 	void main()
 	{
-	    uint _777 = g_instanceBuffer._member0[uint(gl_InstanceID)].nMaterialData;
-	    _RTX_MATERIAL_DATA_ _2104 = _RTX_MATERIAL_DATA_(g_MaterialData_1._member0[_777 / 4u], g_MaterialData_1._member0[(_777 + 4u) / 4u], g_MaterialData_1._member0[(_777 + 8u) / 4u], g_MaterialData_1._member0[(_777 + 12u) / 4u], g_MaterialData_1._member0[(_777 + 16u) / 4u], g_MaterialData_1._member0[(_777 + 20u) / 4u], g_MaterialData_1._member0[(_777 + 24u) / 4u], g_MaterialData_1._member0[(_777 + 28u) / 4u], g_MaterialData_1._member0[(_777 + 32u) / 4u], g_MaterialData_1._member0[(_777 + 36u) / 4u], g_MaterialData_3._member0[(_777 + 40u) / 4u], g_MaterialData_3._member0[(_777 + 44u) / 4u], vec4(g_MaterialData_3._member0[(_777 + 48u) / 4u], g_MaterialData_3._member0[(_777 + 52u) / 4u], g_MaterialData_3._member0[(_777 + 56u) / 4u], g_MaterialData_3._member0[(_777 + 60u) / 4u]), mat4(vec4(g_MaterialData_3._member0[(_777 + 64u) / 4u], g_MaterialData_3._member0[(_777 + 80u) / 4u], g_MaterialData_3._member0[(_777 + 96u) / 4u], g_MaterialData_3._member0[(_777 + 112u) / 4u]), vec4(g_MaterialData_3._member0[(_777 + 68u) / 4u], g_MaterialData_3._member0[(_777 + 84u) / 4u], g_MaterialData_3._member0[(_777 + 100u) / 4u], g_MaterialData_3._member0[(_777 + 116u) / 4u]), vec4(g_MaterialData_3._member0[(_777 + 72u) / 4u], g_MaterialData_3._member0[(_777 + 88u) / 4u], g_MaterialData_3._member0[(_777 + 104u) / 4u], g_MaterialData_3._member0[(_777 + 120u) / 4u]), vec4(g_MaterialData_3._member0[(_777 + 76u) / 4u], g_MaterialData_3._member0[(_777 + 92u) / 4u], g_MaterialData_3._member0[(_777 + 108u) / 4u], g_MaterialData_3._member0[(_777 + 124u) / 4u])), mat4(vec4(g_MaterialData_3._member0[(_777 + 128u) / 4u], g_MaterialData_3._member0[(_777 + 144u) / 4u], g_MaterialData_3._member0[(_777 + 160u) / 4u], g_MaterialData_3._member0[(_777 + 176u) / 4u]), vec4(g_MaterialData_3._member0[(_777 + 132u) / 4u], g_MaterialData_3._member0[(_777 + 148u) / 4u], g_MaterialData_3._member0[(_777 + 164u) / 4u], g_MaterialData_3._member0[(_777 + 180u) / 4u]), vec4(g_MaterialData_3._member0[(_777 + 136u) / 4u], g_MaterialData_3._member0[(_777 + 152u) / 4u], g_MaterialData_3._member0[(_777 + 168u) / 4u], g_MaterialData_3._member0[(_777 + 184u) / 4u]), vec4(g_MaterialData_3._member0[(_777 + 140u) / 4u], g_MaterialData_3._member0[(_777 + 156u) / 4u], g_MaterialData_3._member0[(_777 + 172u) / 4u], g_MaterialData_3._member0[(_777 + 188u) / 4u])), g_MaterialData_5._member0[(_777 + 192u) / 4u] != 0, g_MaterialData_5._member0[(_777 + 196u) / 4u] != 0, g_MaterialData_3._member0[(_777 + 200u) / 4u], g_MaterialData_3._member0[(_777 + 204u) / 4u], vec3(g_MaterialData_3._member0[(_777 + 208u) / 4u], g_MaterialData_3._member0[(_777 + 212u) / 4u], g_MaterialData_3._member0[(_777 + 216u) / 4u]), g_MaterialData_3._member0[(_777 + 220u) / 4u], vec3(g_MaterialData_3._member0[(_777 + 224u) / 4u], g_MaterialData_3._member0[(_777 + 228u) / 4u], g_MaterialData_3._member0[(_777 + 232u) / 4u]), g_MaterialData_3._member0[(_777 + 236u) / 4u], vec3(g_MaterialData_3._member0[(_777 + 240u) / 4u], g_MaterialData_3._member0[(_777 + 244u) / 4u], g_MaterialData_3._member0[(_777 + 248u) / 4u]), g_MaterialData_3._member0[(_777 + 252u) / 4u], vec3(g_MaterialData_3._member0[(_777 + 256u) / 4u], g_MaterialData_3._member0[(_777 + 260u) / 4u], g_MaterialData_3._member0[(_777 + 264u) / 4u]), g_MaterialData_3._member0[(_777 + 268u) / 4u], vec3(g_MaterialData_3._member0[(_777 + 272u) / 4u], g_MaterialData_3._member0[(_777 + 276u) / 4u], g_MaterialData_3._member0[(_777 + 280u) / 4u]), g_MaterialData_3._member0[(_777 + 284u) / 4u], vec3(g_MaterialData_3._member0[(_777 + 288u) / 4u], g_MaterialData_3._member0[(_777 + 292u) / 4u], g_MaterialData_3._member0[(_777 + 296u) / 4u]), g_MaterialData_3._member0[(_777 + 300u) / 4u], vec3(g_MaterialData_3._member0[(_777 + 304u) / 4u], g_MaterialData_3._member0[(_777 + 308u) / 4u], g_MaterialData_3._member0[(_777 + 312u) / 4u]), g_MaterialData_3._member0[(_777 + 316u) / 4u], vec3(g_MaterialData_3._member0[(_777 + 320u) / 4u], g_MaterialData_3._member0[(_777 + 324u) / 4u], g_MaterialData_3._member0[(_777 + 328u) / 4u]), g_MaterialData_3._member0[(_777 + 332u) / 4u], g_MaterialData_3._member0[(_777 + 336u) / 4u], g_MaterialData_3._member0[(_777 + 340u) / 4u], g_MaterialData_3._member0[(_777 + 344u) / 4u], g_MaterialData_3._member0[(_777 + 348u) / 4u], vec3(g_MaterialData_3._member0[(_777 + 352u) / 4u], g_MaterialData_3._member0[(_777 + 356u) / 4u], g_MaterialData_3._member0[(_777 + 360u) / 4u]), g_MaterialData_5._member0[(_777 + 364u) / 4u] != 0, g_MaterialData_5._member0[(_777 + 368u) / 4u] != 0, g_MaterialData_1._member0[(_777 + 372u) / 4u], g_MaterialData_7._member0[(_777 + 376u) / 4u], g_MaterialData_7._member0[(_777 + 380u) / 4u], g_MaterialData_5._member0[(_777 + 384u) / 4u] != 0, g_MaterialData_7._member0[(_777 + 388u) / 4u], g_MaterialData_7._member0[(_777 + 392u) / 4u], g_MaterialData_3._member0[(_777 + 396u) / 4u], vec4(g_MaterialData_3._member0[(_777 + 400u) / 4u], g_MaterialData_3._member0[(_777 + 404u) / 4u], g_MaterialData_3._member0[(_777 + 408u) / 4u], g_MaterialData_3._member0[(_777 + 412u) / 4u]), vec4(g_MaterialData_3._member0[(_777 + 416u) / 4u], g_MaterialData_3._member0[(_777 + 420u) / 4u], g_MaterialData_3._member0[(_777 + 424u) / 4u], g_MaterialData_3._member0[(_777 + 428u) / 4u]), vec2(g_MaterialData_3._member0[(_777 + 432u) / 4u], g_MaterialData_3._member0[(_777 + 436u) / 4u]), g_MaterialData_7._member0[(_777 + 440u) / 4u], g_MaterialData_7._member0[(_777 + 444u) / 4u], g_MaterialData_7._member0[(_777 + 448u) / 4u], g_MaterialData_7._member0[(_777 + 452u) / 4u], g_MaterialData_5._member0[(_777 + 456u) / 4u] != 0, g_MaterialData_3._member0[(_777 + 460u) / 4u], vec4(g_MaterialData_3._member0[(_777 + 464u) / 4u], g_MaterialData_3._member0[(_777 + 468u) / 4u], g_MaterialData_3._member0[(_777 + 472u) / 4u], g_MaterialData_3._member0[(_777 + 476u) / 4u]), vec4(g_MaterialData_3._member0[(_777 + 480u) / 4u], g_MaterialData_3._member0[(_777 + 484u) / 4u], g_MaterialData_3._member0[(_777 + 488u) / 4u], g_MaterialData_3._member0[(_777 + 492u) / 4u]), vec2(g_MaterialData_3._member0[(_777 + 496u) / 4u], g_MaterialData_3._member0[(_777 + 500u) / 4u]), g_MaterialData_1._member0[(_777 + 504u) / 4u], g_MaterialData_5._member0[(_777 + 508u) / 4u] != 0, g_MaterialData_5._member0[(_777 + 512u) / 4u] != 0, g_MaterialData_3._member0[(_777 + 516u) / 4u], g_MaterialData_1._member0[(_777 + 520u) / 4u], g_MaterialData_1._member0[(_777 + 524u) / 4u], g_MaterialData_1._member0[(_777 + 528u) / 4u], g_MaterialData_1._member0[(_777 + 532u) / 4u], g_MaterialData_1._member0[(_777 + 536u) / 4u], g_MaterialData_1._member0[(_777 + 540u) / 4u], g_MaterialData_5._member0[(_777 + 544u) / 4u] != 0, g_MaterialData_5._member0[(_777 + 548u) / 4u] != 0, g_MaterialData_5._member0[(_777 + 552u) / 4u] != 0, g_MaterialData_5._member0[(_777 + 556u) / 4u] != 0, g_MaterialData_5._member0[(_777 + 560u) / 4u] != 0, g_MaterialData_5._member0[(_777 + 564u) / 4u] != 0, g_MaterialData_3._member0[(_777 + 568u) / 4u], g_MaterialData_3._member0[(_777 + 572u) / 4u], g_MaterialData_3._member0[(_777 + 576u) / 4u], g_MaterialData_5._member0[(_777 + 580u) / 4u] != 0, g_MaterialData_3._member0[(_777 + 584u) / 4u], g_MaterialData_3._member0[(_777 + 588u) / 4u], g_MaterialData_3._member0[(_777 + 592u) / 4u], g_MaterialData_3._member0[(_777 + 596u) / 4u], vec2(g_MaterialData_3._member0[(_777 + 600u) / 4u], g_MaterialData_3._member0[(_777 + 604u) / 4u]), g_MaterialData_3._member0[(_777 + 608u) / 4u], g_MaterialData_3._member0[(_777 + 612u) / 4u], g_MaterialData_3._member0[(_777 + 616u) / 4u], g_MaterialData_3._member0[(_777 + 620u) / 4u], vec3(g_MaterialData_3._member0[(_777 + 624u) / 4u], g_MaterialData_3._member0[(_777 + 628u) / 4u], g_MaterialData_3._member0[(_777 + 632u) / 4u]), g_MaterialData_3._member0[(_777 + 636u) / 4u], g_MaterialData_3._member0[(_777 + 640u) / 4u], g_MaterialData_3._member0[(_777 + 644u) / 4u], g_MaterialData_3._member0[(_777 + 648u) / 4u], g_MaterialData_3._member0[(_777 + 652u) / 4u], vec3(g_MaterialData_3._member0[(_777 + 656u) / 4u], g_MaterialData_3._member0[(_777 + 660u) / 4u], g_MaterialData_3._member0[(_777 + 664u) / 4u]), g_MaterialData_3._member0[(_777 + 668u) / 4u], vec2(g_MaterialData_3._member0[(_777 + 672u) / 4u], g_MaterialData_3._member0[(_777 + 676u) / 4u]), g_MaterialData_3._member0[(_777 + 680u) / 4u], g_MaterialData_5._member0[(_777 + 684u) / 4u] != 0, g_MaterialData_3._member0[(_777 + 688u) / 4u], g_MaterialData_3._member0[(_777 + 692u) / 4u], g_MaterialData_3._member0[(_777 + 696u) / 4u], g_MaterialData_3._member0[(_777 + 700u) / 4u], g_MaterialData_3._member0[(_777 + 704u) / 4u], g_MaterialData_3._member0[(_777 + 708u) / 4u], g_MaterialData_3._member0[(_777 + 712u) / 4u], g_MaterialData_3._member0[(_777 + 716u) / 4u], vec3(g_MaterialData_3._member0[(_777 + 720u) / 4u], g_MaterialData_3._member0[(_777 + 724u) / 4u], g_MaterialData_3._member0[(_777 + 728u) / 4u]), g_MaterialData_3._member0[(_777 + 732u) / 4u], vec3(g_MaterialData_3._member0[(_777 + 736u) / 4u], g_MaterialData_3._member0[(_777 + 740u) / 4u], g_MaterialData_3._member0[(_777 + 744u) / 4u]), g_MaterialData_7._member0[(_777 + 748u) / 4u], g_MaterialData_5._member0[(_777 + 752u) / 4u] != 0, g_MaterialData_5._member0[(_777 + 756u) / 4u] != 0, g_MaterialData_5._member0[(_777 + 760u) / 4u] != 0, g_MaterialData_3._member0[(_777 + 764u) / 4u], vec2(g_MaterialData_3._member0[(_777 + 768u) / 4u], g_MaterialData_3._member0[(_777 + 772u) / 4u]), g_MaterialData_3._member0[(_777 + 776u) / 4u], g_MaterialData_3._member0[(_777 + 780u) / 4u], vec2(g_MaterialData_3._member0[(_777 + 784u) / 4u], g_MaterialData_3._member0[(_777 + 788u) / 4u]), g_MaterialData_3._member0[(_777 + 792u) / 4u], g_MaterialData_3._member0[(_777 + 796u) / 4u], vec2(g_MaterialData_3._member0[(_777 + 800u) / 4u], g_MaterialData_3._member0[(_777 + 804u) / 4u]), g_MaterialData_3._member0[(_777 + 808u) / 4u], g_MaterialData_3._member0[(_777 + 812u) / 4u], mat4(vec4(g_MaterialData_3._member0[(_777 + 816u) / 4u], g_MaterialData_3._member0[(_777 + 832u) / 4u], g_MaterialData_3._member0[(_777 + 848u) / 4u], g_MaterialData_3._member0[(_777 + 864u) / 4u]), vec4(g_MaterialData_3._member0[(_777 + 820u) / 4u], g_MaterialData_3._member0[(_777 + 836u) / 4u], g_MaterialData_3._member0[(_777 + 852u) / 4u], g_MaterialData_3._member0[(_777 + 868u) / 4u]), vec4(g_MaterialData_3._member0[(_777 + 824u) / 4u], g_MaterialData_3._member0[(_777 + 840u) / 4u], g_MaterialData_3._member0[(_777 + 856u) / 4u], g_MaterialData_3._member0[(_777 + 872u) / 4u]), vec4(g_MaterialData_3._member0[(_777 + 828u) / 4u], g_MaterialData_3._member0[(_777 + 844u) / 4u], g_MaterialData_3._member0[(_777 + 860u) / 4u], g_MaterialData_3._member0[(_777 + 876u) / 4u])), mat4(vec4(g_MaterialData_3._member0[(_777 + 880u) / 4u], g_MaterialData_3._member0[(_777 + 896u) / 4u], g_MaterialData_3._member0[(_777 + 912u) / 4u], g_MaterialData_3._member0[(_777 + 928u) / 4u]), vec4(g_MaterialData_3._member0[(_777 + 884u) / 4u], g_MaterialData_3._member0[(_777 + 900u) / 4u], g_MaterialData_3._member0[(_777 + 916u) / 4u], g_MaterialData_3._member0[(_777 + 932u) / 4u]), vec4(g_MaterialData_3._member0[(_777 + 888u) / 4u], g_MaterialData_3._member0[(_777 + 904u) / 4u], g_MaterialData_3._member0[(_777 + 920u) / 4u], g_MaterialData_3._member0[(_777 + 936u) / 4u]), vec4(g_MaterialData_3._member0[(_777 + 892u) / 4u], g_MaterialData_3._member0[(_777 + 908u) / 4u], g_MaterialData_3._member0[(_777 + 924u) / 4u], g_MaterialData_3._member0[(_777 + 940u) / 4u])), g_MaterialData_3._member0[(_777 + 944u) / 4u], g_MaterialData_3._member0[(_777 + 948u) / 4u], g_MaterialData_3._member0[(_777 + 952u) / 4u], g_MaterialData_3._member0[(_777 + 956u) / 4u], vec2(g_MaterialData_3._member0[(_777 + 960u) / 4u], g_MaterialData_3._member0[(_777 + 964u) / 4u]), g_MaterialData_3._member0[(_777 + 968u) / 4u], g_MaterialData_3._member0[(_777 + 972u) / 4u], vec2(g_MaterialData_3._member0[(_777 + 976u) / 4u], g_MaterialData_3._member0[(_777 + 980u) / 4u]), g_MaterialData_3._member0[(_777 + 984u) / 4u], g_MaterialData_3._member0[(_777 + 988u) / 4u], vec2(g_MaterialData_3._member0[(_777 + 992u) / 4u], g_MaterialData_3._member0[(_777 + 996u) / 4u]), vec2(g_MaterialData_3._member0[(_777 + 1000u) / 4u], g_MaterialData_3._member0[(_777 + 1004u) / 4u]), g_MaterialData_3._member0[(_777 + 1008u) / 4u], g_MaterialData_3._member0[(_777 + 1012u) / 4u], vec2(g_MaterialData_3._member0[(_777 + 1016u) / 4u], g_MaterialData_3._member0[(_777 + 1020u) / 4u]), g_MaterialData_3._member0[(_777 + 1024u) / 4u], g_MaterialData_3._member0[(_777 + 1028u) / 4u], vec2(g_MaterialData_3._member0[(_777 + 1032u) / 4u], g_MaterialData_3._member0[(_777 + 1036u) / 4u]), g_MaterialData_5._member0[(_777 + 1040u) / 4u] != 0, g_MaterialData_3._member0[(_777 + 1044u) / 4u], vec2(g_MaterialData_3._member0[(_777 + 1048u) / 4u], g_MaterialData_3._member0[(_777 + 1052u) / 4u]), g_MaterialData_3._member0[(_777 + 1056u) / 4u], g_MaterialData_3._member0[(_777 + 1060u) / 4u], vec2(g_MaterialData_3._member0[(_777 + 1064u) / 4u], g_MaterialData_3._member0[(_777 + 1068u) / 4u]), g_MaterialData_3._member0[(_777 + 1072u) / 4u], g_MaterialData_3._member0[(_777 + 1076u) / 4u], g_MaterialData_3._member0[(_777 + 1080u) / 4u], g_MaterialData_3._member0[(_777 + 1084u) / 4u]);
-	    _RTX_MATERIAL_DATA_ _g_rtx_material_data_ = _2104;
-	    uint _778 = g_instanceBuffer._member0[uint(payload.nInstance)].nMaterialFlags_nInstanceFlags;
-	    bool _766;
-	    vec3 _767;
-	    vec3 _768;
-	    vec3 _769;
-	    vec3 _770;
-	    float _771;
+	    uint _781 = g_instanceBuffer._member0[uint(gl_InstanceID)].nMaterialData;
+	    _RTX_MATERIAL_DATA_ _2128 = _RTX_MATERIAL_DATA_(g_MaterialData_1._member0[_781 / 4u], g_MaterialData_1._member0[(_781 + 4u) / 4u], g_MaterialData_1._member0[(_781 + 8u) / 4u], g_MaterialData_1._member0[(_781 + 12u) / 4u], g_MaterialData_1._member0[(_781 + 16u) / 4u], g_MaterialData_1._member0[(_781 + 20u) / 4u], g_MaterialData_1._member0[(_781 + 24u) / 4u], g_MaterialData_1._member0[(_781 + 28u) / 4u], g_MaterialData_1._member0[(_781 + 32u) / 4u], g_MaterialData_1._member0[(_781 + 36u) / 4u], g_MaterialData_3._member0[(_781 + 40u) / 4u], g_MaterialData_3._member0[(_781 + 44u) / 4u], vec4(g_MaterialData_3._member0[(_781 + 48u) / 4u], g_MaterialData_3._member0[(_781 + 52u) / 4u], g_MaterialData_3._member0[(_781 + 56u) / 4u], g_MaterialData_3._member0[(_781 + 60u) / 4u]), mat4(vec4(g_MaterialData_3._member0[(_781 + 64u) / 4u], g_MaterialData_3._member0[(_781 + 80u) / 4u], g_MaterialData_3._member0[(_781 + 96u) / 4u], g_MaterialData_3._member0[(_781 + 112u) / 4u]), vec4(g_MaterialData_3._member0[(_781 + 68u) / 4u], g_MaterialData_3._member0[(_781 + 84u) / 4u], g_MaterialData_3._member0[(_781 + 100u) / 4u], g_MaterialData_3._member0[(_781 + 116u) / 4u]), vec4(g_MaterialData_3._member0[(_781 + 72u) / 4u], g_MaterialData_3._member0[(_781 + 88u) / 4u], g_MaterialData_3._member0[(_781 + 104u) / 4u], g_MaterialData_3._member0[(_781 + 120u) / 4u]), vec4(g_MaterialData_3._member0[(_781 + 76u) / 4u], g_MaterialData_3._member0[(_781 + 92u) / 4u], g_MaterialData_3._member0[(_781 + 108u) / 4u], g_MaterialData_3._member0[(_781 + 124u) / 4u])), mat4(vec4(g_MaterialData_3._member0[(_781 + 128u) / 4u], g_MaterialData_3._member0[(_781 + 144u) / 4u], g_MaterialData_3._member0[(_781 + 160u) / 4u], g_MaterialData_3._member0[(_781 + 176u) / 4u]), vec4(g_MaterialData_3._member0[(_781 + 132u) / 4u], g_MaterialData_3._member0[(_781 + 148u) / 4u], g_MaterialData_3._member0[(_781 + 164u) / 4u], g_MaterialData_3._member0[(_781 + 180u) / 4u]), vec4(g_MaterialData_3._member0[(_781 + 136u) / 4u], g_MaterialData_3._member0[(_781 + 152u) / 4u], g_MaterialData_3._member0[(_781 + 168u) / 4u], g_MaterialData_3._member0[(_781 + 184u) / 4u]), vec4(g_MaterialData_3._member0[(_781 + 140u) / 4u], g_MaterialData_3._member0[(_781 + 156u) / 4u], g_MaterialData_3._member0[(_781 + 172u) / 4u], g_MaterialData_3._member0[(_781 + 188u) / 4u])), g_MaterialData_5._member0[(_781 + 192u) / 4u] != 0, g_MaterialData_5._member0[(_781 + 196u) / 4u] != 0, g_MaterialData_3._member0[(_781 + 200u) / 4u], g_MaterialData_3._member0[(_781 + 204u) / 4u], vec3(g_MaterialData_3._member0[(_781 + 208u) / 4u], g_MaterialData_3._member0[(_781 + 212u) / 4u], g_MaterialData_3._member0[(_781 + 216u) / 4u]), g_MaterialData_3._member0[(_781 + 220u) / 4u], vec3(g_MaterialData_3._member0[(_781 + 224u) / 4u], g_MaterialData_3._member0[(_781 + 228u) / 4u], g_MaterialData_3._member0[(_781 + 232u) / 4u]), g_MaterialData_3._member0[(_781 + 236u) / 4u], vec3(g_MaterialData_3._member0[(_781 + 240u) / 4u], g_MaterialData_3._member0[(_781 + 244u) / 4u], g_MaterialData_3._member0[(_781 + 248u) / 4u]), g_MaterialData_3._member0[(_781 + 252u) / 4u], vec3(g_MaterialData_3._member0[(_781 + 256u) / 4u], g_MaterialData_3._member0[(_781 + 260u) / 4u], g_MaterialData_3._member0[(_781 + 264u) / 4u]), g_MaterialData_3._member0[(_781 + 268u) / 4u], vec3(g_MaterialData_3._member0[(_781 + 272u) / 4u], g_MaterialData_3._member0[(_781 + 276u) / 4u], g_MaterialData_3._member0[(_781 + 280u) / 4u]), g_MaterialData_3._member0[(_781 + 284u) / 4u], vec3(g_MaterialData_3._member0[(_781 + 288u) / 4u], g_MaterialData_3._member0[(_781 + 292u) / 4u], g_MaterialData_3._member0[(_781 + 296u) / 4u]), g_MaterialData_3._member0[(_781 + 300u) / 4u], vec3(g_MaterialData_3._member0[(_781 + 304u) / 4u], g_MaterialData_3._member0[(_781 + 308u) / 4u], g_MaterialData_3._member0[(_781 + 312u) / 4u]), g_MaterialData_3._member0[(_781 + 316u) / 4u], vec3(g_MaterialData_3._member0[(_781 + 320u) / 4u], g_MaterialData_3._member0[(_781 + 324u) / 4u], g_MaterialData_3._member0[(_781 + 328u) / 4u]), g_MaterialData_3._member0[(_781 + 332u) / 4u], g_MaterialData_3._member0[(_781 + 336u) / 4u], g_MaterialData_3._member0[(_781 + 340u) / 4u], g_MaterialData_3._member0[(_781 + 344u) / 4u], g_MaterialData_3._member0[(_781 + 348u) / 4u], vec3(g_MaterialData_3._member0[(_781 + 352u) / 4u], g_MaterialData_3._member0[(_781 + 356u) / 4u], g_MaterialData_3._member0[(_781 + 360u) / 4u]), g_MaterialData_5._member0[(_781 + 364u) / 4u] != 0, g_MaterialData_5._member0[(_781 + 368u) / 4u] != 0, g_MaterialData_1._member0[(_781 + 372u) / 4u], g_MaterialData_7._member0[(_781 + 376u) / 4u], g_MaterialData_7._member0[(_781 + 380u) / 4u], g_MaterialData_5._member0[(_781 + 384u) / 4u] != 0, g_MaterialData_7._member0[(_781 + 388u) / 4u], g_MaterialData_7._member0[(_781 + 392u) / 4u], g_MaterialData_3._member0[(_781 + 396u) / 4u], vec4(g_MaterialData_3._member0[(_781 + 400u) / 4u], g_MaterialData_3._member0[(_781 + 404u) / 4u], g_MaterialData_3._member0[(_781 + 408u) / 4u], g_MaterialData_3._member0[(_781 + 412u) / 4u]), vec4(g_MaterialData_3._member0[(_781 + 416u) / 4u], g_MaterialData_3._member0[(_781 + 420u) / 4u], g_MaterialData_3._member0[(_781 + 424u) / 4u], g_MaterialData_3._member0[(_781 + 428u) / 4u]), vec2(g_MaterialData_3._member0[(_781 + 432u) / 4u], g_MaterialData_3._member0[(_781 + 436u) / 4u]), g_MaterialData_7._member0[(_781 + 440u) / 4u], g_MaterialData_7._member0[(_781 + 444u) / 4u], g_MaterialData_7._member0[(_781 + 448u) / 4u], g_MaterialData_7._member0[(_781 + 452u) / 4u], g_MaterialData_5._member0[(_781 + 456u) / 4u] != 0, g_MaterialData_3._member0[(_781 + 460u) / 4u], vec4(g_MaterialData_3._member0[(_781 + 464u) / 4u], g_MaterialData_3._member0[(_781 + 468u) / 4u], g_MaterialData_3._member0[(_781 + 472u) / 4u], g_MaterialData_3._member0[(_781 + 476u) / 4u]), vec4(g_MaterialData_3._member0[(_781 + 480u) / 4u], g_MaterialData_3._member0[(_781 + 484u) / 4u], g_MaterialData_3._member0[(_781 + 488u) / 4u], g_MaterialData_3._member0[(_781 + 492u) / 4u]), vec2(g_MaterialData_3._member0[(_781 + 496u) / 4u], g_MaterialData_3._member0[(_781 + 500u) / 4u]), g_MaterialData_1._member0[(_781 + 504u) / 4u], g_MaterialData_5._member0[(_781 + 508u) / 4u] != 0, g_MaterialData_3._member0[(_781 + 512u) / 4u], g_MaterialData_5._member0[(_781 + 516u) / 4u] != 0, g_MaterialData_5._member0[(_781 + 520u) / 4u] != 0, g_MaterialData_5._member0[(_781 + 524u) / 4u] != 0, g_MaterialData_5._member0[(_781 + 528u) / 4u] != 0, g_MaterialData_1._member0[(_781 + 532u) / 4u], g_MaterialData_1._member0[(_781 + 536u) / 4u], g_MaterialData_1._member0[(_781 + 540u) / 4u], g_MaterialData_1._member0[(_781 + 544u) / 4u], g_MaterialData_1._member0[(_781 + 548u) / 4u], g_MaterialData_1._member0[(_781 + 552u) / 4u], g_MaterialData_5._member0[(_781 + 556u) / 4u] != 0, g_MaterialData_5._member0[(_781 + 560u) / 4u] != 0, g_MaterialData_5._member0[(_781 + 564u) / 4u] != 0, g_MaterialData_5._member0[(_781 + 568u) / 4u] != 0, g_MaterialData_5._member0[(_781 + 572u) / 4u] != 0, g_MaterialData_3._member0[(_781 + 576u) / 4u], g_MaterialData_3._member0[(_781 + 580u) / 4u], g_MaterialData_3._member0[(_781 + 584u) / 4u], g_MaterialData_5._member0[(_781 + 588u) / 4u] != 0, g_MaterialData_5._member0[(_781 + 592u) / 4u] != 0, g_MaterialData_5._member0[(_781 + 596u) / 4u] != 0, g_MaterialData_3._member0[(_781 + 600u) / 4u], g_MaterialData_3._member0[(_781 + 604u) / 4u], g_MaterialData_3._member0[(_781 + 608u) / 4u], g_MaterialData_3._member0[(_781 + 612u) / 4u], vec2(g_MaterialData_3._member0[(_781 + 616u) / 4u], g_MaterialData_3._member0[(_781 + 620u) / 4u]), g_MaterialData_3._member0[(_781 + 624u) / 4u], g_MaterialData_3._member0[(_781 + 628u) / 4u], g_MaterialData_3._member0[(_781 + 632u) / 4u], g_MaterialData_3._member0[(_781 + 636u) / 4u], vec3(g_MaterialData_3._member0[(_781 + 640u) / 4u], g_MaterialData_3._member0[(_781 + 644u) / 4u], g_MaterialData_3._member0[(_781 + 648u) / 4u]), g_MaterialData_3._member0[(_781 + 652u) / 4u], g_MaterialData_3._member0[(_781 + 656u) / 4u], g_MaterialData_3._member0[(_781 + 660u) / 4u], g_MaterialData_3._member0[(_781 + 664u) / 4u], g_MaterialData_3._member0[(_781 + 668u) / 4u], vec3(g_MaterialData_3._member0[(_781 + 672u) / 4u], g_MaterialData_3._member0[(_781 + 676u) / 4u], g_MaterialData_3._member0[(_781 + 680u) / 4u]), g_MaterialData_3._member0[(_781 + 684u) / 4u], vec2(g_MaterialData_3._member0[(_781 + 688u) / 4u], g_MaterialData_3._member0[(_781 + 692u) / 4u]), g_MaterialData_3._member0[(_781 + 696u) / 4u], g_MaterialData_5._member0[(_781 + 700u) / 4u] != 0, g_MaterialData_3._member0[(_781 + 704u) / 4u], g_MaterialData_3._member0[(_781 + 708u) / 4u], g_MaterialData_3._member0[(_781 + 712u) / 4u], g_MaterialData_3._member0[(_781 + 716u) / 4u], g_MaterialData_3._member0[(_781 + 720u) / 4u], g_MaterialData_3._member0[(_781 + 724u) / 4u], g_MaterialData_3._member0[(_781 + 728u) / 4u], g_MaterialData_3._member0[(_781 + 732u) / 4u], vec3(g_MaterialData_3._member0[(_781 + 736u) / 4u], g_MaterialData_3._member0[(_781 + 740u) / 4u], g_MaterialData_3._member0[(_781 + 744u) / 4u]), g_MaterialData_3._member0[(_781 + 748u) / 4u], vec3(g_MaterialData_3._member0[(_781 + 752u) / 4u], g_MaterialData_3._member0[(_781 + 756u) / 4u], g_MaterialData_3._member0[(_781 + 760u) / 4u]), g_MaterialData_7._member0[(_781 + 764u) / 4u], g_MaterialData_5._member0[(_781 + 768u) / 4u] != 0, g_MaterialData_5._member0[(_781 + 772u) / 4u] != 0, g_MaterialData_5._member0[(_781 + 776u) / 4u] != 0, g_MaterialData_3._member0[(_781 + 780u) / 4u], vec2(g_MaterialData_3._member0[(_781 + 784u) / 4u], g_MaterialData_3._member0[(_781 + 788u) / 4u]), g_MaterialData_3._member0[(_781 + 792u) / 4u], g_MaterialData_3._member0[(_781 + 796u) / 4u], vec2(g_MaterialData_3._member0[(_781 + 800u) / 4u], g_MaterialData_3._member0[(_781 + 804u) / 4u]), g_MaterialData_3._member0[(_781 + 808u) / 4u], g_MaterialData_3._member0[(_781 + 812u) / 4u], vec2(g_MaterialData_3._member0[(_781 + 816u) / 4u], g_MaterialData_3._member0[(_781 + 820u) / 4u]), g_MaterialData_3._member0[(_781 + 824u) / 4u], g_MaterialData_3._member0[(_781 + 828u) / 4u], mat4(vec4(g_MaterialData_3._member0[(_781 + 832u) / 4u], g_MaterialData_3._member0[(_781 + 848u) / 4u], g_MaterialData_3._member0[(_781 + 864u) / 4u], g_MaterialData_3._member0[(_781 + 880u) / 4u]), vec4(g_MaterialData_3._member0[(_781 + 836u) / 4u], g_MaterialData_3._member0[(_781 + 852u) / 4u], g_MaterialData_3._member0[(_781 + 868u) / 4u], g_MaterialData_3._member0[(_781 + 884u) / 4u]), vec4(g_MaterialData_3._member0[(_781 + 840u) / 4u], g_MaterialData_3._member0[(_781 + 856u) / 4u], g_MaterialData_3._member0[(_781 + 872u) / 4u], g_MaterialData_3._member0[(_781 + 888u) / 4u]), vec4(g_MaterialData_3._member0[(_781 + 844u) / 4u], g_MaterialData_3._member0[(_781 + 860u) / 4u], g_MaterialData_3._member0[(_781 + 876u) / 4u], g_MaterialData_3._member0[(_781 + 892u) / 4u])), mat4(vec4(g_MaterialData_3._member0[(_781 + 896u) / 4u], g_MaterialData_3._member0[(_781 + 912u) / 4u], g_MaterialData_3._member0[(_781 + 928u) / 4u], g_MaterialData_3._member0[(_781 + 944u) / 4u]), vec4(g_MaterialData_3._member0[(_781 + 900u) / 4u], g_MaterialData_3._member0[(_781 + 916u) / 4u], g_MaterialData_3._member0[(_781 + 932u) / 4u], g_MaterialData_3._member0[(_781 + 948u) / 4u]), vec4(g_MaterialData_3._member0[(_781 + 904u) / 4u], g_MaterialData_3._member0[(_781 + 920u) / 4u], g_MaterialData_3._member0[(_781 + 936u) / 4u], g_MaterialData_3._member0[(_781 + 952u) / 4u]), vec4(g_MaterialData_3._member0[(_781 + 908u) / 4u], g_MaterialData_3._member0[(_781 + 924u) / 4u], g_MaterialData_3._member0[(_781 + 940u) / 4u], g_MaterialData_3._member0[(_781 + 956u) / 4u])), g_MaterialData_3._member0[(_781 + 960u) / 4u], g_MaterialData_3._member0[(_781 + 964u) / 4u], g_MaterialData_3._member0[(_781 + 968u) / 4u], g_MaterialData_3._member0[(_781 + 972u) / 4u], vec2(g_MaterialData_3._member0[(_781 + 976u) / 4u], g_MaterialData_3._member0[(_781 + 980u) / 4u]), g_MaterialData_3._member0[(_781 + 984u) / 4u], g_MaterialData_3._member0[(_781 + 988u) / 4u], vec2(g_MaterialData_3._member0[(_781 + 992u) / 4u], g_MaterialData_3._member0[(_781 + 996u) / 4u]), g_MaterialData_3._member0[(_781 + 1000u) / 4u], g_MaterialData_3._member0[(_781 + 1004u) / 4u], vec2(g_MaterialData_3._member0[(_781 + 1008u) / 4u], g_MaterialData_3._member0[(_781 + 1012u) / 4u]), vec2(g_MaterialData_3._member0[(_781 + 1016u) / 4u], g_MaterialData_3._member0[(_781 + 1020u) / 4u]), g_MaterialData_3._member0[(_781 + 1024u) / 4u], g_MaterialData_3._member0[(_781 + 1028u) / 4u], vec2(g_MaterialData_3._member0[(_781 + 1032u) / 4u], g_MaterialData_3._member0[(_781 + 1036u) / 4u]), g_MaterialData_3._member0[(_781 + 1040u) / 4u], g_MaterialData_3._member0[(_781 + 1044u) / 4u], vec2(g_MaterialData_3._member0[(_781 + 1048u) / 4u], g_MaterialData_3._member0[(_781 + 1052u) / 4u]), g_MaterialData_5._member0[(_781 + 1056u) / 4u] != 0, g_MaterialData_3._member0[(_781 + 1060u) / 4u], vec2(g_MaterialData_3._member0[(_781 + 1064u) / 4u], g_MaterialData_3._member0[(_781 + 1068u) / 4u]), g_MaterialData_3._member0[(_781 + 1072u) / 4u], g_MaterialData_3._member0[(_781 + 1076u) / 4u], vec2(g_MaterialData_3._member0[(_781 + 1080u) / 4u], g_MaterialData_3._member0[(_781 + 1084u) / 4u]), g_MaterialData_3._member0[(_781 + 1088u) / 4u], g_MaterialData_3._member0[(_781 + 1092u) / 4u], g_MaterialData_3._member0[(_781 + 1096u) / 4u], g_MaterialData_3._member0[(_781 + 1100u) / 4u]);
+	    _RTX_MATERIAL_DATA_ _g_rtx_material_data_ = _2128;
+	    uint _782 = g_instanceBuffer._member0[uint(payload.nInstance)].nMaterialFlags_nInstanceFlags;
+	    bool _770;
+	    vec3 _771;
 	    vec3 _772;
-	    vec2 _773;
-	    float _774;
+	    vec3 _773;
+	    vec3 _774;
 	    float _775;
 	    vec3 _776;
+	    vec2 _777;
+	    float _778;
+	    float _779;
+	    vec3 _780;
 	    SPIRV_CROSS_BRANCH
-	    if (!((int((_778 >> uint(16)) & 65535u) & 4) != 0))
+	    if (!((int((_782 >> uint(16)) & 65535u) & 4) != 0))
 	    {
-	        uvec3 _926;
+	        uvec3 _930;
 	        do
 	        {
 	            if (g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferStrideInBytes.w == 4)
 	            {
-	                uint _2165 = (12u * uint(gl_PrimitiveID)) + uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferBindOffsetBytes.w);
-	                _926 = uvec3(g_Indices_1[nonuniformEXT(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers.w)]._member0[_2165 / 4u], g_Indices_1[nonuniformEXT(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers.w)]._member0[(_2165 + 4u) / 4u], g_Indices_1[nonuniformEXT(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers.w)]._member0[(_2165 + 8u) / 4u]);
+	                uint _2189 = (12u * uint(gl_PrimitiveID)) + uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferBindOffsetBytes.w);
+	                _930 = uvec3(g_Indices_1[nonuniformEXT(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers.w)]._member0[_2189 / 4u], g_Indices_1[nonuniformEXT(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers.w)]._member0[(_2189 + 4u) / 4u], g_Indices_1[nonuniformEXT(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers.w)]._member0[(_2189 + 8u) / 4u]);
 	                break;
 	            }
 	            else
 	            {
-	                uint _2144 = (6u * uint(gl_PrimitiveID)) + uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferBindOffsetBytes.w);
-	                uint _2145 = _2144 & 4294967292u;
-	                uint _58 = _2145 / 4u;
-	                uint _61 = (_2145 + 4u) / 4u;
-	                uint _2149 = (g_Indices_1[nonuniformEXT(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers.w)]._member0[_58] & 4294901760u) >> uint(16);
-	                uint _2150 = g_Indices_1[nonuniformEXT(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers.w)]._member0[_61] & 65535u;
-	                uvec3 _927;
-	                if (_2144 == _2145)
+	                uint _2168 = (6u * uint(gl_PrimitiveID)) + uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferBindOffsetBytes.w);
+	                uint _2169 = _2168 & 4294967292u;
+	                uint _58 = _2169 / 4u;
+	                uint _61 = (_2169 + 4u) / 4u;
+	                uint _2173 = (g_Indices_1[nonuniformEXT(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers.w)]._member0[_58] & 4294901760u) >> uint(16);
+	                uint _2174 = g_Indices_1[nonuniformEXT(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers.w)]._member0[_61] & 65535u;
+	                uvec3 _931;
+	                if (_2168 == _2169)
 	                {
-	                    _927 = uvec3(g_Indices_1[nonuniformEXT(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers.w)]._member0[_58] & 65535u, _2149, _2150);
+	                    _931 = uvec3(g_Indices_1[nonuniformEXT(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers.w)]._member0[_58] & 65535u, _2173, _2174);
 	                }
 	                else
 	                {
-	                    _927 = uvec3(_2149, _2150, (g_Indices_1[nonuniformEXT(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers.w)]._member0[_61] & 4294901760u) >> uint(16));
+	                    _931 = uvec3(_2173, _2174, (g_Indices_1[nonuniformEXT(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers.w)]._member0[_61] & 4294901760u) >> uint(16));
 	                }
-	                _926 = _927;
+	                _930 = _931;
 	                break;
 	            }
 	            break;
 	        } while(false);
 	        uint _74 = uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers.x);
-	        uvec3 _2186 = (uvec3(uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferStrideInBytes.x)) * _926) + uvec3(uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferBindOffsetBytes.x));
-	        vec3 _928[3];
-	        uint _2188 = _2186.x;
-	        _928[0] = vec3(g_Vertices_1[nonuniformEXT(_74)]._member0[_2188 / 4u], g_Vertices_1[nonuniformEXT(_74)]._member0[(_2188 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_74)]._member0[(_2188 + 8u) / 4u]);
-	        uint _2193 = _2186.y;
-	        _928[1] = vec3(g_Vertices_1[nonuniformEXT(_74)]._member0[_2193 / 4u], g_Vertices_1[nonuniformEXT(_74)]._member0[(_2193 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_74)]._member0[(_2193 + 8u) / 4u]);
-	        uint _2198 = _2186.z;
-	        _928[2] = vec3(g_Vertices_1[nonuniformEXT(_74)]._member0[_2198 / 4u], g_Vertices_1[nonuniformEXT(_74)]._member0[(_2198 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_74)]._member0[(_2198 + 8u) / 4u]);
-	        int _929 = 0;
-	        VS_INPUT _935[3];
+	        uvec3 _2210 = (uvec3(uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferStrideInBytes.x)) * _930) + uvec3(uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferBindOffsetBytes.x));
+	        vec3 _932[3];
+	        uint _2212 = _2210.x;
+	        _932[0] = vec3(g_Vertices_1[nonuniformEXT(_74)]._member0[_2212 / 4u], g_Vertices_1[nonuniformEXT(_74)]._member0[(_2212 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_74)]._member0[(_2212 + 8u) / 4u]);
+	        uint _2217 = _2210.y;
+	        _932[1] = vec3(g_Vertices_1[nonuniformEXT(_74)]._member0[_2217 / 4u], g_Vertices_1[nonuniformEXT(_74)]._member0[(_2217 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_74)]._member0[(_2217 + 8u) / 4u]);
+	        uint _2222 = _2210.z;
+	        _932[2] = vec3(g_Vertices_1[nonuniformEXT(_74)]._member0[_2222 / 4u], g_Vertices_1[nonuniformEXT(_74)]._member0[(_2222 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_74)]._member0[(_2222 + 8u) / 4u]);
+	        int _933 = 0;
+	        VS_INPUT _939[3];
 	        for (;;)
 	        {
-	            if (!(_929 < 3))
+	            if (!(_933 < 3))
 	            {
 	                break;
 	            }
-	            _935[_929].vPositionOs = _928[_929];
-	            _929++;
+	            _939[_933].vPositionOs = _932[_933];
+	            _933++;
 	            continue;
 	        }
-	        vec2 _930[3];
-	        _930[0] = vec2(0.0);
-	        _930[1] = vec2(0.0);
-	        _930[2] = vec2(0.0);
+	        vec2 _934[3];
+	        _934[0] = vec2(0.0);
+	        _934[1] = vec2(0.0);
+	        _934[2] = vec2(0.0);
 	        if (g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTexCoordFieldInfo.data[0].y != 0)
 	        {
-	            ivec4 _925 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers;
-	            uint _103 = uint(_925[g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTexCoordFieldInfo.data[0].z]);
-	            uint _2240 = uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTexCoordFieldInfo.data[0].z);
-	            ivec4 _923 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferStrideInBytes;
-	            ivec4 _924 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferBindOffsetBytes;
-	            uvec3 _2256 = (uvec3(uint(_923[_2240])) * _926) + uvec3(uint(_924[_2240]) + uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTexCoordFieldInfo.data[0].x));
+	            ivec4 _929 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers;
+	            uint _103 = uint(_929[g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTexCoordFieldInfo.data[0].z]);
+	            uint _2264 = uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTexCoordFieldInfo.data[0].z);
+	            ivec4 _927 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferStrideInBytes;
+	            ivec4 _928 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferBindOffsetBytes;
+	            uvec3 _2280 = (uvec3(uint(_927[_2264])) * _930) + uvec3(uint(_928[_2264]) + uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTexCoordFieldInfo.data[0].x));
 	            if (g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTexCoordFieldInfo.data[0].y == 16)
 	            {
-	                uint _2370 = _2256.x;
-	                _930[0] = vec2(g_Vertices_1[nonuniformEXT(_103)]._member0[_2370 / 4u], g_Vertices_1[nonuniformEXT(_103)]._member0[(_2370 + 4u) / 4u]);
-	                uint _2373 = _2256.y;
-	                _930[1] = vec2(g_Vertices_1[nonuniformEXT(_103)]._member0[_2373 / 4u], g_Vertices_1[nonuniformEXT(_103)]._member0[(_2373 + 4u) / 4u]);
-	                uint _2376 = _2256.z;
-	                _930[2] = vec2(g_Vertices_1[nonuniformEXT(_103)]._member0[_2376 / 4u], g_Vertices_1[nonuniformEXT(_103)]._member0[(_2376 + 4u) / 4u]);
+	                uint _2394 = _2280.x;
+	                _934[0] = vec2(g_Vertices_1[nonuniformEXT(_103)]._member0[_2394 / 4u], g_Vertices_1[nonuniformEXT(_103)]._member0[(_2394 + 4u) / 4u]);
+	                uint _2397 = _2280.y;
+	                _934[1] = vec2(g_Vertices_1[nonuniformEXT(_103)]._member0[_2397 / 4u], g_Vertices_1[nonuniformEXT(_103)]._member0[(_2397 + 4u) / 4u]);
+	                uint _2400 = _2280.z;
+	                _934[2] = vec2(g_Vertices_1[nonuniformEXT(_103)]._member0[_2400 / 4u], g_Vertices_1[nonuniformEXT(_103)]._member0[(_2400 + 4u) / 4u]);
 	            }
 	            else
 	            {
 	                if (g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTexCoordFieldInfo.data[0].y == 34)
 	                {
-	                    uint _115 = _2256.x / 4u;
-	                    _930[0] = vec2(uint16BitsToFloat16(u16vec2(uvec2(g_Vertices_3[nonuniformEXT(_103)]._member0[_115], g_Vertices_3[nonuniformEXT(_103)]._member0[_115] >> uint(16)) & uvec2(65535u))));
-	                    uint _118 = _2256.y / 4u;
-	                    _930[1] = vec2(uint16BitsToFloat16(u16vec2(uvec2(g_Vertices_3[nonuniformEXT(_103)]._member0[_118], g_Vertices_3[nonuniformEXT(_103)]._member0[_118] >> uint(16)) & uvec2(65535u))));
-	                    uint _121 = _2256.z / 4u;
-	                    _930[2] = vec2(uint16BitsToFloat16(u16vec2(uvec2(g_Vertices_3[nonuniformEXT(_103)]._member0[_121], g_Vertices_3[nonuniformEXT(_103)]._member0[_121] >> uint(16)) & uvec2(65535u))));
+	                    uint _115 = _2280.x / 4u;
+	                    _934[0] = vec2(uint16BitsToFloat16(u16vec2(uvec2(g_Vertices_3[nonuniformEXT(_103)]._member0[_115], g_Vertices_3[nonuniformEXT(_103)]._member0[_115] >> uint(16)) & uvec2(65535u))));
+	                    uint _118 = _2280.y / 4u;
+	                    _934[1] = vec2(uint16BitsToFloat16(u16vec2(uvec2(g_Vertices_3[nonuniformEXT(_103)]._member0[_118], g_Vertices_3[nonuniformEXT(_103)]._member0[_118] >> uint(16)) & uvec2(65535u))));
+	                    uint _121 = _2280.z / 4u;
+	                    _934[2] = vec2(uint16BitsToFloat16(u16vec2(uvec2(g_Vertices_3[nonuniformEXT(_103)]._member0[_121], g_Vertices_3[nonuniformEXT(_103)]._member0[_121] >> uint(16)) & uvec2(65535u))));
 	                }
 	                else
 	                {
 	                    if (g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTexCoordFieldInfo.data[0].y == 37)
 	                    {
-	                        uint _105 = _2256.x / 4u;
-	                        uint _2269 = g_Vertices_3[nonuniformEXT(_103)]._member0[_105] & 65535u;
+	                        uint _105 = _2280.x / 4u;
+	                        uint _2293 = g_Vertices_3[nonuniformEXT(_103)]._member0[_105] & 65535u;
+	                        int _926;
+	                        if (_2293 > 32767u)
+	                        {
+	                            _926 = int(4294901760u | _2293);
+	                        }
+	                        else
+	                        {
+	                            _926 = int(_2293);
+	                        }
+	                        uint _2306 = (g_Vertices_3[nonuniformEXT(_103)]._member0[_105] & 4294901760u) >> uint(16);
+	                        int _925;
+	                        if (_2306 > 32767u)
+	                        {
+	                            _925 = int(4294901760u | _2306);
+	                        }
+	                        else
+	                        {
+	                            _925 = int(_2306);
+	                        }
+	                        _934[0] = vec2(max(float(_926) * 3.0518509447574615478515625e-05, -1.0), max(float(_925) * 3.0518509447574615478515625e-05, -1.0));
+	                        uint _108 = _2280.y / 4u;
+	                        uint _2320 = g_Vertices_3[nonuniformEXT(_103)]._member0[_108] & 65535u;
+	                        int _924;
+	                        if (_2320 > 32767u)
+	                        {
+	                            _924 = int(4294901760u | _2320);
+	                        }
+	                        else
+	                        {
+	                            _924 = int(_2320);
+	                        }
+	                        uint _2333 = (g_Vertices_3[nonuniformEXT(_103)]._member0[_108] & 4294901760u) >> uint(16);
+	                        int _923;
+	                        if (_2333 > 32767u)
+	                        {
+	                            _923 = int(4294901760u | _2333);
+	                        }
+	                        else
+	                        {
+	                            _923 = int(_2333);
+	                        }
+	                        _934[1] = vec2(max(float(_924) * 3.0518509447574615478515625e-05, -1.0), max(float(_923) * 3.0518509447574615478515625e-05, -1.0));
+	                        uint _111 = _2280.z / 4u;
+	                        uint _2347 = g_Vertices_3[nonuniformEXT(_103)]._member0[_111] & 65535u;
 	                        int _922;
-	                        if (_2269 > 32767u)
+	                        if (_2347 > 32767u)
 	                        {
-	                            _922 = int(4294901760u | _2269);
+	                            _922 = int(4294901760u | _2347);
 	                        }
 	                        else
 	                        {
-	                            _922 = int(_2269);
+	                            _922 = int(_2347);
 	                        }
-	                        uint _2282 = (g_Vertices_3[nonuniformEXT(_103)]._member0[_105] & 4294901760u) >> uint(16);
+	                        uint _2360 = (g_Vertices_3[nonuniformEXT(_103)]._member0[_111] & 4294901760u) >> uint(16);
 	                        int _921;
-	                        if (_2282 > 32767u)
+	                        if (_2360 > 32767u)
 	                        {
-	                            _921 = int(4294901760u | _2282);
+	                            _921 = int(4294901760u | _2360);
 	                        }
 	                        else
 	                        {
-	                            _921 = int(_2282);
+	                            _921 = int(_2360);
 	                        }
-	                        _930[0] = vec2(max(float(_922) * 3.0518509447574615478515625e-05, -1.0), max(float(_921) * 3.0518509447574615478515625e-05, -1.0));
-	                        uint _108 = _2256.y / 4u;
-	                        uint _2296 = g_Vertices_3[nonuniformEXT(_103)]._member0[_108] & 65535u;
-	                        int _920;
-	                        if (_2296 > 32767u)
-	                        {
-	                            _920 = int(4294901760u | _2296);
-	                        }
-	                        else
-	                        {
-	                            _920 = int(_2296);
-	                        }
-	                        uint _2309 = (g_Vertices_3[nonuniformEXT(_103)]._member0[_108] & 4294901760u) >> uint(16);
-	                        int _919;
-	                        if (_2309 > 32767u)
-	                        {
-	                            _919 = int(4294901760u | _2309);
-	                        }
-	                        else
-	                        {
-	                            _919 = int(_2309);
-	                        }
-	                        _930[1] = vec2(max(float(_920) * 3.0518509447574615478515625e-05, -1.0), max(float(_919) * 3.0518509447574615478515625e-05, -1.0));
-	                        uint _111 = _2256.z / 4u;
-	                        uint _2323 = g_Vertices_3[nonuniformEXT(_103)]._member0[_111] & 65535u;
-	                        int _918;
-	                        if (_2323 > 32767u)
-	                        {
-	                            _918 = int(4294901760u | _2323);
-	                        }
-	                        else
-	                        {
-	                            _918 = int(_2323);
-	                        }
-	                        uint _2336 = (g_Vertices_3[nonuniformEXT(_103)]._member0[_111] & 4294901760u) >> uint(16);
-	                        int _917;
-	                        if (_2336 > 32767u)
-	                        {
-	                            _917 = int(4294901760u | _2336);
-	                        }
-	                        else
-	                        {
-	                            _917 = int(_2336);
-	                        }
-	                        _930[2] = vec2(max(float(_918) * 3.0518509447574615478515625e-05, -1.0), max(float(_917) * 3.0518509447574615478515625e-05, -1.0));
+	                        _934[2] = vec2(max(float(_922) * 3.0518509447574615478515625e-05, -1.0), max(float(_921) * 3.0518509447574615478515625e-05, -1.0));
 	                    }
 	                }
 	            }
 	        }
-	        _929 = 0;
+	        _933 = 0;
 	        for (;;)
 	        {
-	            if (!(_929 < 3))
+	            if (!(_933 < 3))
 	            {
 	                break;
 	            }
-	            _935[_929].vTexCoord = _930[_929];
-	            _929++;
+	            _939[_933].vTexCoord = _934[_933];
+	            _933++;
 	            continue;
 	        }
-	        vec3 _931[3];
-	        vec4 _932[3];
+	        vec3 _935[3];
+	        vec4 _936[3];
 	        do
 	        {
 	            if (g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vNormalFieldInfo.y != 0)
 	            {
-	                ivec4 _903 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers;
-	                uint _143 = uint(_903[g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vNormalFieldInfo.z]);
-	                uint _2420 = uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vNormalFieldInfo.z);
-	                ivec4 _901 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferStrideInBytes;
-	                ivec4 _902 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferBindOffsetBytes;
-	                uvec3 _2436 = (uvec3(uint(_901[_2420])) * _926) + uvec3(uint(_902[_2420]) + uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vNormalFieldInfo.x));
+	                ivec4 _907 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers;
+	                uint _143 = uint(_907[g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vNormalFieldInfo.z]);
+	                uint _2444 = uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vNormalFieldInfo.z);
+	                ivec4 _905 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferStrideInBytes;
+	                ivec4 _906 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferBindOffsetBytes;
+	                uvec3 _2460 = (uvec3(uint(_905[_2444])) * _930) + uvec3(uint(_906[_2444]) + uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vNormalFieldInfo.x));
 	                if (g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vNormalFieldInfo.y == 6)
 	                {
-	                    uint _2937 = _2436.x;
-	                    _931[0] = vec3(g_Vertices_1[nonuniformEXT(_143)]._member0[_2937 / 4u], g_Vertices_1[nonuniformEXT(_143)]._member0[(_2937 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_143)]._member0[(_2937 + 8u) / 4u]);
-	                    uint _2942 = _2436.y;
-	                    _931[1] = vec3(g_Vertices_1[nonuniformEXT(_143)]._member0[_2942 / 4u], g_Vertices_1[nonuniformEXT(_143)]._member0[(_2942 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_143)]._member0[(_2942 + 8u) / 4u]);
-	                    uint _2947 = _2436.z;
-	                    _931[2] = vec3(g_Vertices_1[nonuniformEXT(_143)]._member0[_2947 / 4u], g_Vertices_1[nonuniformEXT(_143)]._member0[(_2947 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_143)]._member0[(_2947 + 8u) / 4u]);
+	                    uint _2961 = _2460.x;
+	                    _935[0] = vec3(g_Vertices_1[nonuniformEXT(_143)]._member0[_2961 / 4u], g_Vertices_1[nonuniformEXT(_143)]._member0[(_2961 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_143)]._member0[(_2961 + 8u) / 4u]);
+	                    uint _2966 = _2460.y;
+	                    _935[1] = vec3(g_Vertices_1[nonuniformEXT(_143)]._member0[_2966 / 4u], g_Vertices_1[nonuniformEXT(_143)]._member0[(_2966 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_143)]._member0[(_2966 + 8u) / 4u]);
+	                    uint _2971 = _2460.z;
+	                    _935[2] = vec3(g_Vertices_1[nonuniformEXT(_143)]._member0[_2971 / 4u], g_Vertices_1[nonuniformEXT(_143)]._member0[(_2971 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_143)]._member0[(_2971 + 8u) / 4u]);
 	                }
 	                else
 	                {
 	                    if (g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vNormalFieldInfo.y == 17)
 	                    {
-	                        uint _2691 = _2436.x;
-	                        uvec2 _2693 = uvec2(g_Vertices_3[nonuniformEXT(_143)]._member0[_2691 / 4u], g_Vertices_3[nonuniformEXT(_143)]._member0[(_2691 + 4u) / 4u]);
-	                        uint _2694 = _2436.y;
-	                        uvec2 _761 = uvec2(g_Vertices_3[nonuniformEXT(_143)]._member0[_2694 / 4u], g_Vertices_3[nonuniformEXT(_143)]._member0[(_2694 + 4u) / 4u]);
-	                        uint _2697 = _2436.z;
-	                        uvec2 _760 = uvec2(g_Vertices_3[nonuniformEXT(_143)]._member0[_2697 / 4u], g_Vertices_3[nonuniformEXT(_143)]._member0[(_2697 + 4u) / 4u]);
-	                        uint _2703 = _2693.x;
-	                        uint _2711 = _2693.y;
-	                        vec2 _2721 = ((vec2(float(_2703 & 65535u), float((_2703 >> 16u) & 65535u)) * vec2(1.525902189314365386962890625e-05)) * 2.0) - vec2(1.0);
-	                        float _2722 = _2721.x;
-	                        float _2727 = (1.0 - abs(_2722)) - abs(_2721.y);
-	                        vec3 _2728 = vec3(_2722, _2721.y, _2727);
-	                        float _2730 = saturate(-_2727);
-	                        vec2 _2736 = _2721 + mix(vec2(_2730), vec2(-_2730), greaterThanEqual(_2721, vec2(0.0)));
-	                        _2728.x = _2736.x;
-	                        _2728.y = _2736.y;
-	                        vec3 _905 = normalize(_2728);
-	                        vec2 _2743 = ((vec2(float((_2711 >> uint(1)) & 32767u), float((_2711 >> 16u) & 32767u)) * vec2(3.0518509447574615478515625e-05)) * 2.0) - vec2(1.0);
-	                        float _2744 = _2743.x;
-	                        float _2749 = (1.0 - abs(_2744)) - abs(_2743.y);
-	                        vec3 _2750 = vec3(_2744, _2743.y, _2749);
-	                        float _2752 = saturate(-_2749);
-	                        vec2 _2758 = _2743 + mix(vec2(_2752), vec2(-_2752), greaterThanEqual(_2743, vec2(0.0)));
-	                        _2750.x = _2758.x;
-	                        _2750.y = _2758.y;
-	                        vec3 _904 = normalize(_2750);
-	                        float _891;
-	                        if ((_2711 & 1u) != 0u)
-	                        {
-	                            _891 = 1.0;
-	                        }
-	                        else
-	                        {
-	                            _891 = -1.0;
-	                        }
-	                        _931[0] = _905;
-	                        _932[0].w = _891;
-	                        _932[0].x = _904.x;
-	                        _932[0].y = _904.y;
-	                        _932[0].z = _904.z;
-	                        vec2 _2800 = ((vec2(float(_761.x & 65535u), float((_761.x >> 16u) & 65535u)) * vec2(1.525902189314365386962890625e-05)) * 2.0) - vec2(1.0);
-	                        float _2801 = _2800.x;
-	                        float _2806 = (1.0 - abs(_2801)) - abs(_2800.y);
-	                        vec3 _2807 = vec3(_2801, _2800.y, _2806);
-	                        float _2809 = saturate(-_2806);
-	                        vec2 _2815 = _2800 + mix(vec2(_2809), vec2(-_2809), greaterThanEqual(_2800, vec2(0.0)));
-	                        _2807.x = _2815.x;
-	                        _2807.y = _2815.y;
-	                        vec3 _907 = normalize(_2807);
-	                        vec2 _2822 = ((vec2(float((_761.y >> uint(1)) & 32767u), float((_761.y >> 16u) & 32767u)) * vec2(3.0518509447574615478515625e-05)) * 2.0) - vec2(1.0);
-	                        float _2823 = _2822.x;
-	                        float _2828 = (1.0 - abs(_2823)) - abs(_2822.y);
-	                        vec3 _2829 = vec3(_2823, _2822.y, _2828);
-	                        float _2831 = saturate(-_2828);
-	                        vec2 _2837 = _2822 + mix(vec2(_2831), vec2(-_2831), greaterThanEqual(_2822, vec2(0.0)));
-	                        _2829.x = _2837.x;
-	                        _2829.y = _2837.y;
-	                        vec3 _906 = normalize(_2829);
-	                        float _890;
-	                        if ((_761.y & 1u) != 0u)
-	                        {
-	                            _890 = 1.0;
-	                        }
-	                        else
-	                        {
-	                            _890 = -1.0;
-	                        }
-	                        _931[1] = _907;
-	                        _932[1].w = _890;
-	                        _932[1].x = _906.x;
-	                        _932[1].y = _906.y;
-	                        _932[1].z = _906.z;
-	                        vec2 _2879 = ((vec2(float(_760.x & 65535u), float((_760.x >> 16u) & 65535u)) * vec2(1.525902189314365386962890625e-05)) * 2.0) - vec2(1.0);
-	                        float _2880 = _2879.x;
-	                        float _2885 = (1.0 - abs(_2880)) - abs(_2879.y);
-	                        vec3 _2886 = vec3(_2880, _2879.y, _2885);
-	                        float _2888 = saturate(-_2885);
-	                        vec2 _2894 = _2879 + mix(vec2(_2888), vec2(-_2888), greaterThanEqual(_2879, vec2(0.0)));
-	                        _2886.x = _2894.x;
-	                        _2886.y = _2894.y;
-	                        vec3 _909 = normalize(_2886);
-	                        vec2 _2901 = ((vec2(float((_760.y >> uint(1)) & 32767u), float((_760.y >> 16u) & 32767u)) * vec2(3.0518509447574615478515625e-05)) * 2.0) - vec2(1.0);
-	                        float _2902 = _2901.x;
-	                        float _2907 = (1.0 - abs(_2902)) - abs(_2901.y);
-	                        vec3 _2908 = vec3(_2902, _2901.y, _2907);
-	                        float _2910 = saturate(-_2907);
-	                        vec2 _2916 = _2901 + mix(vec2(_2910), vec2(-_2910), greaterThanEqual(_2901, vec2(0.0)));
-	                        _2908.x = _2916.x;
-	                        _2908.y = _2916.y;
-	                        vec3 _908 = normalize(_2908);
-	                        float _889;
-	                        if ((_760.y & 1u) != 0u)
-	                        {
-	                            _889 = 1.0;
-	                        }
-	                        else
-	                        {
-	                            _889 = -1.0;
-	                        }
-	                        _931[2] = _909;
-	                        _932[2].w = _889;
-	                        _932[2].x = _908.x;
-	                        _932[2].y = _908.y;
-	                        _932[2].z = _908.z;
-	                        break;
-	                    }
-	                    else
-	                    {
-	                        uint _145 = _2436.x / 4u;
-	                        vec4 _911 = _932[0];
-	                        float _2458 = (float((g_Vertices_3[nonuniformEXT(_143)]._member0[_145] >> 12u) & 1023u) * 0.00195503421127796173095703125) - 1.0;
-	                        float _2461 = (float((g_Vertices_3[nonuniformEXT(_143)]._member0[_145] >> 22u) & 1023u) * 0.00195503421127796173095703125) - 1.0;
-	                        float _2465 = (1.0 - abs(_2458)) - abs(_2461);
-	                        vec3 _2466 = vec3(_2458, _2461, _2465);
-	                        float _2468 = saturate(-_2465);
-	                        vec2 _2469 = vec2(_2458, _2461);
-	                        vec2 _2475 = _2469 + mix(vec2(_2468), vec2(-_2468), greaterThanEqual(_2469, vec2(0.0)));
-	                        _2466.x = _2475.x;
-	                        _2466.y = _2475.y;
-	                        vec3 _2480 = normalize(_2466);
-	                        vec3 _910 = _2480;
-	                        float _2481 = _2480.z;
-	                        float _898;
-	                        if (_2481 >= 0.0)
-	                        {
-	                            _898 = 1.0;
-	                        }
-	                        else
-	                        {
-	                            _898 = -1.0;
-	                        }
-	                        float _2488 = (-1.0) / (_898 + _2481);
-	                        float _2489 = _2480.x;
-	                        vec3 _899;
-	                        vec3 _2497 = _899;
-	                        _2497.x = 1.0 + (((_898 * _2489) * _2489) * _2488);
-	                        _2497.y = _898 * ((_2489 * _2480.y) * _2488);
-	                        _2497.z = (-_898) * _2489;
-	                        _899 = _2497;
-	                        float _2505 = float((g_Vertices_3[nonuniformEXT(_143)]._member0[_145] >> uint(1)) & 2047u) * 0.003069460391998291015625;
-	                        vec3 _2511 = (_2497 * cos(_2505)) + (cross(_2480, _2497) * sin(_2505));
-	                        vec4 _2513 = _911;
-	                        _2513.x = _2511.x;
-	                        _2513.y = _2511.y;
-	                        _2513.z = _2511.z;
-	                        _911 = _2513;
-	                        float _900;
-	                        if ((g_Vertices_3[nonuniformEXT(_143)]._member0[_145] & 1u) == 0u)
-	                        {
-	                            _900 = -1.0;
-	                        }
-	                        else
-	                        {
-	                            _900 = 1.0;
-	                        }
-	                        vec4 _2524 = _911;
-	                        _2524.w = _900;
-	                        _911 = _2524;
-	                        _931[0] = _910;
-	                        _932[0] = _2524;
-	                        uint _148 = _2436.y / 4u;
-	                        vec4 _913 = _932[1];
-	                        float _2540 = (float((g_Vertices_3[nonuniformEXT(_143)]._member0[_148] >> 12u) & 1023u) * 0.00195503421127796173095703125) - 1.0;
-	                        float _2543 = (float((g_Vertices_3[nonuniformEXT(_143)]._member0[_148] >> 22u) & 1023u) * 0.00195503421127796173095703125) - 1.0;
-	                        float _2547 = (1.0 - abs(_2540)) - abs(_2543);
-	                        vec3 _2548 = vec3(_2540, _2543, _2547);
-	                        float _2550 = saturate(-_2547);
-	                        vec2 _2551 = vec2(_2540, _2543);
-	                        vec2 _2557 = _2551 + mix(vec2(_2550), vec2(-_2550), greaterThanEqual(_2551, vec2(0.0)));
-	                        _2548.x = _2557.x;
-	                        _2548.y = _2557.y;
-	                        vec3 _2562 = normalize(_2548);
-	                        vec3 _912 = _2562;
-	                        float _2563 = _2562.z;
+	                        uint _2715 = _2460.x;
+	                        uvec2 _2717 = uvec2(g_Vertices_3[nonuniformEXT(_143)]._member0[_2715 / 4u], g_Vertices_3[nonuniformEXT(_143)]._member0[(_2715 + 4u) / 4u]);
+	                        uint _2718 = _2460.y;
+	                        uvec2 _765 = uvec2(g_Vertices_3[nonuniformEXT(_143)]._member0[_2718 / 4u], g_Vertices_3[nonuniformEXT(_143)]._member0[(_2718 + 4u) / 4u]);
+	                        uint _2721 = _2460.z;
+	                        uvec2 _764 = uvec2(g_Vertices_3[nonuniformEXT(_143)]._member0[_2721 / 4u], g_Vertices_3[nonuniformEXT(_143)]._member0[(_2721 + 4u) / 4u]);
+	                        uint _2727 = _2717.x;
+	                        uint _2735 = _2717.y;
+	                        vec2 _2745 = ((vec2(float(_2727 & 65535u), float((_2727 >> 16u) & 65535u)) * vec2(1.525902189314365386962890625e-05)) * 2.0) - vec2(1.0);
+	                        float _2746 = _2745.x;
+	                        float _2751 = (1.0 - abs(_2746)) - abs(_2745.y);
+	                        vec3 _2752 = vec3(_2746, _2745.y, _2751);
+	                        float _2754 = saturate(-_2751);
+	                        vec2 _2760 = _2745 + mix(vec2(_2754), vec2(-_2754), greaterThanEqual(_2745, vec2(0.0)));
+	                        _2752.x = _2760.x;
+	                        _2752.y = _2760.y;
+	                        vec3 _909 = normalize(_2752);
+	                        vec2 _2767 = ((vec2(float((_2735 >> uint(1)) & 32767u), float((_2735 >> 16u) & 32767u)) * vec2(3.0518509447574615478515625e-05)) * 2.0) - vec2(1.0);
+	                        float _2768 = _2767.x;
+	                        float _2773 = (1.0 - abs(_2768)) - abs(_2767.y);
+	                        vec3 _2774 = vec3(_2768, _2767.y, _2773);
+	                        float _2776 = saturate(-_2773);
+	                        vec2 _2782 = _2767 + mix(vec2(_2776), vec2(-_2776), greaterThanEqual(_2767, vec2(0.0)));
+	                        _2774.x = _2782.x;
+	                        _2774.y = _2782.y;
+	                        vec3 _908 = normalize(_2774);
 	                        float _895;
-	                        if (_2563 >= 0.0)
+	                        if ((_2735 & 1u) != 0u)
 	                        {
 	                            _895 = 1.0;
 	                        }
@@ -2169,87 +2069,235 @@ RTX
 	                        {
 	                            _895 = -1.0;
 	                        }
-	                        float _2570 = (-1.0) / (_895 + _2563);
-	                        float _2571 = _2562.x;
-	                        vec3 _896;
-	                        vec3 _2579 = _896;
-	                        _2579.x = 1.0 + (((_895 * _2571) * _2571) * _2570);
-	                        _2579.y = _895 * ((_2571 * _2562.y) * _2570);
-	                        _2579.z = (-_895) * _2571;
-	                        _896 = _2579;
-	                        float _2587 = float((g_Vertices_3[nonuniformEXT(_143)]._member0[_148] >> uint(1)) & 2047u) * 0.003069460391998291015625;
-	                        vec3 _2593 = (_2579 * cos(_2587)) + (cross(_2562, _2579) * sin(_2587));
-	                        vec4 _2595 = _913;
-	                        _2595.x = _2593.x;
-	                        _2595.y = _2593.y;
-	                        _2595.z = _2593.z;
-	                        _913 = _2595;
-	                        float _897;
-	                        if ((g_Vertices_3[nonuniformEXT(_143)]._member0[_148] & 1u) == 0u)
-	                        {
-	                            _897 = -1.0;
-	                        }
-	                        else
-	                        {
-	                            _897 = 1.0;
-	                        }
-	                        vec4 _2606 = _913;
-	                        _2606.w = _897;
-	                        _913 = _2606;
-	                        _931[1] = _912;
-	                        _932[1] = _2606;
-	                        uint _151 = _2436.z / 4u;
-	                        vec4 _915 = _932[2];
-	                        float _2622 = (float((g_Vertices_3[nonuniformEXT(_143)]._member0[_151] >> 12u) & 1023u) * 0.00195503421127796173095703125) - 1.0;
-	                        float _2625 = (float((g_Vertices_3[nonuniformEXT(_143)]._member0[_151] >> 22u) & 1023u) * 0.00195503421127796173095703125) - 1.0;
-	                        float _2629 = (1.0 - abs(_2622)) - abs(_2625);
-	                        vec3 _2630 = vec3(_2622, _2625, _2629);
-	                        float _2632 = saturate(-_2629);
-	                        vec2 _2633 = vec2(_2622, _2625);
-	                        vec2 _2639 = _2633 + mix(vec2(_2632), vec2(-_2632), greaterThanEqual(_2633, vec2(0.0)));
-	                        _2630.x = _2639.x;
-	                        _2630.y = _2639.y;
-	                        vec3 _2644 = normalize(_2630);
-	                        vec3 _914 = _2644;
-	                        float _2645 = _2644.z;
-	                        float _892;
-	                        if (_2645 >= 0.0)
-	                        {
-	                            _892 = 1.0;
-	                        }
-	                        else
-	                        {
-	                            _892 = -1.0;
-	                        }
-	                        float _2652 = (-1.0) / (_892 + _2645);
-	                        float _2653 = _2644.x;
-	                        vec3 _893;
-	                        vec3 _2661 = _893;
-	                        _2661.x = 1.0 + (((_892 * _2653) * _2653) * _2652);
-	                        _2661.y = _892 * ((_2653 * _2644.y) * _2652);
-	                        _2661.z = (-_892) * _2653;
-	                        _893 = _2661;
-	                        float _2669 = float((g_Vertices_3[nonuniformEXT(_143)]._member0[_151] >> uint(1)) & 2047u) * 0.003069460391998291015625;
-	                        vec3 _2675 = (_2661 * cos(_2669)) + (cross(_2644, _2661) * sin(_2669));
-	                        vec4 _2677 = _915;
-	                        _2677.x = _2675.x;
-	                        _2677.y = _2675.y;
-	                        _2677.z = _2675.z;
-	                        _915 = _2677;
+	                        _935[0] = _909;
+	                        _936[0].w = _895;
+	                        _936[0].x = _908.x;
+	                        _936[0].y = _908.y;
+	                        _936[0].z = _908.z;
+	                        vec2 _2824 = ((vec2(float(_765.x & 65535u), float((_765.x >> 16u) & 65535u)) * vec2(1.525902189314365386962890625e-05)) * 2.0) - vec2(1.0);
+	                        float _2825 = _2824.x;
+	                        float _2830 = (1.0 - abs(_2825)) - abs(_2824.y);
+	                        vec3 _2831 = vec3(_2825, _2824.y, _2830);
+	                        float _2833 = saturate(-_2830);
+	                        vec2 _2839 = _2824 + mix(vec2(_2833), vec2(-_2833), greaterThanEqual(_2824, vec2(0.0)));
+	                        _2831.x = _2839.x;
+	                        _2831.y = _2839.y;
+	                        vec3 _911 = normalize(_2831);
+	                        vec2 _2846 = ((vec2(float((_765.y >> uint(1)) & 32767u), float((_765.y >> 16u) & 32767u)) * vec2(3.0518509447574615478515625e-05)) * 2.0) - vec2(1.0);
+	                        float _2847 = _2846.x;
+	                        float _2852 = (1.0 - abs(_2847)) - abs(_2846.y);
+	                        vec3 _2853 = vec3(_2847, _2846.y, _2852);
+	                        float _2855 = saturate(-_2852);
+	                        vec2 _2861 = _2846 + mix(vec2(_2855), vec2(-_2855), greaterThanEqual(_2846, vec2(0.0)));
+	                        _2853.x = _2861.x;
+	                        _2853.y = _2861.y;
+	                        vec3 _910 = normalize(_2853);
 	                        float _894;
-	                        if ((g_Vertices_3[nonuniformEXT(_143)]._member0[_151] & 1u) == 0u)
-	                        {
-	                            _894 = -1.0;
-	                        }
-	                        else
+	                        if ((_765.y & 1u) != 0u)
 	                        {
 	                            _894 = 1.0;
 	                        }
-	                        vec4 _2688 = _915;
-	                        _2688.w = _894;
-	                        _915 = _2688;
-	                        _931[2] = _914;
-	                        _932[2] = _2688;
+	                        else
+	                        {
+	                            _894 = -1.0;
+	                        }
+	                        _935[1] = _911;
+	                        _936[1].w = _894;
+	                        _936[1].x = _910.x;
+	                        _936[1].y = _910.y;
+	                        _936[1].z = _910.z;
+	                        vec2 _2903 = ((vec2(float(_764.x & 65535u), float((_764.x >> 16u) & 65535u)) * vec2(1.525902189314365386962890625e-05)) * 2.0) - vec2(1.0);
+	                        float _2904 = _2903.x;
+	                        float _2909 = (1.0 - abs(_2904)) - abs(_2903.y);
+	                        vec3 _2910 = vec3(_2904, _2903.y, _2909);
+	                        float _2912 = saturate(-_2909);
+	                        vec2 _2918 = _2903 + mix(vec2(_2912), vec2(-_2912), greaterThanEqual(_2903, vec2(0.0)));
+	                        _2910.x = _2918.x;
+	                        _2910.y = _2918.y;
+	                        vec3 _913 = normalize(_2910);
+	                        vec2 _2925 = ((vec2(float((_764.y >> uint(1)) & 32767u), float((_764.y >> 16u) & 32767u)) * vec2(3.0518509447574615478515625e-05)) * 2.0) - vec2(1.0);
+	                        float _2926 = _2925.x;
+	                        float _2931 = (1.0 - abs(_2926)) - abs(_2925.y);
+	                        vec3 _2932 = vec3(_2926, _2925.y, _2931);
+	                        float _2934 = saturate(-_2931);
+	                        vec2 _2940 = _2925 + mix(vec2(_2934), vec2(-_2934), greaterThanEqual(_2925, vec2(0.0)));
+	                        _2932.x = _2940.x;
+	                        _2932.y = _2940.y;
+	                        vec3 _912 = normalize(_2932);
+	                        float _893;
+	                        if ((_764.y & 1u) != 0u)
+	                        {
+	                            _893 = 1.0;
+	                        }
+	                        else
+	                        {
+	                            _893 = -1.0;
+	                        }
+	                        _935[2] = _913;
+	                        _936[2].w = _893;
+	                        _936[2].x = _912.x;
+	                        _936[2].y = _912.y;
+	                        _936[2].z = _912.z;
+	                        break;
+	                    }
+	                    else
+	                    {
+	                        uint _145 = _2460.x / 4u;
+	                        vec4 _915 = _936[0];
+	                        float _2482 = (float((g_Vertices_3[nonuniformEXT(_143)]._member0[_145] >> 12u) & 1023u) * 0.00195503421127796173095703125) - 1.0;
+	                        float _2485 = (float((g_Vertices_3[nonuniformEXT(_143)]._member0[_145] >> 22u) & 1023u) * 0.00195503421127796173095703125) - 1.0;
+	                        float _2489 = (1.0 - abs(_2482)) - abs(_2485);
+	                        vec3 _2490 = vec3(_2482, _2485, _2489);
+	                        float _2492 = saturate(-_2489);
+	                        vec2 _2493 = vec2(_2482, _2485);
+	                        vec2 _2499 = _2493 + mix(vec2(_2492), vec2(-_2492), greaterThanEqual(_2493, vec2(0.0)));
+	                        _2490.x = _2499.x;
+	                        _2490.y = _2499.y;
+	                        vec3 _2504 = normalize(_2490);
+	                        vec3 _914 = _2504;
+	                        float _2505 = _2504.z;
+	                        float _902;
+	                        if (_2505 >= 0.0)
+	                        {
+	                            _902 = 1.0;
+	                        }
+	                        else
+	                        {
+	                            _902 = -1.0;
+	                        }
+	                        float _2512 = (-1.0) / (_902 + _2505);
+	                        float _2513 = _2504.x;
+	                        vec3 _903;
+	                        vec3 _2521 = _903;
+	                        _2521.x = 1.0 + (((_902 * _2513) * _2513) * _2512);
+	                        _2521.y = _902 * ((_2513 * _2504.y) * _2512);
+	                        _2521.z = (-_902) * _2513;
+	                        _903 = _2521;
+	                        float _2529 = float((g_Vertices_3[nonuniformEXT(_143)]._member0[_145] >> uint(1)) & 2047u) * 0.003069460391998291015625;
+	                        vec3 _2535 = (_2521 * cos(_2529)) + (cross(_2504, _2521) * sin(_2529));
+	                        vec4 _2537 = _915;
+	                        _2537.x = _2535.x;
+	                        _2537.y = _2535.y;
+	                        _2537.z = _2535.z;
+	                        _915 = _2537;
+	                        float _904;
+	                        if ((g_Vertices_3[nonuniformEXT(_143)]._member0[_145] & 1u) == 0u)
+	                        {
+	                            _904 = -1.0;
+	                        }
+	                        else
+	                        {
+	                            _904 = 1.0;
+	                        }
+	                        vec4 _2548 = _915;
+	                        _2548.w = _904;
+	                        _915 = _2548;
+	                        _935[0] = _914;
+	                        _936[0] = _2548;
+	                        uint _148 = _2460.y / 4u;
+	                        vec4 _917 = _936[1];
+	                        float _2564 = (float((g_Vertices_3[nonuniformEXT(_143)]._member0[_148] >> 12u) & 1023u) * 0.00195503421127796173095703125) - 1.0;
+	                        float _2567 = (float((g_Vertices_3[nonuniformEXT(_143)]._member0[_148] >> 22u) & 1023u) * 0.00195503421127796173095703125) - 1.0;
+	                        float _2571 = (1.0 - abs(_2564)) - abs(_2567);
+	                        vec3 _2572 = vec3(_2564, _2567, _2571);
+	                        float _2574 = saturate(-_2571);
+	                        vec2 _2575 = vec2(_2564, _2567);
+	                        vec2 _2581 = _2575 + mix(vec2(_2574), vec2(-_2574), greaterThanEqual(_2575, vec2(0.0)));
+	                        _2572.x = _2581.x;
+	                        _2572.y = _2581.y;
+	                        vec3 _2586 = normalize(_2572);
+	                        vec3 _916 = _2586;
+	                        float _2587 = _2586.z;
+	                        float _899;
+	                        if (_2587 >= 0.0)
+	                        {
+	                            _899 = 1.0;
+	                        }
+	                        else
+	                        {
+	                            _899 = -1.0;
+	                        }
+	                        float _2594 = (-1.0) / (_899 + _2587);
+	                        float _2595 = _2586.x;
+	                        vec3 _900;
+	                        vec3 _2603 = _900;
+	                        _2603.x = 1.0 + (((_899 * _2595) * _2595) * _2594);
+	                        _2603.y = _899 * ((_2595 * _2586.y) * _2594);
+	                        _2603.z = (-_899) * _2595;
+	                        _900 = _2603;
+	                        float _2611 = float((g_Vertices_3[nonuniformEXT(_143)]._member0[_148] >> uint(1)) & 2047u) * 0.003069460391998291015625;
+	                        vec3 _2617 = (_2603 * cos(_2611)) + (cross(_2586, _2603) * sin(_2611));
+	                        vec4 _2619 = _917;
+	                        _2619.x = _2617.x;
+	                        _2619.y = _2617.y;
+	                        _2619.z = _2617.z;
+	                        _917 = _2619;
+	                        float _901;
+	                        if ((g_Vertices_3[nonuniformEXT(_143)]._member0[_148] & 1u) == 0u)
+	                        {
+	                            _901 = -1.0;
+	                        }
+	                        else
+	                        {
+	                            _901 = 1.0;
+	                        }
+	                        vec4 _2630 = _917;
+	                        _2630.w = _901;
+	                        _917 = _2630;
+	                        _935[1] = _916;
+	                        _936[1] = _2630;
+	                        uint _151 = _2460.z / 4u;
+	                        vec4 _919 = _936[2];
+	                        float _2646 = (float((g_Vertices_3[nonuniformEXT(_143)]._member0[_151] >> 12u) & 1023u) * 0.00195503421127796173095703125) - 1.0;
+	                        float _2649 = (float((g_Vertices_3[nonuniformEXT(_143)]._member0[_151] >> 22u) & 1023u) * 0.00195503421127796173095703125) - 1.0;
+	                        float _2653 = (1.0 - abs(_2646)) - abs(_2649);
+	                        vec3 _2654 = vec3(_2646, _2649, _2653);
+	                        float _2656 = saturate(-_2653);
+	                        vec2 _2657 = vec2(_2646, _2649);
+	                        vec2 _2663 = _2657 + mix(vec2(_2656), vec2(-_2656), greaterThanEqual(_2657, vec2(0.0)));
+	                        _2654.x = _2663.x;
+	                        _2654.y = _2663.y;
+	                        vec3 _2668 = normalize(_2654);
+	                        vec3 _918 = _2668;
+	                        float _2669 = _2668.z;
+	                        float _896;
+	                        if (_2669 >= 0.0)
+	                        {
+	                            _896 = 1.0;
+	                        }
+	                        else
+	                        {
+	                            _896 = -1.0;
+	                        }
+	                        float _2676 = (-1.0) / (_896 + _2669);
+	                        float _2677 = _2668.x;
+	                        vec3 _897;
+	                        vec3 _2685 = _897;
+	                        _2685.x = 1.0 + (((_896 * _2677) * _2677) * _2676);
+	                        _2685.y = _896 * ((_2677 * _2668.y) * _2676);
+	                        _2685.z = (-_896) * _2677;
+	                        _897 = _2685;
+	                        float _2693 = float((g_Vertices_3[nonuniformEXT(_143)]._member0[_151] >> uint(1)) & 2047u) * 0.003069460391998291015625;
+	                        vec3 _2699 = (_2685 * cos(_2693)) + (cross(_2668, _2685) * sin(_2693));
+	                        vec4 _2701 = _919;
+	                        _2701.x = _2699.x;
+	                        _2701.y = _2699.y;
+	                        _2701.z = _2699.z;
+	                        _919 = _2701;
+	                        float _898;
+	                        if ((g_Vertices_3[nonuniformEXT(_143)]._member0[_151] & 1u) == 0u)
+	                        {
+	                            _898 = -1.0;
+	                        }
+	                        else
+	                        {
+	                            _898 = 1.0;
+	                        }
+	                        vec4 _2712 = _919;
+	                        _2712.w = _898;
+	                        _919 = _2712;
+	                        _935[2] = _918;
+	                        _936[2] = _2712;
 	                        break;
 	                    }
 	                    break;
@@ -2257,948 +2305,948 @@ RTX
 	            }
 	            else
 	            {
-	                _931[0] = vec3(0.0);
-	                _931[1] = vec3(0.0);
-	                _931[2] = vec3(0.0);
+	                _935[0] = vec3(0.0);
+	                _935[1] = vec3(0.0);
+	                _935[2] = vec3(0.0);
 	            }
 	            if (g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTangentFieldInfo.y != 0)
 	            {
-	                ivec4 _916 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers;
-	                uint _201 = uint(_916[g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTangentFieldInfo.z]);
-	                uint _2966 = uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTangentFieldInfo.z);
-	                ivec4 _887 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferStrideInBytes;
-	                ivec4 _888 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferBindOffsetBytes;
-	                uvec3 _2982 = (uvec3(uint(_887[_2966])) * _926) + uvec3(uint(_888[_2966]) + uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTangentFieldInfo.x));
-	                uint _2984 = _2982.x;
-	                _932[0] = vec4(g_Vertices_1[nonuniformEXT(_201)]._member0[_2984 / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_2984 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_2984 + 8u) / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_2984 + 12u) / 4u]);
-	                uint _2990 = _2982.y;
-	                _932[1] = vec4(g_Vertices_1[nonuniformEXT(_201)]._member0[_2990 / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_2990 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_2990 + 8u) / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_2990 + 12u) / 4u]);
-	                uint _2996 = _2982.z;
-	                _932[2] = vec4(g_Vertices_1[nonuniformEXT(_201)]._member0[_2996 / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_2996 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_2996 + 8u) / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_2996 + 12u) / 4u]);
+	                ivec4 _920 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers;
+	                uint _201 = uint(_920[g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTangentFieldInfo.z]);
+	                uint _2990 = uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTangentFieldInfo.z);
+	                ivec4 _891 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferStrideInBytes;
+	                ivec4 _892 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferBindOffsetBytes;
+	                uvec3 _3006 = (uvec3(uint(_891[_2990])) * _930) + uvec3(uint(_892[_2990]) + uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vTangentFieldInfo.x));
+	                uint _3008 = _3006.x;
+	                _936[0] = vec4(g_Vertices_1[nonuniformEXT(_201)]._member0[_3008 / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_3008 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_3008 + 8u) / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_3008 + 12u) / 4u]);
+	                uint _3014 = _3006.y;
+	                _936[1] = vec4(g_Vertices_1[nonuniformEXT(_201)]._member0[_3014 / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_3014 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_3014 + 8u) / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_3014 + 12u) / 4u]);
+	                uint _3020 = _3006.z;
+	                _936[2] = vec4(g_Vertices_1[nonuniformEXT(_201)]._member0[_3020 / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_3020 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_3020 + 8u) / 4u], g_Vertices_1[nonuniformEXT(_201)]._member0[(_3020 + 12u) / 4u]);
 	            }
 	            else
 	            {
-	                _932[0] = vec4(0.0);
-	                _932[1] = vec4(0.0);
-	                _932[2] = vec4(0.0);
+	                _936[0] = vec4(0.0);
+	                _936[1] = vec4(0.0);
+	                _936[2] = vec4(0.0);
 	            }
 	            break;
 	        } while(false);
-	        _929 = 0;
+	        _933 = 0;
 	        for (;;)
 	        {
-	            if (!(_929 < 3))
+	            if (!(_933 < 3))
 	            {
 	                break;
 	            }
-	            _935[_929].vNormalOs = _931[_929];
-	            _935[_929].vTangentUOs_flTangentVSign = _932[_929];
-	            _929++;
+	            _939[_933].vNormalOs = _935[_933];
+	            _939[_933].vTangentUOs_flTangentVSign = _936[_933];
+	            _933++;
 	            continue;
 	        }
-	        bool _933;
+	        bool _937;
 	        if (_g_rtx_material_data_.g_bPaintVertexColors)
 	        {
-	            _933 = true;
+	            _937 = true;
 	        }
 	        else
 	        {
-	            _933 = _g_rtx_material_data_.g_bVertexColor;
+	            _937 = _g_rtx_material_data_.g_bVertexColor;
 	        }
-	        if (_933)
+	        if (_937)
 	        {
-	            vec4 _934[3];
+	            vec4 _938[3];
 	            if (g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vColorFieldInfo.data[0].y != 0)
 	            {
-	                ivec4 _886 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers;
-	                uint _239 = uint(_886[g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vColorFieldInfo.data[0].z]);
-	                uint _3053 = uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vColorFieldInfo.data[0].z);
-	                ivec4 _884 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferStrideInBytes;
-	                ivec4 _885 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferBindOffsetBytes;
-	                uvec3 _3069 = (uvec3(uint(_884[_3053])) * _926) + uvec3(uint(_885[_3053]) + uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vColorFieldInfo.data[0].x));
+	                ivec4 _890 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nVertexAndIndexBuffers;
+	                uint _239 = uint(_890[g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vColorFieldInfo.data[0].z]);
+	                uint _3077 = uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vColorFieldInfo.data[0].z);
+	                ivec4 _888 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferStrideInBytes;
+	                ivec4 _889 = g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_nBufferBindOffsetBytes;
+	                uvec3 _3093 = (uvec3(uint(_888[_3077])) * _930) + uvec3(uint(_889[_3077]) + uint(g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vColorFieldInfo.data[0].x));
 	                if (g_Geometries_1._member0[uint(gl_InstanceCustomIndexEXT)].m_vColorFieldInfo.data[0].y == 2)
 	                {
-	                    uint _3111 = _3069.x;
-	                    _934[0] = vec4(g_Vertices_1[nonuniformEXT(_239)]._member0[_3111 / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3111 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3111 + 8u) / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3111 + 12u) / 4u]);
-	                    uint _3117 = _3069.y;
-	                    _934[1] = vec4(g_Vertices_1[nonuniformEXT(_239)]._member0[_3117 / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3117 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3117 + 8u) / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3117 + 12u) / 4u]);
-	                    uint _3123 = _3069.z;
-	                    _934[2] = vec4(g_Vertices_1[nonuniformEXT(_239)]._member0[_3123 / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3123 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3123 + 8u) / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3123 + 12u) / 4u]);
+	                    uint _3135 = _3093.x;
+	                    _938[0] = vec4(g_Vertices_1[nonuniformEXT(_239)]._member0[_3135 / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3135 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3135 + 8u) / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3135 + 12u) / 4u]);
+	                    uint _3141 = _3093.y;
+	                    _938[1] = vec4(g_Vertices_1[nonuniformEXT(_239)]._member0[_3141 / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3141 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3141 + 8u) / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3141 + 12u) / 4u]);
+	                    uint _3147 = _3093.z;
+	                    _938[2] = vec4(g_Vertices_1[nonuniformEXT(_239)]._member0[_3147 / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3147 + 4u) / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3147 + 8u) / 4u], g_Vertices_1[nonuniformEXT(_239)]._member0[(_3147 + 12u) / 4u]);
 	                }
 	                else
 	                {
-	                    uint _241 = _3069.x / 4u;
-	                    _934[0] = vec4(uvec4(g_Vertices_3[nonuniformEXT(_239)]._member0[_241] & 255u, (g_Vertices_3[nonuniformEXT(_239)]._member0[_241] & 65280u) >> uint(8), (g_Vertices_3[nonuniformEXT(_239)]._member0[_241] & 16711680u) >> uint(16), (g_Vertices_3[nonuniformEXT(_239)]._member0[_241] & 4278190080u) >> uint(24))) * vec4(0.0039215688593685626983642578125);
-	                    uint _244 = _3069.y / 4u;
-	                    _934[1] = vec4(uvec4(g_Vertices_3[nonuniformEXT(_239)]._member0[_244] & 255u, (g_Vertices_3[nonuniformEXT(_239)]._member0[_244] & 65280u) >> uint(8), (g_Vertices_3[nonuniformEXT(_239)]._member0[_244] & 16711680u) >> uint(16), (g_Vertices_3[nonuniformEXT(_239)]._member0[_244] & 4278190080u) >> uint(24))) * vec4(0.0039215688593685626983642578125);
-	                    uint _247 = _3069.z / 4u;
-	                    _934[2] = vec4(uvec4(g_Vertices_3[nonuniformEXT(_239)]._member0[_247] & 255u, (g_Vertices_3[nonuniformEXT(_239)]._member0[_247] & 65280u) >> uint(8), (g_Vertices_3[nonuniformEXT(_239)]._member0[_247] & 16711680u) >> uint(16), (g_Vertices_3[nonuniformEXT(_239)]._member0[_247] & 4278190080u) >> uint(24))) * vec4(0.0039215688593685626983642578125);
+	                    uint _241 = _3093.x / 4u;
+	                    _938[0] = vec4(uvec4(g_Vertices_3[nonuniformEXT(_239)]._member0[_241] & 255u, (g_Vertices_3[nonuniformEXT(_239)]._member0[_241] & 65280u) >> uint(8), (g_Vertices_3[nonuniformEXT(_239)]._member0[_241] & 16711680u) >> uint(16), (g_Vertices_3[nonuniformEXT(_239)]._member0[_241] & 4278190080u) >> uint(24))) * vec4(0.0039215688593685626983642578125);
+	                    uint _244 = _3093.y / 4u;
+	                    _938[1] = vec4(uvec4(g_Vertices_3[nonuniformEXT(_239)]._member0[_244] & 255u, (g_Vertices_3[nonuniformEXT(_239)]._member0[_244] & 65280u) >> uint(8), (g_Vertices_3[nonuniformEXT(_239)]._member0[_244] & 16711680u) >> uint(16), (g_Vertices_3[nonuniformEXT(_239)]._member0[_244] & 4278190080u) >> uint(24))) * vec4(0.0039215688593685626983642578125);
+	                    uint _247 = _3093.z / 4u;
+	                    _938[2] = vec4(uvec4(g_Vertices_3[nonuniformEXT(_239)]._member0[_247] & 255u, (g_Vertices_3[nonuniformEXT(_239)]._member0[_247] & 65280u) >> uint(8), (g_Vertices_3[nonuniformEXT(_239)]._member0[_247] & 16711680u) >> uint(16), (g_Vertices_3[nonuniformEXT(_239)]._member0[_247] & 4278190080u) >> uint(24))) * vec4(0.0039215688593685626983642578125);
 	                }
 	            }
 	            else
 	            {
-	                _934[0] = vec4(0.0);
-	                _934[1] = vec4(0.0);
-	                _934[2] = vec4(0.0);
+	                _938[0] = vec4(0.0);
+	                _938[1] = vec4(0.0);
+	                _938[2] = vec4(0.0);
 	            }
-	            _929 = 0;
+	            _933 = 0;
 	            for (;;)
 	            {
-	                if (!(_929 < 3))
+	                if (!(_933 < 3))
 	                {
 	                    break;
 	                }
-	                _935[_929].vVertexColor = _934[_929];
-	                _929++;
+	                _939[_933].vVertexColor = _938[_933];
+	                _933++;
 	                continue;
 	            }
 	        }
-	        vec3 _808 = _935[0].vPositionOs;
-	        vec2 _807 = _935[0].vTexCoord;
-	        vec4 _806 = _935[0].vVertexColor;
-	        vec3 _805 = _935[0].vNormalOs;
-	        vec4 _804 = _935[0].vTangentUOs_flTangentVSign;
-	        vec3 _811 = vec3(0.0);
-	        vec4 _810 = vec4(0.0);
-	        vec4 _809 = vec4(0.0);
-	        mat3x4 _3155 = transpose(gl_ObjectToWorldEXT);
-	        mat3x4 _3157 = transpose(gl_WorldToObjectEXT);
-	        mat3 _881;
-	        mat3 _3160 = _881;
-	        _3160[0] = _3157[0].xyz;
-	        _3160[1] = _3157[1].xyz;
-	        _3160[2] = _3157[2].xyz;
-	        _881 = _3160;
-	        mat3 _3168 = transpose(_3160);
-	        vec4 _3182 = vec4(uvec4(g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 255u, (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 65280u) >> uint(8), (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 16711680u) >> uint(16), (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 4278190080u) >> uint(24))) * vec4(0.0039215688593685626983642578125);
-	        vec4 _880 = _3182;
-	        vec3 _3183 = _3182.xyz;
-	        vec3 _3184 = _3183 * vec3(0.077399380505084991455078125);
-	        vec3 _3187 = pow((_3183 * vec3(0.947867333889007568359375)) + vec3(0.052132703363895416259765625), vec3(2.400000095367431640625));
-	        float _877;
-	        if (_3182.x <= 0.040449999272823333740234375)
-	        {
-	            _877 = _3184.x;
-	        }
-	        else
-	        {
-	            _877 = _3187.x;
-	        }
-	        float _878;
-	        if (_3182.y <= 0.040449999272823333740234375)
-	        {
-	            _878 = _3184.y;
-	        }
-	        else
-	        {
-	            _878 = _3187.y;
-	        }
-	        float _879;
-	        if (_3182.z <= 0.040449999272823333740234375)
-	        {
-	            _879 = _3184.z;
-	        }
-	        else
-	        {
-	            _879 = _3187.z;
-	        }
-	        vec3 _3212 = vec3(_877, _878, _879);
-	        vec4 _3214 = _880;
-	        _3214.x = _3212.x;
-	        _3214.y = _3212.y;
-	        _3214.z = _3212.z;
-	        _880 = _3214;
-	        vec4 _3221 = _810;
-	        _3221.x = _3214.x;
-	        _3221.y = _3214.y;
-	        _3221.z = _3214.z;
-	        _3221.w = _3214.w;
-	        _810 = _3221;
-	        bool _882;
-	        if (_g_rtx_material_data_.g_bPaintVertexColors)
-	        {
-	            _882 = true;
-	        }
-	        else
-	        {
-	            _882 = _g_rtx_material_data_.g_bVertexColor;
-	        }
-	        if (_882)
-	        {
-	            vec3 _3243 = _806.xyz * vec3(0.077399380505084991455078125);
-	            vec3 _3246 = pow((_806.xyz * vec3(0.947867333889007568359375)) + vec3(0.052132703363895416259765625), vec3(2.400000095367431640625));
-	            float _874;
-	            if (_806.x <= 0.040449999272823333740234375)
-	            {
-	                _874 = _3243.x;
-	            }
-	            else
-	            {
-	                _874 = _3246.x;
-	            }
-	            float _875;
-	            if (_806.y <= 0.040449999272823333740234375)
-	            {
-	                _875 = _3243.y;
-	            }
-	            else
-	            {
-	                _875 = _3246.y;
-	            }
-	            float _876;
-	            if (_806.z <= 0.040449999272823333740234375)
-	            {
-	                _876 = _3243.z;
-	            }
-	            else
-	            {
-	                _876 = _3246.z;
-	            }
-	            vec3 _3272 = _810.xyz * vec3(_874, _875, _876);
-	            vec4 _3274 = _810;
-	            _3274.x = _3272.x;
-	            _3274.y = _3272.y;
-	            _3274.z = _3272.z;
-	            _3274.w = _3274.w * _806.w;
-	            _810 = _3274;
-	        }
-	        vec4 _883;
-	        vec4 _3288 = _883;
-	        _3288.x = _804.x;
-	        _3288.y = _804.y;
-	        _3288.z = _804.z;
-	        _3288.w = _804.w;
-	        _883 = _3288;
-	        vec3 _3298 = normalize(_805.xyz * _3168);
-	        vec3 _3301 = normalize(_3288.xyz * _3168);
-	        vec4 _3303 = _809;
-	        _3303.x = _3301.x;
-	        _3303.y = _3301.y;
-	        _3303.z = _3301.z;
-	        _3303.w = _3288.w;
-	        _809 = _3303;
-	        vec3 _3312 = _811;
-	        _3312.x = _3298.x;
-	        _3312.y = _3298.y;
-	        _3312.z = _3298.z;
-	        _811 = _3312;
-	        vec4 _872 = _807.xyxy;
-	        bool _873;
-	        if (_g_rtx_material_data_.g_bTexCoordScaleByModel)
-	        {
-	            _873 = true;
-	        }
-	        else
-	        {
-	            _873 = _g_rtx_material_data_.g_bTexCoord2ScaleByModel;
-	        }
-	        if (_873)
-	        {
-	            vec4 _3333 = _872;
-	            bvec4 _3335 = greaterThanEqual(_3333.xyzw, vec4(0.0));
-	            vec4 _3336 = _3155[0];
-	            vec4 _3338 = _3155[1];
-	            vec4 _3340 = _3155[2];
-	            float _3343 = length(vec3(_3336.x, _3338.x, _3340.x));
-	            float _3348 = length(vec3(_3336.y, _3338.y, _3340.y));
-	            float _3353 = length(vec3(_3336.z, _3338.z, _3340.z));
-	            if (_g_rtx_material_data_.g_bTexCoordScaleByModel)
-	            {
-	                vec4 _3358 = vec4(_3343, _3348, _3353, 1.0);
-	                if (_3335.x)
-	                {
-	                    vec4 _3372 = _872;
-	                    _3372.x = ((_3372.x - _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.x) * dot(_3358, _g_rtx_material_data_.g_vTexCoordScaleByModelU.xyzw)) + _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.x;
-	                    _872 = _3372;
-	                }
-	                if (_3335.y)
-	                {
-	                    vec4 _3384 = _872;
-	                    _3384.y = ((_3384.y - _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.y) * dot(_3358, _g_rtx_material_data_.g_vTexCoordScaleByModelV.xyzw)) + _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.y;
-	                    _872 = _3384;
-	                }
-	            }
-	            if (_g_rtx_material_data_.g_bTexCoord2ScaleByModel)
-	            {
-	                vec4 _3394 = vec4(_3343, _3348, _3353, 1.0);
-	                if (_3335.z)
-	                {
-	                    vec4 _3408 = _872;
-	                    _3408.z = ((_3408.z - _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.x) * dot(_3394, _g_rtx_material_data_.g_vTexCoord2ScaleByModelU.xyzw)) + _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.x;
-	                    _872 = _3408;
-	                }
-	                if (_3335.w)
-	                {
-	                    vec4 _3420 = _872;
-	                    _3420.w = ((_3420.w - _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.y) * dot(_3394, _g_rtx_material_data_.g_vTexCoord2ScaleByModelV.xyzw)) + _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.y;
-	                    _872 = _3420;
-	                }
-	            }
-	        }
-	        vec3 _759 = _811;
-	        vec4 _758 = _872;
-	        vec3 _757 = (vec4(_808.xyz, 1.0) * _3155) - PerViewConstantBuffer_t.g_vCameraPositionWs.xyz;
-	        vec4 _756 = _810;
-	        vec4 _755 = _809;
-	        vec3 _803 = _935[1].vPositionOs;
-	        vec2 _802 = _935[1].vTexCoord;
-	        vec4 _801 = _935[1].vVertexColor;
-	        vec3 _800 = _935[1].vNormalOs;
-	        vec4 _799 = _935[1].vTangentUOs_flTangentVSign;
-	        vec3 _814 = vec3(0.0);
+	        vec3 _812 = _939[0].vPositionOs;
+	        vec2 _811 = _939[0].vTexCoord;
+	        vec4 _810 = _939[0].vVertexColor;
+	        vec3 _809 = _939[0].vNormalOs;
+	        vec4 _808 = _939[0].vTangentUOs_flTangentVSign;
+	        vec3 _815 = vec3(0.0);
+	        vec4 _814 = vec4(0.0);
 	        vec4 _813 = vec4(0.0);
-	        vec4 _812 = vec4(0.0);
-	        mat3x4 _3442 = transpose(gl_ObjectToWorldEXT);
-	        mat3x4 _3444 = transpose(gl_WorldToObjectEXT);
-	        mat3 _869;
-	        mat3 _3447 = _869;
-	        _3447[0] = _3444[0].xyz;
-	        _3447[1] = _3444[1].xyz;
-	        _3447[2] = _3444[2].xyz;
-	        _869 = _3447;
-	        mat3 _3455 = transpose(_3447);
-	        vec4 _3469 = vec4(uvec4(g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 255u, (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 65280u) >> uint(8), (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 16711680u) >> uint(16), (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 4278190080u) >> uint(24))) * vec4(0.0039215688593685626983642578125);
-	        vec4 _868 = _3469;
-	        vec3 _3470 = _3469.xyz;
-	        vec3 _3471 = _3470 * vec3(0.077399380505084991455078125);
-	        vec3 _3474 = pow((_3470 * vec3(0.947867333889007568359375)) + vec3(0.052132703363895416259765625), vec3(2.400000095367431640625));
-	        float _865;
-	        if (_3469.x <= 0.040449999272823333740234375)
+	        mat3x4 _3179 = transpose(gl_ObjectToWorldEXT);
+	        mat3x4 _3181 = transpose(gl_WorldToObjectEXT);
+	        mat3 _885;
+	        mat3 _3184 = _885;
+	        _3184[0] = _3181[0].xyz;
+	        _3184[1] = _3181[1].xyz;
+	        _3184[2] = _3181[2].xyz;
+	        _885 = _3184;
+	        mat3 _3192 = transpose(_3184);
+	        vec4 _3206 = vec4(uvec4(g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 255u, (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 65280u) >> uint(8), (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 16711680u) >> uint(16), (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 4278190080u) >> uint(24))) * vec4(0.0039215688593685626983642578125);
+	        vec4 _884 = _3206;
+	        vec3 _3207 = _3206.xyz;
+	        vec3 _3208 = _3207 * vec3(0.077399380505084991455078125);
+	        vec3 _3211 = pow((_3207 * vec3(0.947867333889007568359375)) + vec3(0.052132703363895416259765625), vec3(2.400000095367431640625));
+	        float _881;
+	        if (_3206.x <= 0.040449999272823333740234375)
 	        {
-	            _865 = _3471.x;
+	            _881 = _3208.x;
 	        }
 	        else
 	        {
-	            _865 = _3474.x;
+	            _881 = _3211.x;
 	        }
-	        float _866;
-	        if (_3469.y <= 0.040449999272823333740234375)
+	        float _882;
+	        if (_3206.y <= 0.040449999272823333740234375)
 	        {
-	            _866 = _3471.y;
+	            _882 = _3208.y;
 	        }
 	        else
 	        {
-	            _866 = _3474.y;
+	            _882 = _3211.y;
 	        }
-	        float _867;
-	        if (_3469.z <= 0.040449999272823333740234375)
+	        float _883;
+	        if (_3206.z <= 0.040449999272823333740234375)
 	        {
-	            _867 = _3471.z;
+	            _883 = _3208.z;
 	        }
 	        else
 	        {
-	            _867 = _3474.z;
+	            _883 = _3211.z;
 	        }
-	        vec3 _3499 = vec3(_865, _866, _867);
-	        vec4 _3501 = _868;
-	        _3501.x = _3499.x;
-	        _3501.y = _3499.y;
-	        _3501.z = _3499.z;
-	        _868 = _3501;
-	        vec4 _3508 = _813;
-	        _3508.x = _3501.x;
-	        _3508.y = _3501.y;
-	        _3508.z = _3501.z;
-	        _3508.w = _3501.w;
-	        _813 = _3508;
-	        bool _870;
+	        vec3 _3236 = vec3(_881, _882, _883);
+	        vec4 _3238 = _884;
+	        _3238.x = _3236.x;
+	        _3238.y = _3236.y;
+	        _3238.z = _3236.z;
+	        _884 = _3238;
+	        vec4 _3245 = _814;
+	        _3245.x = _3238.x;
+	        _3245.y = _3238.y;
+	        _3245.z = _3238.z;
+	        _3245.w = _3238.w;
+	        _814 = _3245;
+	        bool _886;
 	        if (_g_rtx_material_data_.g_bPaintVertexColors)
 	        {
-	            _870 = true;
+	            _886 = true;
 	        }
 	        else
 	        {
-	            _870 = _g_rtx_material_data_.g_bVertexColor;
+	            _886 = _g_rtx_material_data_.g_bVertexColor;
 	        }
-	        if (_870)
+	        if (_886)
 	        {
-	            vec3 _3530 = _801.xyz * vec3(0.077399380505084991455078125);
-	            vec3 _3533 = pow((_801.xyz * vec3(0.947867333889007568359375)) + vec3(0.052132703363895416259765625), vec3(2.400000095367431640625));
-	            float _862;
-	            if (_801.x <= 0.040449999272823333740234375)
+	            vec3 _3267 = _810.xyz * vec3(0.077399380505084991455078125);
+	            vec3 _3270 = pow((_810.xyz * vec3(0.947867333889007568359375)) + vec3(0.052132703363895416259765625), vec3(2.400000095367431640625));
+	            float _878;
+	            if (_810.x <= 0.040449999272823333740234375)
 	            {
-	                _862 = _3530.x;
+	                _878 = _3267.x;
 	            }
 	            else
 	            {
-	                _862 = _3533.x;
+	                _878 = _3270.x;
 	            }
-	            float _863;
-	            if (_801.y <= 0.040449999272823333740234375)
+	            float _879;
+	            if (_810.y <= 0.040449999272823333740234375)
 	            {
-	                _863 = _3530.y;
+	                _879 = _3267.y;
 	            }
 	            else
 	            {
-	                _863 = _3533.y;
+	                _879 = _3270.y;
 	            }
-	            float _864;
-	            if (_801.z <= 0.040449999272823333740234375)
+	            float _880;
+	            if (_810.z <= 0.040449999272823333740234375)
 	            {
-	                _864 = _3530.z;
+	                _880 = _3267.z;
 	            }
 	            else
 	            {
-	                _864 = _3533.z;
+	                _880 = _3270.z;
 	            }
-	            vec3 _3559 = _813.xyz * vec3(_862, _863, _864);
-	            vec4 _3561 = _813;
-	            _3561.x = _3559.x;
-	            _3561.y = _3559.y;
-	            _3561.z = _3559.z;
-	            _3561.w = _3561.w * _801.w;
-	            _813 = _3561;
+	            vec3 _3296 = _814.xyz * vec3(_878, _879, _880);
+	            vec4 _3298 = _814;
+	            _3298.x = _3296.x;
+	            _3298.y = _3296.y;
+	            _3298.z = _3296.z;
+	            _3298.w = _3298.w * _810.w;
+	            _814 = _3298;
 	        }
-	        vec4 _871;
-	        vec4 _3575 = _871;
-	        _3575.x = _799.x;
-	        _3575.y = _799.y;
-	        _3575.z = _799.z;
-	        _3575.w = _799.w;
-	        _871 = _3575;
-	        vec3 _3585 = normalize(_800.xyz * _3455);
-	        vec3 _3588 = normalize(_3575.xyz * _3455);
-	        vec4 _3590 = _812;
-	        _3590.x = _3588.x;
-	        _3590.y = _3588.y;
-	        _3590.z = _3588.z;
-	        _3590.w = _3575.w;
-	        _812 = _3590;
-	        vec3 _3599 = _814;
-	        _3599.x = _3585.x;
-	        _3599.y = _3585.y;
-	        _3599.z = _3585.z;
-	        _814 = _3599;
-	        vec4 _860 = _802.xyxy;
-	        bool _861;
+	        vec4 _887;
+	        vec4 _3312 = _887;
+	        _3312.x = _808.x;
+	        _3312.y = _808.y;
+	        _3312.z = _808.z;
+	        _3312.w = _808.w;
+	        _887 = _3312;
+	        vec3 _3322 = normalize(_809.xyz * _3192);
+	        vec3 _3325 = normalize(_3312.xyz * _3192);
+	        vec4 _3327 = _813;
+	        _3327.x = _3325.x;
+	        _3327.y = _3325.y;
+	        _3327.z = _3325.z;
+	        _3327.w = _3312.w;
+	        _813 = _3327;
+	        vec3 _3336 = _815;
+	        _3336.x = _3322.x;
+	        _3336.y = _3322.y;
+	        _3336.z = _3322.z;
+	        _815 = _3336;
+	        vec4 _876 = _811.xyxy;
+	        bool _877;
 	        if (_g_rtx_material_data_.g_bTexCoordScaleByModel)
 	        {
-	            _861 = true;
+	            _877 = true;
 	        }
 	        else
 	        {
-	            _861 = _g_rtx_material_data_.g_bTexCoord2ScaleByModel;
+	            _877 = _g_rtx_material_data_.g_bTexCoord2ScaleByModel;
 	        }
-	        if (_861)
+	        if (_877)
 	        {
-	            vec4 _3620 = _860;
-	            bvec4 _3622 = greaterThanEqual(_3620.xyzw, vec4(0.0));
-	            vec4 _3623 = _3442[0];
-	            vec4 _3625 = _3442[1];
-	            vec4 _3627 = _3442[2];
-	            float _3630 = length(vec3(_3623.x, _3625.x, _3627.x));
-	            float _3635 = length(vec3(_3623.y, _3625.y, _3627.y));
-	            float _3640 = length(vec3(_3623.z, _3625.z, _3627.z));
+	            vec4 _3357 = _876;
+	            bvec4 _3359 = greaterThanEqual(_3357.xyzw, vec4(0.0));
+	            vec4 _3360 = _3179[0];
+	            vec4 _3362 = _3179[1];
+	            vec4 _3364 = _3179[2];
+	            float _3367 = length(vec3(_3360.x, _3362.x, _3364.x));
+	            float _3372 = length(vec3(_3360.y, _3362.y, _3364.y));
+	            float _3377 = length(vec3(_3360.z, _3362.z, _3364.z));
 	            if (_g_rtx_material_data_.g_bTexCoordScaleByModel)
 	            {
-	                vec4 _3645 = vec4(_3630, _3635, _3640, 1.0);
-	                if (_3622.x)
+	                vec4 _3382 = vec4(_3367, _3372, _3377, 1.0);
+	                if (_3359.x)
 	                {
-	                    vec4 _3659 = _860;
-	                    _3659.x = ((_3659.x - _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.x) * dot(_3645, _g_rtx_material_data_.g_vTexCoordScaleByModelU.xyzw)) + _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.x;
-	                    _860 = _3659;
+	                    vec4 _3396 = _876;
+	                    _3396.x = ((_3396.x - _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.x) * dot(_3382, _g_rtx_material_data_.g_vTexCoordScaleByModelU.xyzw)) + _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.x;
+	                    _876 = _3396;
 	                }
-	                if (_3622.y)
+	                if (_3359.y)
 	                {
-	                    vec4 _3671 = _860;
-	                    _3671.y = ((_3671.y - _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.y) * dot(_3645, _g_rtx_material_data_.g_vTexCoordScaleByModelV.xyzw)) + _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.y;
-	                    _860 = _3671;
+	                    vec4 _3408 = _876;
+	                    _3408.y = ((_3408.y - _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.y) * dot(_3382, _g_rtx_material_data_.g_vTexCoordScaleByModelV.xyzw)) + _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.y;
+	                    _876 = _3408;
 	                }
 	            }
 	            if (_g_rtx_material_data_.g_bTexCoord2ScaleByModel)
 	            {
-	                vec4 _3681 = vec4(_3630, _3635, _3640, 1.0);
-	                if (_3622.z)
+	                vec4 _3418 = vec4(_3367, _3372, _3377, 1.0);
+	                if (_3359.z)
 	                {
-	                    vec4 _3695 = _860;
-	                    _3695.z = ((_3695.z - _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.x) * dot(_3681, _g_rtx_material_data_.g_vTexCoord2ScaleByModelU.xyzw)) + _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.x;
-	                    _860 = _3695;
+	                    vec4 _3432 = _876;
+	                    _3432.z = ((_3432.z - _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.x) * dot(_3418, _g_rtx_material_data_.g_vTexCoord2ScaleByModelU.xyzw)) + _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.x;
+	                    _876 = _3432;
 	                }
-	                if (_3622.w)
+	                if (_3359.w)
 	                {
-	                    vec4 _3707 = _860;
-	                    _3707.w = ((_3707.w - _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.y) * dot(_3681, _g_rtx_material_data_.g_vTexCoord2ScaleByModelV.xyzw)) + _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.y;
-	                    _860 = _3707;
+	                    vec4 _3444 = _876;
+	                    _3444.w = ((_3444.w - _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.y) * dot(_3418, _g_rtx_material_data_.g_vTexCoord2ScaleByModelV.xyzw)) + _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.y;
+	                    _876 = _3444;
 	                }
 	            }
 	        }
-	        vec3 _754 = _814;
-	        vec4 _753 = _860;
-	        vec3 _752 = (vec4(_803.xyz, 1.0) * _3442) - PerViewConstantBuffer_t.g_vCameraPositionWs.xyz;
-	        vec4 _751 = _813;
-	        vec4 _750 = _812;
-	        vec3 _798 = _935[2].vPositionOs;
-	        vec2 _797 = _935[2].vTexCoord;
-	        vec4 _796 = _935[2].vVertexColor;
-	        vec3 _795 = _935[2].vNormalOs;
-	        vec4 _794 = _935[2].vTangentUOs_flTangentVSign;
-	        vec3 _817 = vec3(0.0);
+	        vec3 _763 = _815;
+	        vec4 _762 = _876;
+	        vec3 _761 = (vec4(_812.xyz, 1.0) * _3179) - PerViewConstantBuffer_t.g_vCameraPositionWs.xyz;
+	        vec4 _760 = _814;
+	        vec4 _759 = _813;
+	        vec3 _807 = _939[1].vPositionOs;
+	        vec2 _806 = _939[1].vTexCoord;
+	        vec4 _805 = _939[1].vVertexColor;
+	        vec3 _804 = _939[1].vNormalOs;
+	        vec4 _803 = _939[1].vTangentUOs_flTangentVSign;
+	        vec3 _818 = vec3(0.0);
+	        vec4 _817 = vec4(0.0);
 	        vec4 _816 = vec4(0.0);
-	        vec4 _815 = vec4(0.0);
-	        mat3x4 _3729 = transpose(gl_ObjectToWorldEXT);
-	        mat3x4 _3731 = transpose(gl_WorldToObjectEXT);
-	        mat3 _857;
-	        mat3 _3734 = _857;
-	        _3734[0] = _3731[0].xyz;
-	        _3734[1] = _3731[1].xyz;
-	        _3734[2] = _3731[2].xyz;
-	        _857 = _3734;
-	        mat3 _3742 = transpose(_3734);
-	        vec4 _3756 = vec4(uvec4(g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 255u, (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 65280u) >> uint(8), (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 16711680u) >> uint(16), (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 4278190080u) >> uint(24))) * vec4(0.0039215688593685626983642578125);
-	        vec4 _856 = _3756;
-	        vec3 _3757 = _3756.xyz;
-	        vec3 _3758 = _3757 * vec3(0.077399380505084991455078125);
-	        vec3 _3761 = pow((_3757 * vec3(0.947867333889007568359375)) + vec3(0.052132703363895416259765625), vec3(2.400000095367431640625));
-	        float _853;
-	        if (_3756.x <= 0.040449999272823333740234375)
+	        mat3x4 _3466 = transpose(gl_ObjectToWorldEXT);
+	        mat3x4 _3468 = transpose(gl_WorldToObjectEXT);
+	        mat3 _873;
+	        mat3 _3471 = _873;
+	        _3471[0] = _3468[0].xyz;
+	        _3471[1] = _3468[1].xyz;
+	        _3471[2] = _3468[2].xyz;
+	        _873 = _3471;
+	        mat3 _3479 = transpose(_3471);
+	        vec4 _3493 = vec4(uvec4(g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 255u, (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 65280u) >> uint(8), (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 16711680u) >> uint(16), (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 4278190080u) >> uint(24))) * vec4(0.0039215688593685626983642578125);
+	        vec4 _872 = _3493;
+	        vec3 _3494 = _3493.xyz;
+	        vec3 _3495 = _3494 * vec3(0.077399380505084991455078125);
+	        vec3 _3498 = pow((_3494 * vec3(0.947867333889007568359375)) + vec3(0.052132703363895416259765625), vec3(2.400000095367431640625));
+	        float _869;
+	        if (_3493.x <= 0.040449999272823333740234375)
 	        {
-	            _853 = _3758.x;
+	            _869 = _3495.x;
 	        }
 	        else
 	        {
-	            _853 = _3761.x;
+	            _869 = _3498.x;
 	        }
-	        float _854;
-	        if (_3756.y <= 0.040449999272823333740234375)
+	        float _870;
+	        if (_3493.y <= 0.040449999272823333740234375)
 	        {
-	            _854 = _3758.y;
+	            _870 = _3495.y;
 	        }
 	        else
 	        {
-	            _854 = _3761.y;
+	            _870 = _3498.y;
 	        }
-	        float _855;
-	        if (_3756.z <= 0.040449999272823333740234375)
+	        float _871;
+	        if (_3493.z <= 0.040449999272823333740234375)
 	        {
-	            _855 = _3758.z;
+	            _871 = _3495.z;
 	        }
 	        else
 	        {
-	            _855 = _3761.z;
+	            _871 = _3498.z;
 	        }
-	        vec3 _3786 = vec3(_853, _854, _855);
-	        vec4 _3788 = _856;
-	        _3788.x = _3786.x;
-	        _3788.y = _3786.y;
-	        _3788.z = _3786.z;
-	        _856 = _3788;
-	        vec4 _3795 = _816;
-	        _3795.x = _3788.x;
-	        _3795.y = _3788.y;
-	        _3795.z = _3788.z;
-	        _3795.w = _3788.w;
-	        _816 = _3795;
-	        bool _858;
+	        vec3 _3523 = vec3(_869, _870, _871);
+	        vec4 _3525 = _872;
+	        _3525.x = _3523.x;
+	        _3525.y = _3523.y;
+	        _3525.z = _3523.z;
+	        _872 = _3525;
+	        vec4 _3532 = _817;
+	        _3532.x = _3525.x;
+	        _3532.y = _3525.y;
+	        _3532.z = _3525.z;
+	        _3532.w = _3525.w;
+	        _817 = _3532;
+	        bool _874;
 	        if (_g_rtx_material_data_.g_bPaintVertexColors)
 	        {
-	            _858 = true;
+	            _874 = true;
 	        }
 	        else
 	        {
-	            _858 = _g_rtx_material_data_.g_bVertexColor;
+	            _874 = _g_rtx_material_data_.g_bVertexColor;
 	        }
-	        if (_858)
+	        if (_874)
 	        {
-	            vec3 _3817 = _796.xyz * vec3(0.077399380505084991455078125);
-	            vec3 _3820 = pow((_796.xyz * vec3(0.947867333889007568359375)) + vec3(0.052132703363895416259765625), vec3(2.400000095367431640625));
-	            float _850;
-	            if (_796.x <= 0.040449999272823333740234375)
+	            vec3 _3554 = _805.xyz * vec3(0.077399380505084991455078125);
+	            vec3 _3557 = pow((_805.xyz * vec3(0.947867333889007568359375)) + vec3(0.052132703363895416259765625), vec3(2.400000095367431640625));
+	            float _866;
+	            if (_805.x <= 0.040449999272823333740234375)
 	            {
-	                _850 = _3817.x;
+	                _866 = _3554.x;
 	            }
 	            else
 	            {
-	                _850 = _3820.x;
+	                _866 = _3557.x;
 	            }
-	            float _851;
-	            if (_796.y <= 0.040449999272823333740234375)
+	            float _867;
+	            if (_805.y <= 0.040449999272823333740234375)
 	            {
-	                _851 = _3817.y;
+	                _867 = _3554.y;
 	            }
 	            else
 	            {
-	                _851 = _3820.y;
+	                _867 = _3557.y;
 	            }
-	            float _852;
-	            if (_796.z <= 0.040449999272823333740234375)
+	            float _868;
+	            if (_805.z <= 0.040449999272823333740234375)
 	            {
-	                _852 = _3817.z;
+	                _868 = _3554.z;
 	            }
 	            else
 	            {
-	                _852 = _3820.z;
+	                _868 = _3557.z;
 	            }
-	            vec3 _3846 = _816.xyz * vec3(_850, _851, _852);
-	            vec4 _3848 = _816;
-	            _3848.x = _3846.x;
-	            _3848.y = _3846.y;
-	            _3848.z = _3846.z;
-	            _3848.w = _3848.w * _796.w;
-	            _816 = _3848;
+	            vec3 _3583 = _817.xyz * vec3(_866, _867, _868);
+	            vec4 _3585 = _817;
+	            _3585.x = _3583.x;
+	            _3585.y = _3583.y;
+	            _3585.z = _3583.z;
+	            _3585.w = _3585.w * _805.w;
+	            _817 = _3585;
 	        }
-	        vec4 _859;
-	        vec4 _3862 = _859;
-	        _3862.x = _794.x;
-	        _3862.y = _794.y;
-	        _3862.z = _794.z;
-	        _3862.w = _794.w;
-	        _859 = _3862;
-	        vec3 _3872 = normalize(_795.xyz * _3742);
-	        vec3 _3875 = normalize(_3862.xyz * _3742);
-	        vec4 _3877 = _815;
-	        _3877.x = _3875.x;
-	        _3877.y = _3875.y;
-	        _3877.z = _3875.z;
-	        _3877.w = _3862.w;
-	        _815 = _3877;
-	        vec3 _3886 = _817;
-	        _3886.x = _3872.x;
-	        _3886.y = _3872.y;
-	        _3886.z = _3872.z;
-	        _817 = _3886;
-	        vec4 _848 = _797.xyxy;
-	        bool _849;
+	        vec4 _875;
+	        vec4 _3599 = _875;
+	        _3599.x = _803.x;
+	        _3599.y = _803.y;
+	        _3599.z = _803.z;
+	        _3599.w = _803.w;
+	        _875 = _3599;
+	        vec3 _3609 = normalize(_804.xyz * _3479);
+	        vec3 _3612 = normalize(_3599.xyz * _3479);
+	        vec4 _3614 = _816;
+	        _3614.x = _3612.x;
+	        _3614.y = _3612.y;
+	        _3614.z = _3612.z;
+	        _3614.w = _3599.w;
+	        _816 = _3614;
+	        vec3 _3623 = _818;
+	        _3623.x = _3609.x;
+	        _3623.y = _3609.y;
+	        _3623.z = _3609.z;
+	        _818 = _3623;
+	        vec4 _864 = _806.xyxy;
+	        bool _865;
 	        if (_g_rtx_material_data_.g_bTexCoordScaleByModel)
 	        {
-	            _849 = true;
+	            _865 = true;
 	        }
 	        else
 	        {
-	            _849 = _g_rtx_material_data_.g_bTexCoord2ScaleByModel;
+	            _865 = _g_rtx_material_data_.g_bTexCoord2ScaleByModel;
 	        }
-	        if (_849)
+	        if (_865)
 	        {
-	            vec4 _3907 = _848;
-	            bvec4 _3909 = greaterThanEqual(_3907.xyzw, vec4(0.0));
-	            vec4 _3910 = _3729[0];
-	            vec4 _3912 = _3729[1];
-	            vec4 _3914 = _3729[2];
-	            float _3917 = length(vec3(_3910.x, _3912.x, _3914.x));
-	            float _3922 = length(vec3(_3910.y, _3912.y, _3914.y));
-	            float _3927 = length(vec3(_3910.z, _3912.z, _3914.z));
+	            vec4 _3644 = _864;
+	            bvec4 _3646 = greaterThanEqual(_3644.xyzw, vec4(0.0));
+	            vec4 _3647 = _3466[0];
+	            vec4 _3649 = _3466[1];
+	            vec4 _3651 = _3466[2];
+	            float _3654 = length(vec3(_3647.x, _3649.x, _3651.x));
+	            float _3659 = length(vec3(_3647.y, _3649.y, _3651.y));
+	            float _3664 = length(vec3(_3647.z, _3649.z, _3651.z));
 	            if (_g_rtx_material_data_.g_bTexCoordScaleByModel)
 	            {
-	                vec4 _3932 = vec4(_3917, _3922, _3927, 1.0);
-	                if (_3909.x)
+	                vec4 _3669 = vec4(_3654, _3659, _3664, 1.0);
+	                if (_3646.x)
 	                {
-	                    vec4 _3946 = _848;
-	                    _3946.x = ((_3946.x - _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.x) * dot(_3932, _g_rtx_material_data_.g_vTexCoordScaleByModelU.xyzw)) + _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.x;
-	                    _848 = _3946;
+	                    vec4 _3683 = _864;
+	                    _3683.x = ((_3683.x - _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.x) * dot(_3669, _g_rtx_material_data_.g_vTexCoordScaleByModelU.xyzw)) + _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.x;
+	                    _864 = _3683;
 	                }
-	                if (_3909.y)
+	                if (_3646.y)
 	                {
-	                    vec4 _3958 = _848;
-	                    _3958.y = ((_3958.y - _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.y) * dot(_3932, _g_rtx_material_data_.g_vTexCoordScaleByModelV.xyzw)) + _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.y;
-	                    _848 = _3958;
+	                    vec4 _3695 = _864;
+	                    _3695.y = ((_3695.y - _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.y) * dot(_3669, _g_rtx_material_data_.g_vTexCoordScaleByModelV.xyzw)) + _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.y;
+	                    _864 = _3695;
 	                }
 	            }
 	            if (_g_rtx_material_data_.g_bTexCoord2ScaleByModel)
 	            {
-	                vec4 _3968 = vec4(_3917, _3922, _3927, 1.0);
-	                if (_3909.z)
+	                vec4 _3705 = vec4(_3654, _3659, _3664, 1.0);
+	                if (_3646.z)
 	                {
-	                    vec4 _3982 = _848;
-	                    _3982.z = ((_3982.z - _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.x) * dot(_3968, _g_rtx_material_data_.g_vTexCoord2ScaleByModelU.xyzw)) + _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.x;
-	                    _848 = _3982;
+	                    vec4 _3719 = _864;
+	                    _3719.z = ((_3719.z - _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.x) * dot(_3705, _g_rtx_material_data_.g_vTexCoord2ScaleByModelU.xyzw)) + _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.x;
+	                    _864 = _3719;
 	                }
-	                if (_3909.w)
+	                if (_3646.w)
 	                {
-	                    vec4 _3994 = _848;
-	                    _3994.w = ((_3994.w - _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.y) * dot(_3968, _g_rtx_material_data_.g_vTexCoord2ScaleByModelV.xyzw)) + _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.y;
-	                    _848 = _3994;
+	                    vec4 _3731 = _864;
+	                    _3731.w = ((_3731.w - _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.y) * dot(_3705, _g_rtx_material_data_.g_vTexCoord2ScaleByModelV.xyzw)) + _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.y;
+	                    _864 = _3731;
 	                }
 	            }
 	        }
-	        vec3 _4004 = (vec4(_798.xyz, 1.0) * _3729) - PerViewConstantBuffer_t.g_vCameraPositionWs.xyz;
-	        vec3 _749 = _817;
-	        vec3 _748 = _4004;
-	        vec3 _783 = ((_759 * ((1.0 - attrs.barycentrics.x) - attrs.barycentrics.y)) + (_754 * attrs.barycentrics.x)) + (_817 * attrs.barycentrics.y);
-	        vec4 _782 = ((_758 * ((1.0 - attrs.barycentrics.x) - attrs.barycentrics.y)) + (_753 * attrs.barycentrics.x)) + (_848 * attrs.barycentrics.y);
-	        vec4 _781 = ((_756 * ((1.0 - attrs.barycentrics.x) - attrs.barycentrics.y)) + (_751 * attrs.barycentrics.x)) + (_816 * attrs.barycentrics.y);
-	        vec4 _780 = ((_755 * ((1.0 - attrs.barycentrics.x) - attrs.barycentrics.y)) + (_750 * attrs.barycentrics.x)) + (_815 * attrs.barycentrics.y);
-	        vec3 _779 = normalize(cross(_752 - _757, _4004 - _757));
-	        bool _842;
+	        vec3 _758 = _818;
+	        vec4 _757 = _864;
+	        vec3 _756 = (vec4(_807.xyz, 1.0) * _3466) - PerViewConstantBuffer_t.g_vCameraPositionWs.xyz;
+	        vec4 _755 = _817;
+	        vec4 _754 = _816;
+	        vec3 _802 = _939[2].vPositionOs;
+	        vec2 _801 = _939[2].vTexCoord;
+	        vec4 _800 = _939[2].vVertexColor;
+	        vec3 _799 = _939[2].vNormalOs;
+	        vec4 _798 = _939[2].vTangentUOs_flTangentVSign;
+	        vec3 _821 = vec3(0.0);
+	        vec4 _820 = vec4(0.0);
+	        vec4 _819 = vec4(0.0);
+	        mat3x4 _3753 = transpose(gl_ObjectToWorldEXT);
+	        mat3x4 _3755 = transpose(gl_WorldToObjectEXT);
+	        mat3 _861;
+	        mat3 _3758 = _861;
+	        _3758[0] = _3755[0].xyz;
+	        _3758[1] = _3755[1].xyz;
+	        _3758[2] = _3755[2].xyz;
+	        _861 = _3758;
+	        mat3 _3766 = transpose(_3758);
+	        vec4 _3780 = vec4(uvec4(g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 255u, (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 65280u) >> uint(8), (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 16711680u) >> uint(16), (g_instanceBuffer._member0[uint(gl_InstanceID)].nSrgbColor & 4278190080u) >> uint(24))) * vec4(0.0039215688593685626983642578125);
+	        vec4 _860 = _3780;
+	        vec3 _3781 = _3780.xyz;
+	        vec3 _3782 = _3781 * vec3(0.077399380505084991455078125);
+	        vec3 _3785 = pow((_3781 * vec3(0.947867333889007568359375)) + vec3(0.052132703363895416259765625), vec3(2.400000095367431640625));
+	        float _857;
+	        if (_3780.x <= 0.040449999272823333740234375)
+	        {
+	            _857 = _3782.x;
+	        }
+	        else
+	        {
+	            _857 = _3785.x;
+	        }
+	        float _858;
+	        if (_3780.y <= 0.040449999272823333740234375)
+	        {
+	            _858 = _3782.y;
+	        }
+	        else
+	        {
+	            _858 = _3785.y;
+	        }
+	        float _859;
+	        if (_3780.z <= 0.040449999272823333740234375)
+	        {
+	            _859 = _3782.z;
+	        }
+	        else
+	        {
+	            _859 = _3785.z;
+	        }
+	        vec3 _3810 = vec3(_857, _858, _859);
+	        vec4 _3812 = _860;
+	        _3812.x = _3810.x;
+	        _3812.y = _3810.y;
+	        _3812.z = _3810.z;
+	        _860 = _3812;
+	        vec4 _3819 = _820;
+	        _3819.x = _3812.x;
+	        _3819.y = _3812.y;
+	        _3819.z = _3812.z;
+	        _3819.w = _3812.w;
+	        _820 = _3819;
+	        bool _862;
+	        if (_g_rtx_material_data_.g_bPaintVertexColors)
+	        {
+	            _862 = true;
+	        }
+	        else
+	        {
+	            _862 = _g_rtx_material_data_.g_bVertexColor;
+	        }
+	        if (_862)
+	        {
+	            vec3 _3841 = _800.xyz * vec3(0.077399380505084991455078125);
+	            vec3 _3844 = pow((_800.xyz * vec3(0.947867333889007568359375)) + vec3(0.052132703363895416259765625), vec3(2.400000095367431640625));
+	            float _854;
+	            if (_800.x <= 0.040449999272823333740234375)
+	            {
+	                _854 = _3841.x;
+	            }
+	            else
+	            {
+	                _854 = _3844.x;
+	            }
+	            float _855;
+	            if (_800.y <= 0.040449999272823333740234375)
+	            {
+	                _855 = _3841.y;
+	            }
+	            else
+	            {
+	                _855 = _3844.y;
+	            }
+	            float _856;
+	            if (_800.z <= 0.040449999272823333740234375)
+	            {
+	                _856 = _3841.z;
+	            }
+	            else
+	            {
+	                _856 = _3844.z;
+	            }
+	            vec3 _3870 = _820.xyz * vec3(_854, _855, _856);
+	            vec4 _3872 = _820;
+	            _3872.x = _3870.x;
+	            _3872.y = _3870.y;
+	            _3872.z = _3870.z;
+	            _3872.w = _3872.w * _800.w;
+	            _820 = _3872;
+	        }
+	        vec4 _863;
+	        vec4 _3886 = _863;
+	        _3886.x = _798.x;
+	        _3886.y = _798.y;
+	        _3886.z = _798.z;
+	        _3886.w = _798.w;
+	        _863 = _3886;
+	        vec3 _3896 = normalize(_799.xyz * _3766);
+	        vec3 _3899 = normalize(_3886.xyz * _3766);
+	        vec4 _3901 = _819;
+	        _3901.x = _3899.x;
+	        _3901.y = _3899.y;
+	        _3901.z = _3899.z;
+	        _3901.w = _3886.w;
+	        _819 = _3901;
+	        vec3 _3910 = _821;
+	        _3910.x = _3896.x;
+	        _3910.y = _3896.y;
+	        _3910.z = _3896.z;
+	        _821 = _3910;
+	        vec4 _852 = _801.xyxy;
+	        bool _853;
+	        if (_g_rtx_material_data_.g_bTexCoordScaleByModel)
+	        {
+	            _853 = true;
+	        }
+	        else
+	        {
+	            _853 = _g_rtx_material_data_.g_bTexCoord2ScaleByModel;
+	        }
+	        if (_853)
+	        {
+	            vec4 _3931 = _852;
+	            bvec4 _3933 = greaterThanEqual(_3931.xyzw, vec4(0.0));
+	            vec4 _3934 = _3753[0];
+	            vec4 _3936 = _3753[1];
+	            vec4 _3938 = _3753[2];
+	            float _3941 = length(vec3(_3934.x, _3936.x, _3938.x));
+	            float _3946 = length(vec3(_3934.y, _3936.y, _3938.y));
+	            float _3951 = length(vec3(_3934.z, _3936.z, _3938.z));
+	            if (_g_rtx_material_data_.g_bTexCoordScaleByModel)
+	            {
+	                vec4 _3956 = vec4(_3941, _3946, _3951, 1.0);
+	                if (_3933.x)
+	                {
+	                    vec4 _3970 = _852;
+	                    _3970.x = ((_3970.x - _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.x) * dot(_3956, _g_rtx_material_data_.g_vTexCoordScaleByModelU.xyzw)) + _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.x;
+	                    _852 = _3970;
+	                }
+	                if (_3933.y)
+	                {
+	                    vec4 _3982 = _852;
+	                    _3982.y = ((_3982.y - _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.y) * dot(_3956, _g_rtx_material_data_.g_vTexCoordScaleByModelV.xyzw)) + _g_rtx_material_data_.g_vTexCoordScaleByModelOrigin.y;
+	                    _852 = _3982;
+	                }
+	            }
+	            if (_g_rtx_material_data_.g_bTexCoord2ScaleByModel)
+	            {
+	                vec4 _3992 = vec4(_3941, _3946, _3951, 1.0);
+	                if (_3933.z)
+	                {
+	                    vec4 _4006 = _852;
+	                    _4006.z = ((_4006.z - _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.x) * dot(_3992, _g_rtx_material_data_.g_vTexCoord2ScaleByModelU.xyzw)) + _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.x;
+	                    _852 = _4006;
+	                }
+	                if (_3933.w)
+	                {
+	                    vec4 _4018 = _852;
+	                    _4018.w = ((_4018.w - _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.y) * dot(_3992, _g_rtx_material_data_.g_vTexCoord2ScaleByModelV.xyzw)) + _g_rtx_material_data_.g_vTexCoord2ScaleByModelOrigin.y;
+	                    _852 = _4018;
+	                }
+	            }
+	        }
+	        vec3 _4028 = (vec4(_802.xyz, 1.0) * _3753) - PerViewConstantBuffer_t.g_vCameraPositionWs.xyz;
+	        vec3 _753 = _821;
+	        vec3 _752 = _4028;
+	        vec3 _787 = ((_763 * ((1.0 - attrs.barycentrics.x) - attrs.barycentrics.y)) + (_758 * attrs.barycentrics.x)) + (_821 * attrs.barycentrics.y);
+	        vec4 _786 = ((_762 * ((1.0 - attrs.barycentrics.x) - attrs.barycentrics.y)) + (_757 * attrs.barycentrics.x)) + (_852 * attrs.barycentrics.y);
+	        vec4 _785 = ((_760 * ((1.0 - attrs.barycentrics.x) - attrs.barycentrics.y)) + (_755 * attrs.barycentrics.x)) + (_820 * attrs.barycentrics.y);
+	        vec4 _784 = ((_759 * ((1.0 - attrs.barycentrics.x) - attrs.barycentrics.y)) + (_754 * attrs.barycentrics.x)) + (_819 * attrs.barycentrics.y);
+	        vec3 _783 = normalize(cross(_756 - _761, _4028 - _761));
+	        bool _846;
 	        if (!(gl_HitKindEXT == 254u))
 	        {
-	            _842 = !_g_rtx_material_data_.g_bUseFrontFaceNormalsForBackFaces;
+	            _846 = !_g_rtx_material_data_.g_bUseFrontFaceNormalsForBackFaces;
 	        }
 	        else
 	        {
-	            _842 = false;
+	            _846 = false;
 	        }
-	        float _841;
-	        if (_780.w > 0.0)
+	        float _845;
+	        if (_784.w > 0.0)
 	        {
-	            _841 = 1.0;
+	            _845 = 1.0;
 	        }
 	        else
 	        {
-	            _841 = -1.0;
+	            _845 = -1.0;
 	        }
-	        float _4082 = 1.0 / length(_783);
-	        vec3 _828 = _783 * _4082;
-	        vec3 _763 = _780.xyz * _4082;
-	        vec3 _762 = (cross(_783, _780.xyz) * _841) * _4082;
-	        if (_842)
+	        float _4106 = 1.0 / length(_787);
+	        vec3 _832 = _787 * _4106;
+	        vec3 _767 = _784.xyz * _4106;
+	        vec3 _766 = (cross(_787, _784.xyz) * _845) * _4106;
+	        if (_846)
 	        {
-	            _828 *= (-1.0);
+	            _832 *= (-1.0);
 	        }
-	        vec3 _829 = _828;
-	        vec3 _765 = _763;
-	        vec3 _764 = _762;
-	        vec3 _843;
-	        if (_842)
+	        vec3 _833 = _832;
+	        vec3 _769 = _767;
+	        vec3 _768 = _766;
+	        vec3 _847;
+	        if (_846)
 	        {
-	            _843 = -_779;
+	            _847 = -_783;
 	        }
 	        else
 	        {
-	            _843 = _779;
+	            _847 = _783;
 	        }
-	        float _840;
+	        float _844;
 	        if (_g_rtx_material_data_.g_flAlbedoScrollQuantize1 != 0.0)
 	        {
-	            _840 = round(PerViewConstantBuffer_t.g_flGameTime / _g_rtx_material_data_.g_flAlbedoScrollQuantize1) * _g_rtx_material_data_.g_flAlbedoScrollQuantize1;
+	            _844 = round(PerViewConstantBuffer_t.g_flGameTime / _g_rtx_material_data_.g_flAlbedoScrollQuantize1) * _g_rtx_material_data_.g_flAlbedoScrollQuantize1;
 	        }
 	        else
 	        {
-	            _840 = PerViewConstantBuffer_t.g_flGameTime;
+	            _844 = PerViewConstantBuffer_t.g_flGameTime;
 	        }
-	        vec2 _4119 = (_782.xy + fract(_g_rtx_material_data_.g_vAlbedoScrollSpeed1 * _840)).xy;
-	        vec2 _4121;
-	        _4121.x = _4119.x;
-	        _4121.y = _4119.y;
-	        vec4 _4129 = textureLod(nonuniformEXT(sampler2D(g_bindless_Texture2D_float4[_g_rtx_material_data_.g_tTintMask], g_bindless_Sampler[_g_rtx_material_data_.g_sAniso])), _4121.xy, 0.0);
-	        float _4130 = _4129.x;
-	        vec4 _4135 = textureLod(nonuniformEXT(sampler2D(g_bindless_Texture2D_float4[_g_rtx_material_data_.g_tColor], g_bindless_Sampler[_g_rtx_material_data_.g_sAniso])), _4121.xy, 0.0);
-	        vec3 _4136 = _4135.xyz;
-	        vec3 _844;
-	        float _845;
-	        if (_g_rtx_material_data_.g_bApplyTintToVertexColors)
+	        vec2 _4143 = (_786.xy + fract(_g_rtx_material_data_.g_vAlbedoScrollSpeed1 * _844)).xy;
+	        vec2 _4145;
+	        _4145.x = _4143.x;
+	        _4145.y = _4143.y;
+	        vec4 _4153 = textureLod(nonuniformEXT(sampler2D(g_bindless_Texture2D_float4[_g_rtx_material_data_.g_tTintMask], g_bindless_Sampler[_g_rtx_material_data_.g_sAniso])), _4145.xy, 0.0);
+	        float _4154 = _4153.x;
+	        vec4 _4159 = textureLod(nonuniformEXT(sampler2D(g_bindless_Texture2D_float4[_g_rtx_material_data_.g_tColor], g_bindless_Sampler[_g_rtx_material_data_.g_sAniso])), _4145.xy, 0.0);
+	        vec3 _4160 = _4159.xyz;
+	        vec3 _848;
+	        float _849;
+	        if (_g_rtx_material_data_.g_bApplyTintToVertexColors1)
 	        {
 	            if (_g_rtx_material_data_.g_bMaskVertexColorTint1)
 	            {
-	                _845 = _4130;
+	                _849 = _4154;
 	            }
 	            else
 	            {
-	                _845 = 1.0;
+	                _849 = 1.0;
 	            }
-	            _844 = mix(_4136, _4136 * _781.xyz, vec3(_845 * _g_rtx_material_data_.g_fVertexColorStrength1));
+	            _848 = mix(_4160, _4160 * _785.xyz, vec3(_849 * _g_rtx_material_data_.g_fVertexColorStrength1));
 	        }
 	        else
 	        {
-	            _844 = _4136;
+	            _848 = _4160;
 	        }
-	        vec3 _4157 = _844;
-	        vec3 _4160 = (vec4(_4157, 1.0) * _g_rtx_material_data_.g_mAlbedoColorCorrect).xyz;
+	        vec3 _4181 = _848;
+	        vec3 _4184 = (vec4(_4181, 1.0) * _g_rtx_material_data_.g_mAlbedoColorCorrect).xyz;
 	        if (_g_rtx_material_data_.g_bMaskColorTint1)
 	        {
-	            _845 = _4130;
+	            _849 = _4154;
 	        }
 	        else
 	        {
-	            _845 = 1.0;
+	            _849 = 1.0;
 	        }
-	        float _4169 = _845;
-	        vec3 _4171 = mix(_4160, (vec4(_4160, 1.0) * _g_rtx_material_data_.g_mTextureColorTint).xyz, vec3(_4169));
-	        if (!_g_rtx_material_data_.g_bApplyTintToVertexColors)
+	        float _4193 = _849;
+	        vec3 _4195 = mix(_4184, (vec4(_4184, 1.0) * _g_rtx_material_data_.g_mTextureColorTint).xyz, vec3(_4193));
+	        if (!_g_rtx_material_data_.g_bApplyTintToVertexColors1)
 	        {
 	            if (_g_rtx_material_data_.g_bMaskVertexColorTint1)
 	            {
-	                _845 = _4130;
+	                _849 = _4154;
 	            }
 	            else
 	            {
-	                _845 = 1.0;
+	                _849 = 1.0;
 	            }
-	            _844 = mix(_4171, _4171 * _781.xyz, vec3(_845 * _g_rtx_material_data_.g_fVertexColorStrength1));
+	            _848 = mix(_4195, _4195 * _785.xyz, vec3(_849 * _g_rtx_material_data_.g_fVertexColorStrength1));
 	        }
 	        else
 	        {
-	            _844 = _4171;
+	            _848 = _4195;
 	        }
-	        float _839;
+	        float _843;
 	        if (_g_rtx_material_data_.g_flNormalAndRoughnessScrollQuantize1 != 0.0)
 	        {
-	            _839 = round(PerViewConstantBuffer_t.g_flGameTime / _g_rtx_material_data_.g_flNormalAndRoughnessScrollQuantize1) * _g_rtx_material_data_.g_flNormalAndRoughnessScrollQuantize1;
+	            _843 = round(PerViewConstantBuffer_t.g_flGameTime / _g_rtx_material_data_.g_flNormalAndRoughnessScrollQuantize1) * _g_rtx_material_data_.g_flNormalAndRoughnessScrollQuantize1;
 	        }
 	        else
 	        {
-	            _839 = PerViewConstantBuffer_t.g_flGameTime;
+	            _843 = PerViewConstantBuffer_t.g_flGameTime;
 	        }
-	        vec2 _4209 = (_782.xy + fract(_g_rtx_material_data_.g_vNormalAndRoughnessScrollSpeed1.xy * _839)).xy;
-	        vec2 _4211;
-	        _4211.x = _4209.x;
-	        _4211.y = _4209.y;
-	        vec4 _4219 = textureLod(nonuniformEXT(sampler2D(g_bindless_Texture2D_float4[_g_rtx_material_data_.g_tNormalRoughness], g_bindless_Sampler[_g_rtx_material_data_.g_sAniso])), _4211.xy, 0.0);
-	        float _4223 = _4219.x;
-	        float _4224 = _4219.y;
-	        float _4226 = (_4223 + _4224) - 1.00392162799835205078125;
-	        float _4227 = _4223 - _4224;
-	        vec3 _4234 = normalize(vec3(vec2(_4226, _4227), (1.0 - abs(_4226)) - abs(_4227)));
-	        vec3 _4235 = abs(_4234);
-	        vec2 _4248 = (-vec2(_4234.x, (-1.0) * _4234.y)) / vec2(max(_4235.z, 0.0078125 * max(_4235.x, _4235.y)));
-	        vec3 _846 = vec3(1.0);
-	        float _847;
+	        vec2 _4233 = (_786.xy + fract(_g_rtx_material_data_.g_vNormalAndRoughnessScrollSpeed1.xy * _843)).xy;
+	        vec2 _4235;
+	        _4235.x = _4233.x;
+	        _4235.y = _4233.y;
+	        vec4 _4243 = textureLod(nonuniformEXT(sampler2D(g_bindless_Texture2D_float4[_g_rtx_material_data_.g_tNormalRoughness], g_bindless_Sampler[_g_rtx_material_data_.g_sAniso])), _4235.xy, 0.0);
+	        float _4247 = _4243.x;
+	        float _4248 = _4243.y;
+	        float _4250 = (_4247 + _4248) - 1.00392162799835205078125;
+	        float _4251 = _4247 - _4248;
+	        vec3 _4258 = normalize(vec3(vec2(_4250, _4251), (1.0 - abs(_4250)) - abs(_4251)));
+	        vec3 _4259 = abs(_4258);
+	        vec2 _4272 = (-vec2(_4258.x, (-1.0) * _4258.y)) / vec2(max(_4259.z, 0.0078125 * max(_4259.x, _4259.y)));
+	        vec3 _850 = vec3(1.0);
+	        float _851;
 	        if (_g_rtx_material_data_.g_bSelfIllum)
 	        {
-	            float _838;
+	            float _842;
 	            if (_g_rtx_material_data_.g_flSelfIllumScrollQuantize1 != 0.0)
 	            {
-	                _838 = round(PerViewConstantBuffer_t.g_flGameTime / _g_rtx_material_data_.g_flSelfIllumScrollQuantize1) * _g_rtx_material_data_.g_flSelfIllumScrollQuantize1;
+	                _842 = round(PerViewConstantBuffer_t.g_flGameTime / _g_rtx_material_data_.g_flSelfIllumScrollQuantize1) * _g_rtx_material_data_.g_flSelfIllumScrollQuantize1;
 	            }
 	            else
 	            {
-	                _838 = PerViewConstantBuffer_t.g_flGameTime;
+	                _842 = PerViewConstantBuffer_t.g_flGameTime;
 	            }
-	            vec2 _4281 = (_782.xy + fract(_g_rtx_material_data_.g_vSelfIllumScrollSpeed1.xy * _838)).xy;
-	            vec2 _4283;
-	            _4283.x = _4281.x;
-	            _4283.y = _4281.y;
-	            vec3 _4289 = vec3(1.0);
-	            _4289.x = _g_rtx_material_data_.g_vSelfIllumTint1.x;
-	            _4289.y = _g_rtx_material_data_.g_vSelfIllumTint1.y;
-	            _4289.z = _g_rtx_material_data_.g_vSelfIllumTint1.z;
-	            vec3 _4301 = mix(_4289.xyz, _4289.xyz * _844.xyz, vec3(_g_rtx_material_data_.g_flSelfIllumAlbedoFactor1));
-	            vec3 _4303 = _4289;
-	            _4303.x = _4301.x;
-	            _4303.y = _4301.y;
-	            _4303.z = _4301.z;
-	            _846 = _4303;
-	            _845 = textureLod(nonuniformEXT(sampler2D(g_bindless_Texture2D_float4[_g_rtx_material_data_.g_tSelfIllumMask], g_bindless_Sampler[_g_rtx_material_data_.g_sTrilinearWrap])), _4283.xy, 0.0).x;
-	            _847 = _g_rtx_material_data_.g_flSelfIllumScale1;
+	            vec2 _4305 = (_786.xy + fract(_g_rtx_material_data_.g_vSelfIllumScrollSpeed1.xy * _842)).xy;
+	            vec2 _4307;
+	            _4307.x = _4305.x;
+	            _4307.y = _4305.y;
+	            vec3 _4313 = vec3(1.0);
+	            _4313.x = _g_rtx_material_data_.g_vSelfIllumTint1.x;
+	            _4313.y = _g_rtx_material_data_.g_vSelfIllumTint1.y;
+	            _4313.z = _g_rtx_material_data_.g_vSelfIllumTint1.z;
+	            vec3 _4325 = mix(_4313.xyz, _4313.xyz * _848.xyz, vec3(_g_rtx_material_data_.g_flSelfIllumAlbedoFactor1));
+	            vec3 _4327 = _4313;
+	            _4327.x = _4325.x;
+	            _4327.y = _4325.y;
+	            _4327.z = _4325.z;
+	            _850 = _4327;
+	            _849 = textureLod(nonuniformEXT(sampler2D(g_bindless_Texture2D_float4[_g_rtx_material_data_.g_tSelfIllumMask], g_bindless_Sampler[_g_rtx_material_data_.g_sTrilinearWrap])), _4307.xy, 0.0).x;
+	            _851 = _g_rtx_material_data_.g_flSelfIllumScale1;
 	        }
 	        else
 	        {
-	            _845 = 1.0;
-	            _847 = 0.0;
+	            _849 = 1.0;
+	            _851 = 0.0;
 	        }
-	        float _825 = 0.039999999105930328369140625;
-	        vec3 _821 = normalize(_829 - ((_765 * _4248.x) + (_764 * _4248.y)));
-	        vec3 _820 = _829;
-	        vec3 _819 = _843;
-	        bool _818 = _842;
-	        float _822 = _845 * _847;
-	        vec3 _827 = mix(_844.xyz, _846.xyz, vec3(_845 * saturate(_847)));
-	        vec2 _824 = _4219.zz;
-	        float _826 = _4135.w;
-	        vec3 _823 = vec3(0.0);
+	        float _829 = 0.039999999105930328369140625;
+	        vec3 _825 = normalize(_833 - ((_769 * _4272.x) + (_768 * _4272.y)));
+	        vec3 _824 = _833;
+	        vec3 _823 = _847;
+	        bool _822 = _846;
+	        float _826 = _849 * _851;
+	        vec3 _831 = mix(_848.xyz, _850.xyz, vec3(_849 * saturate(_851)));
+	        vec2 _828 = _4243.zz;
+	        float _830 = _4159.w;
+	        vec3 _827 = vec3(0.0);
+	        vec3 _797 = _831;
+	        float _796 = _830;
+	        float _795 = _829;
+	        vec2 _794 = _828;
 	        vec3 _793 = _827;
 	        float _792 = _826;
-	        float _791 = _825;
-	        vec2 _790 = _824;
+	        vec3 _791 = _825;
+	        vec3 _790 = _824;
 	        vec3 _789 = _823;
-	        float _788 = _822;
-	        vec3 _787 = _821;
-	        vec3 _786 = _820;
-	        vec3 _785 = _819;
-	        bool _784 = _818;
-	        vec3 _836[3] = vec3[](_757, _752, _748);
-	        vec3 _837[3] = vec3[](_759, _754, _749);
-	        vec3 _4362 = ((_836[0] * ((1.0 - attrs.barycentrics.x) - attrs.barycentrics.y)) + (_836[1] * attrs.barycentrics.x)) + (_836[2] * attrs.barycentrics.y);
-	        vec3 _830[3];
-	        _830[0] = _4362 - (_837[0] * dot(_4362 - _836[0], _837[0]));
-	        _830[1] = _4362 - (_837[1] * dot(_4362 - _836[1], _837[1]));
-	        _830[2] = _4362 - (_837[2] * dot(_4362 - _836[2], _837[2]));
-	        vec3 _4402 = ((_830[0] * ((1.0 - attrs.barycentrics.x) - attrs.barycentrics.y)) + (_830[1] * attrs.barycentrics.x)) + (_830[2] * attrs.barycentrics.y);
-	        vec3 _831[3];
-	        _831[0] = cross(_836[0] - _836[1], _819);
-	        _831[1] = cross(_836[1] - _836[2], _819);
-	        _831[2] = cross(_836[2] - _836[0], _819);
-	        float _832 = dot(_4402 - _4362, _819);
-	        vec3 _833 = _4402;
-	        int _834 = 0;
+	        bool _788 = _822;
+	        vec3 _840[3] = vec3[](_761, _756, _752);
+	        vec3 _841[3] = vec3[](_763, _758, _753);
+	        vec3 _4386 = ((_840[0] * ((1.0 - attrs.barycentrics.x) - attrs.barycentrics.y)) + (_840[1] * attrs.barycentrics.x)) + (_840[2] * attrs.barycentrics.y);
+	        vec3 _834[3];
+	        _834[0] = _4386 - (_841[0] * dot(_4386 - _840[0], _841[0]));
+	        _834[1] = _4386 - (_841[1] * dot(_4386 - _840[1], _841[1]));
+	        _834[2] = _4386 - (_841[2] * dot(_4386 - _840[2], _841[2]));
+	        vec3 _4426 = ((_834[0] * ((1.0 - attrs.barycentrics.x) - attrs.barycentrics.y)) + (_834[1] * attrs.barycentrics.x)) + (_834[2] * attrs.barycentrics.y);
+	        vec3 _835[3];
+	        _835[0] = cross(_840[0] - _840[1], _823);
+	        _835[1] = cross(_840[1] - _840[2], _823);
+	        _835[2] = cross(_840[2] - _840[0], _823);
+	        float _836 = dot(_4426 - _4386, _823);
+	        vec3 _837 = _4426;
+	        int _838 = 0;
 	        for (;;)
 	        {
-	            bool _4418_ladder_break = false;
+	            bool _4442_ladder_break = false;
 	            do
 	            {
-	                if (!(_834 < 3))
+	                if (!(_838 < 3))
 	                {
-	                    _4418_ladder_break = true;
+	                    _4442_ladder_break = true;
 	                    break;
 	                }
-	                if (_832 > 0.00999999977648258209228515625)
+	                if (_836 > 0.00999999977648258209228515625)
 	                {
-	                    _4418_ladder_break = true;
+	                    _4442_ladder_break = true;
 	                    break;
 	                }
-	                if (dot(_831[_834], _831[_834]) == 0.0)
+	                if (dot(_835[_838], _835[_838]) == 0.0)
 	                {
 	                    break;
 	                }
-	                _831[_834] = normalize(_831[_834]);
-	                int _835 = 0;
+	                _835[_838] = normalize(_835[_838]);
+	                int _839 = 0;
 	                for (;;)
 	                {
-	                    if (!(_835 < 3))
+	                    if (!(_839 < 3))
 	                    {
 	                        break;
 	                    }
-	                    vec3 _4456 = _837[_835] - (_831[_834] * dot(_831[_834], _837[_835]));
-	                    _830[_835] = _4362 - (_4456 * dot(_4362 - _836[_835], _4456));
-	                    _835++;
+	                    vec3 _4480 = _841[_839] - (_835[_838] * dot(_835[_838], _841[_839]));
+	                    _834[_839] = _4386 - (_4480 * dot(_4386 - _840[_839], _4480));
+	                    _839++;
 	                    continue;
 	                }
-	                vec3 _4480 = ((_830[0] * ((1.0 - attrs.barycentrics.x) - attrs.barycentrics.y)) + (_830[1] * attrs.barycentrics.x)) + (_830[2] * attrs.barycentrics.y);
-	                _832 = dot(_4480 - _4362, _819);
-	                _833 = _4480;
+	                vec3 _4504 = ((_834[0] * ((1.0 - attrs.barycentrics.x) - attrs.barycentrics.y)) + (_834[1] * attrs.barycentrics.x)) + (_834[2] * attrs.barycentrics.y);
+	                _836 = dot(_4504 - _4386, _823);
+	                _837 = _4504;
 	                break;
 	            } while(false);
-	            if (_4418_ladder_break)
+	            if (_4442_ladder_break)
 	            {
 	                break;
 	            }
-	            _834++;
+	            _838++;
 	            continue;
 	        }
-	        if (!(_832 > 0.00999999977648258209228515625))
+	        if (!(_836 > 0.00999999977648258209228515625))
 	        {
-	            _833 = vec3(3.4028234663852885981170418348452e+38);
+	            _837 = vec3(3.4028234663852885981170418348452e+38);
 	        }
+	        _780 = _797;
+	        _779 = _796;
+	        _778 = _795;
+	        _777 = _794;
 	        _776 = _793;
 	        _775 = _792;
 	        _774 = _791;
 	        _773 = _790;
 	        _772 = _789;
-	        _771 = _788;
-	        _770 = _787;
-	        _769 = _786;
-	        _768 = _785;
-	        _767 = _833;
-	        _766 = _784;
+	        _771 = _837;
+	        _770 = _788;
 	    }
 	    else
 	    {
-	        _776 = vec3(0.5);
+	        _780 = vec3(0.5);
+	        _779 = 0.0;
+	        _778 = 0.039999999105930328369140625;
+	        _777 = vec2(0.5);
+	        _776 = vec3(0.0);
 	        _775 = 0.0;
-	        _774 = 0.039999999105930328369140625;
-	        _773 = vec2(0.5);
-	        _772 = vec3(0.0);
-	        _771 = 0.0;
-	        _770 = vec3(0.0, 0.0, 1.0);
-	        _769 = vec3(0.0, 0.0, 1.0);
-	        _768 = vec3(0.0, 0.0, 1.0);
-	        _767 = vec3(0.0);
-	        _766 = false;
+	        _774 = vec3(0.0, 0.0, 1.0);
+	        _773 = vec3(0.0, 0.0, 1.0);
+	        _772 = vec3(0.0, 0.0, 1.0);
+	        _771 = vec3(0.0);
+	        _770 = false;
 	    }
 	    payload.nInstance = int(uint(gl_InstanceID));
 	    payload.flHitT = gl_RayTmaxEXT;
-	    payload.vFaceNormalWs = _768;
-	    payload.vInterpolatedNormalWs = _769;
-	    payload.vSmoothPositionWs = _767;
-	    payload.bFlippedNormal = _766;
-	    f16vec3 _4521 = f16vec3(vec3(0.0));
-	    payload.material = MaterialDataMinimal_t(_4521, float16_t(0.0), f16vec3(vec3(1.0, 0.0, 1.0)), float16_t(1.0), _4521, float16_t(0.040008544921875), 0u, f16vec4(ivec4(0)));
-	    payload.material.vNormalWs = f16vec3(_770);
-	    payload.material.vAlbedo = f16vec3(_776);
-	    f16vec3 _4530 = f16vec3(_772);
-	    payload.material.vEmissive = _4530;
-	    payload.material.vEmissive = _4530 + f16vec3(_776 * _771);
-	    payload.material.flReflectance = float16_t(_774);
-	    payload.material.flMetalness = float16_t(_775);
-	    payload.material.flRoughness = float16_t(_773.x);
+	    payload.vFaceNormalWs = _772;
+	    payload.vInterpolatedNormalWs = _773;
+	    payload.vSmoothPositionWs = _771;
+	    payload.bFlippedNormal = _770;
+	    f16vec3 _4545 = f16vec3(vec3(0.0));
+	    payload.material = MaterialDataMinimal_t(_4545, float16_t(0.0), f16vec3(vec3(1.0, 0.0, 1.0)), float16_t(1.0), _4545, float16_t(0.040008544921875), 0u, f16vec4(ivec4(0)));
+	    payload.material.vNormalWs = f16vec3(_774);
+	    payload.material.vAlbedo = f16vec3(_780);
+	    f16vec3 _4554 = f16vec3(_776);
+	    payload.material.vEmissive = _4554;
+	    payload.material.vEmissive = _4554 + f16vec3(_780 * _775);
+	    payload.material.flReflectance = float16_t(_778);
+	    payload.material.flMetalness = float16_t(_779);
+	    payload.material.flRoughness = float16_t(_777.x);
 	}
 	
 	
@@ -3226,5 +3274,7 @@ RTX
 	BoolAttribute(NprLitOutline, (F_USE_NPR_LIGHTING && !(F_DISABLE_NPR_OUTLINE || F_TRANSLUCENT || F_UNLIT || F_CLOAK || F_GLASS) && !F_SOLID_COLOR_OUTLINE) ? 1 : 0);
 	BoolAttribute(NprSolidOutline, (F_USE_NPR_LIGHTING && !(F_DISABLE_NPR_OUTLINE || F_TRANSLUCENT || F_UNLIT || F_CLOAK || F_GLASS) && F_SOLID_COLOR_OUTLINE) ? 1 : 0);
 	BoolAttribute(UseStatusEffectsProxy, F_USE_STATUS_EFFECTS_PROXY ? 1 : 0);
+	BoolAttribute(HideInMirrors, g_bHideInMirrors1);
+	BoolAttribute(MirrorOnly, g_bMirrorOnly1);
 	
 }

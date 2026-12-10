@@ -30,7 +30,7 @@ class CCitadelGameRules : public CTeamplayRules
 	int32 m_iWinningTeam;
 	CNetworkUtlVectorBase< HeroID_t > m_vecBannedHeroes;
 	uint32 m_nCorruptedPenaltySeed;
-	int32 m_nNumCorruptedItemsLimit;
+	bool m_bChristmasBrokerDisabledByLobby;
 	CUtlVectorEmbeddedNetworkVar< TeamKothState_t > m_vecTeamKothStates;
 	int32 m_nKothScoringTeam;
 	GameTime_t m_timeKothScoring;
@@ -56,7 +56,6 @@ class CCitadelGameRules : public CTeamplayRules
 	bool m_bNotifiedClientsOfNextCrateSpawn;
 	bool m_bEarlyCratesSpawned;
 	bool m_bIsEarlyCrateGamestate;
-	int32 m_nNumCorruptedItemShopSpawns;
 	GameTime_t m_flGameTimeAllPlayersDisconnected;
 	int32 m_nNextHeroDraftPosition;
 	CountdownTimer m_CheckIdleTimer;

@@ -4,6 +4,7 @@
 	_include = 
 	[
 		resource_name:"events/halloween_2026.vdata_inc",
+		resource_name:"events/xmas_2026.vdata_inc",
 	]
 	EVENT_ID_HALLOWEEN_2026 = 
 	{
@@ -40,5 +41,285 @@
 				}
 			},
 		]
+	}
+	EVENT_ID_XMAS_2026 = 
+	{
+		m_bMustBeOwned = false
+		m_rtEventStartTime = 1796911200
+		m_rtEventEndTime = 1799791200
+		m_rtEventExpireTime = 1799791200
+		m_mapBreakablePropVDataOverride = 
+		{
+			citadel_breakable_prop_wooden_crate = 
+			{
+				citadel_breakable_prop_xmaspresent01 = 1
+				citadel_breakable_prop_xmaspresent02 = 1
+				citadel_breakable_prop_xmaspresent03 = 1
+			}
+			citadel_breakable_prop_tough_crate = 
+			{
+				citadel_breakable_prop_tough_crate_xmaspresent = 1
+			}
+			citadel_breakable_prop_tough_crate_hideout = 
+			{
+				citadel_breakable_prop_tough_crate_xmaspresent_hideout = 1
+			}
+		}
+		m_MusicCueOverrides = 
+		{
+			EMusicState_Title = 
+			{
+				m_strSoundEvent = soundevent:"Music.Title.Xmas"
+				m_bSetToNoneStateWhenFinished = false
+			}
+			EMusicState_MatchIntro_Connecting = 
+			{
+				m_strSoundEvent = soundevent:"Music.MatchIntro.Connecting.Xmas"
+				m_bSeekToRandomMarker = true
+				m_flSyncOffset = 0.0
+				m_SyncTimes = 
+				[
+					0.0, 31.0, 48.0, 62.0,
+					98.0, 118.0, 147.0, 171.0,
+					221.0,
+				]
+			}
+			EMusicState_Hideout = 
+			{
+				m_strSoundEvent = soundevent:"Music.Hideout.Xmas"
+				m_bSeekToRandomMarker = true
+				m_bDisableFirstSeek = true
+				m_bResume = true
+				m_SyncTimes = 
+				[
+					0.0, 31.0, 48.0, 62.0,
+					98.0, 118.0, 147.0, 171.0,
+					221.0,
+				]
+			}
+			EMusicState_HideoutBuild = 
+			{
+				m_strSoundEvent = soundevent:"Music.Hideout.Build.Xmas"
+				m_bInterruptStop = false
+				m_nDeferState = "EMusicState_Hideout"
+			}
+		}
+		Actions = 
+		{
+			win_normal_matches = 
+			{
+				unMinActionID = 1
+				unMaxGrantsIfOwned = 35
+				vecPrerequisiteActions = 
+				[
+					{
+						unActionID = 100
+						ePrerequisiteScoreType = "Maximum"
+						unActionScore = 0
+					},
+				]
+				vecScoreRewards = 
+				[
+					{
+						unActionScore = 1
+						unActionScoreRepeatInterval = 1
+						vecRewards = 
+						[
+							{
+								_class = "EventGrantDefinition_Action_t"
+								GrantAction = "event_progress"
+								m_unGrantCount = 2
+							},
+						]
+					},
+				]
+			}
+			win_brawl_matches = 
+			{
+				unMinActionID = 2
+				unMaxGrantsIfOwned = 70
+				vecPrerequisiteActions = 
+				[
+					{
+						unActionID = 100
+						ePrerequisiteScoreType = "Maximum"
+						unActionScore = 0
+					},
+				]
+				vecScoreRewards = 
+				[
+					{
+						unActionScore = 1
+						unActionScoreRepeatInterval = 1
+						vecRewards = 
+						[
+							{
+								_class = "EventGrantDefinition_Action_t"
+								GrantAction = "event_progress"
+								m_unGrantCount = 1
+							},
+						]
+					},
+				]
+			}
+			event_progress = 
+			{
+				unMinActionID = 3
+				unMaxGrantsIfOwned = 70
+				vecScoreRewards = 
+				[
+					{
+						unActionScore = 10
+						vecRewards = 
+						[
+							{
+								_class = "EventGrantDefinition_Action_t"
+								GrantAction = "xmas_present"
+							},
+						]
+					},
+					{
+						unActionScore = 30
+						vecRewards = 
+						[
+							{
+								_class = "EventGrantDefinition_Action_t"
+								GrantAction = "xmas_present"
+							},
+						]
+					},
+					{
+						unActionScore = 70
+						vecRewards = 
+						[
+							{
+								_class = "EventGrantDefinition_Action_t"
+								GrantAction = "xmas_present"
+							},
+						]
+					},
+				]
+			}
+			xmas_present = 
+			{
+				unMinActionID = 4
+				unMaxGrantsIfOwned = 3
+				vecScoreRewards = 
+				[
+					{
+						unActionScore = 1
+						vecRewards = 
+						[
+							{
+								_class = "EventGrantDefinition_AccountStat_t"
+								m_unStatID = 21
+								m_unValue = 1
+							},
+						]
+					},
+					{
+						unActionScore = 2
+						vecRewards = 
+						[
+							{
+								_class = "EventGrantDefinition_AccountStat_t"
+								m_unStatID = 22
+								m_unValue = 1
+							},
+						]
+					},
+					{
+						unActionScore = 3
+						vecRewards = 
+						[
+							{
+								_class = "EventGrantDefinition_AccountStat_t"
+								m_unStatID = 23
+								m_unValue = 1
+							},
+						]
+					},
+				]
+			}
+			xmas_present_claim = 
+			{
+				rtClaimableStartTime = 1798207200
+				unMinActionID = 5
+				unMaxGrantsIfOwned = 3
+				bClaimableIfPrerequisitesSatisfied = true
+				vecPrerequisiteActions = 
+				[
+					{
+						unActionID = 4
+						ePrerequisiteScoreType = "Automatic"
+					},
+					{
+						unActionID = 100
+						ePrerequisiteScoreType = "Maximum"
+						unActionScore = 0
+					},
+				]
+				vecScoreRewards = 
+				[
+					{
+						unActionScore = 1
+						vecRewards = 
+						[
+							{
+								_class = "EventGrantDefinition_AccountStat_t"
+								m_unStatID = 21
+								m_unValue = 1
+							},
+						]
+					},
+					{
+						unActionScore = 2
+						vecRewards = 
+						[
+							{
+								_class = "EventGrantDefinition_AccountStat_t"
+								m_unStatID = 22
+								m_unValue = 1
+							},
+						]
+					},
+					{
+						unActionScore = 3
+						vecRewards = 
+						[
+							{
+								_class = "EventGrantDefinition_AccountStat_t"
+								m_unStatID = 23
+								m_unValue = 1
+							},
+						]
+					},
+				]
+			}
+			player_naughty_instances = 
+			{
+				unMinActionID = 100
+				unMaxGrantsIfOwned = 9999
+				vecScoreRewards = 
+				[
+					{
+						unActionScore = 1
+						vecRewards = 
+						[
+							{
+								_class = "EventGrantDefinition_AccountStat_t"
+								m_unStatID = 24
+								m_unValue = 1
+							},
+						]
+					},
+				]
+			}
+			player_naughty_total_games = 
+			{
+				unMinActionID = 101
+				unMaxGrantsIfOwned = 9999
+			}
+		}
 	}
 }

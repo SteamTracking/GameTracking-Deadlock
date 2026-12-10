@@ -35,6 +35,7 @@
      Nav space block changed %d -> %d, @ (%0.2f, %0.2f, %0.2f)\n
      type %d\n
     %5d  %s\n
+    %s (skipped, overridden by a newer event)
     --> CONNECTION MAPPING: '%s'\n
     --> DATA PARAMS present: '%s'\n
     --> NULL CONNECTION MAPPING\n
@@ -156,7 +157,10 @@
   connected: %d\n
   diagnosing the first mismatched row (%s mask %s %s) with validation:\n
   failed with '%s'
+  fx only: no damage or knockback below %d juggles (Explosion Damage From Juggles)\n
+  fx only: nodamage, damage and knockback not dealt\n
   input: %s\n
+  no explosion: radius is 0 at %d juggles\n
   none\n
   notmostrecent prevents tracking the name of the last .sav file\n
   o [%5d] '%s' (%s) [group entity]\n
@@ -435,8 +439,6 @@
 #CITADEL_ABILITY_INVALID_ZIPLINE_TARGET
 #Cannot_Be_Spectator
 #CitadelShop_PopularItemGenerated
-#Citadel_HUD_CorruptedItemShopRestock
-#Citadel_HUD_CorruptedItemShopSpawn
 #Citadel_HUD_Koth_Warning
 #Citadel_Hud_KillFeedBarracksBoss
 #Citadel_Hud_KillFeedGuardian
@@ -785,13 +787,13 @@ $light_emissive
 %s missing from scenes.vcdlist_c\n
 %s overrides identical base gameevent in '%s'\n
 %s playing CChoreoEvent::ANIM_CLIP but AI has forced them to do something different\n
+%s playing animation %s on %s at %d+%2.1fs\n
 %s queueing invalid movement task\n
 %s rerolled\n
 %s respawned\n
 %s rolling for %s\n
 %s skel=%p agg=%p[%d] %s\n
 %s speaking to %s in lane %d\n
-%s starting fireworks\n
 %s waiting... %f\n
 %s was not a info_npc_spawn_destination
 %s was not composed of trivial POD-type fields
@@ -1015,6 +1017,7 @@ $light_emissive
 %s: TeleportEntityToCurrentPos input received; ignoring 'Teleport Home' spawnflag.\n
 %s: TeleportToCurrentPos input received; ignoring 'Teleport Home' spawnflag.\n
 %s: [%f %f %f]
+%s: animation target %s is not an animating entity\n
 %s: area %d, dz %.1f, t %.2f -> %s
 %s: corrupted penalty "%s" effect %d has no modifier value.\n
 %s: corrupted penalty "%s" has no effects.\n
@@ -1228,6 +1231,7 @@ $light_emissive
 *doorman_hotel_start_relay
 *doorman_victim_start
 *fog_blinded
+*hideout_xmas_earned_treetop_particle
 *rebels_vanguard_spawn
 *shop_disable_relay
 *shop_kill_relay
@@ -1614,6 +1618,7 @@ $light_emissive
 .?AUDynamicAbilityValues_t@@
 .?AUEntityRenderAttribute_t@@
 .?AUEventActionDefinition_t@@
+.?AUEventGrantDefinition_AccountStat_t@@
 .?AUEventGrantDefinition_Action_t@@
 .?AUEventGrantDefinition_Item_t@@
 .?AUEventGrantDefinition_LootList_t@@
@@ -2657,6 +2662,7 @@ $light_emissive
 .?AV?$CGameMessageDelegateHook@VCCitadelClientMsg_HideoutSpawn_t@@@@
 .?AV?$CGameMessageDelegateHook@VCCitadelClientMsg_HideoutStart_t@@@@
 .?AV?$CGameMessageDelegateHook@VCCitadelClientMsg_HideoutUpdateHeroReleaseVoteTally_t@@@@
+.?AV?$CGameMessageDelegateHook@VCCitadelClientMsg_HideoutViewingExit_t@@@@
 .?AV?$CGameMessageDelegateHook@VCCitadelClientMsg_HitMismatch_t@@@@
 .?AV?$CGameMessageDelegateHook@VCCitadelClientMsg_MapLine_t@@@@
 .?AV?$CGameMessageDelegateHook@VCCitadelClientMsg_MapPing_t@@@@
@@ -2741,6 +2747,7 @@ $light_emissive
 .?AV?$CGameSystemStaticFactory@VCCitadelHLTVDirector@@V1@@@
 .?AV?$CGameSystemStaticFactory@VCCitadelHeroBuildsManager@@V1@@@
 .?AV?$CGameSystemStaticFactory@VCCitadelHeroDataSystem@@V1@@@
+.?AV?$CGameSystemStaticFactory@VCCitadelHideoutViewingGameSystem@@V1@@@
 .?AV?$CGameSystemStaticFactory@VCCitadelInventoryManager@@V1@@@
 .?AV?$CGameSystemStaticFactory@VCCitadelLocalMatchServer@@V1@@@
 .?AV?$CGameSystemStaticFactory@VCCitadelMVPSchemaGameSystem@@V1@@@
@@ -2800,6 +2807,7 @@ $light_emissive
 .?AV?$CGameSystemStaticFactory@VCNoiseStreamSystemGameSystem@@V1@@@
 .?AV?$CGameSystemStaticFactory@VCNullGameJournal@@V1@@@
 .?AV?$CGameSystemStaticFactory@VCParticleSystemQueryGameSystem@@V1@@@
+.?AV?$CGameSystemStaticFactory@VCPathSimpleDebugSystem@@V1@@@
 .?AV?$CGameSystemStaticFactory@VCPawnListGameSystem@@V1@@@
 .?AV?$CGameSystemStaticFactory@VCPlayerVoiceListener@@V1@@@
 .?AV?$CGameSystemStaticFactory@VCPreloaderGameSystem@@V1@@@
@@ -3076,6 +3084,7 @@ $light_emissive
 .?AV?$CModifierFactory@VCCitadel_Modifier_Deadpack_MaxHeat@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Deadpack_OverloadedLaunch@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Deadpack_RocketSelfJump@@$0PPPP@@@
+.?AV?$CModifierFactory@VCCitadel_Modifier_Deadpack_ShootSound@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Deadpack_UltimateGoingDown@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_DeathTax@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_DeathTaxTechAmp@@$0PPPP@@@
@@ -3133,6 +3142,7 @@ $light_emissive
 .?AV?$CModifierFactory@VCCitadel_Modifier_EtherealBullets_BulletBuff@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_EtherealBullets_Watcher@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_ExplosiveShots@@$0PPPP@@@
+.?AV?$CModifierFactory@VCCitadel_Modifier_ExpressShotIntrinsic@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Extendable_HealthRegen@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_FamiliarHelper_InvisWatcher@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_FamiliarInfestOwnerWatcher@@$0PPPP@@@
@@ -3179,6 +3189,7 @@ $light_emissive
 .?AV?$CModifierFactory@VCCitadel_Modifier_Forge_MiniTurret_InnateModifier@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Frank_PainAura@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Frank_PainAura_Target@@$0PPPP@@@
+.?AV?$CModifierFactory@VCCitadel_Modifier_Frank_ReviveCooldownBuff@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Frank_Reviving@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Frank_SelfZap@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Frank_ShockFullyCharged@@$0PPPP@@@
@@ -3240,6 +3251,7 @@ $light_emissive
 .?AV?$CModifierFactory@VCCitadel_Modifier_Hero_Testing_Dummy_Stats@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_HideoutIntro@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_HideoutIntroExit@@$0PPPP@@@
+.?AV?$CModifierFactory@VCCitadel_Modifier_HideoutViewing@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Hideout_Teleport@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_HoldingGoldenIdol@@$0JL@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_HollowPoint_Proc@@$0PPPP@@@
@@ -3344,6 +3356,7 @@ $light_emissive
 .?AV?$CModifierFactory@VCCitadel_Modifier_MoveChessPieceCooldown@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Muted@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_MysticReverbExplosion@@$0PPPP@@@
+.?AV?$CModifierFactory@VCCitadel_Modifier_MysticReverbLifesteal@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_MysticReverb_Proc@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_MysticShot@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_MysticalPianoAura@@$0PPPP@@@
@@ -3552,6 +3565,7 @@ $light_emissive
 .?AV?$CModifierFactory@VCCitadel_Modifier_StanceActive@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_StaticCharge@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_StickyBombAttached@@$0PPPP@@@
+.?AV?$CModifierFactory@VCCitadel_Modifier_StickyBombBonusDamage@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_StickyBombOnGround@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Stimpak_regen@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_StompDebuff@@$0PPPP@@@
@@ -3794,6 +3808,7 @@ $light_emissive
 .?AV?$CModifierHandleTyped@VCCitadel_Modifier_IcePath_Explode@@@@
 .?AV?$CModifierHandleTyped@VCCitadel_Modifier_LashGrappleEnemy_Debuff@@@@
 .?AV?$CModifierHandleTyped@VCCitadel_Modifier_Ricochet_@@@@
+.?AV?$CModifierHandleTyped@VCCitadel_Modifier_StickyBombBonusDamage@@@@
 .?AV?$CMsgIDLink@$01$0BA@$0CHBM@VCMsgServerToGCMatchSignoutPermission@@@@
 .?AV?$CMsgIDLink@$01$0BA@$0CHBO@VCMsgServerToGCMatchSignout@@@@
 .?AV?$CMsgIDLink@$01$0BA@$0CHCC@VCMsgServerToGCIdlePing@@@@
@@ -3951,6 +3966,7 @@ $light_emissive
 .?AV?$CNetMessagePB@$0EAD@VCCitadelClientMsg_HideoutInteract@@$0O@$00$00@@
 .?AV?$CNetMessagePB@$0EAE@VCCitadelClientMsg_HeroReleaseVote@@$0O@$00$00@@
 .?AV?$CNetMessagePB@$0EAF@VCCitadelClientMsg_MapTargetingCursor@@$0O@$00$00@@
+.?AV?$CNetMessagePB@$0EAK@VCCitadelClientMsg_HideoutViewingExit@@$0O@$00$00@@
 .?AV?$CNetMessagePB@$0GF@VCUserMessageAchievementEvent@@$0N@$00$00@@
 .?AV?$CNetMessagePB@$0GI@VCUserMessageCurrentTimescale@@$0N@$00$00@@
 .?AV?$CNetMessagePB@$0GJ@VCUserMessageDesiredTimescale@@$0N@$00$00@@
@@ -4395,6 +4411,7 @@ $light_emissive
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nActivelyCapturingTeam@CCitadelTriggerCapturePoint@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nAirborneAttackImpulses@CCitadel_Ability_Baba_BenchMelee@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nAmberGold@CCitadelGameRules@@@@
+.?AV?$CNetworkVarBase@HVNetworkVar_m_nApexCount@CCitadel_Hideout_Ball@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nBakeSpecularToCubemaps@CBarnLight@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nBakedShadowIndex@CBarnLight@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nBakedShadowIndex@CLightComponent@@@@
@@ -4477,7 +4494,6 @@ $light_emissive
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nModelID@ice_path_shard_model_desc_t@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nModelID@shard_model_desc_t@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nNumContinuousShots@CCitadel_Ability_PrimaryWeapon@@@@
-.?AV?$CNetworkVarBase@HVNetworkVar_m_nNumCorruptedItemsLimit@CCitadelGameRules@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nNumHeroChangesUsed@CCitadelPlayerPawn@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nNumStacks@CItem_RestorativeLocket@@@@
 .?AV?$CNetworkVarBase@HVNetworkVar_m_nPathIdx@CCitadel_Ability_FlyingStrike@@@@
@@ -4653,8 +4669,6 @@ $light_emissive
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flBaseObjectiveHealth@CCitadelTeam@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flBlastedCurrentDuration@CCitadel_Ability_PunkGoat_Blasted@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flBlendWeight@CRagdollProp@@@@
-.?AV?$CNetworkVarBase@MVNetworkVar_m_flBombBonusHits@CCitadel_Ability_StickyBomb@@@@
-.?AV?$CNetworkVarBase@MVNetworkVar_m_flBombBonusKills@CCitadel_Ability_StickyBomb@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flBonusBulletBaseDamageFriendly@CCitadelBulletTimeWarp@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flBoostYaw@CCitadel_Ability_Bull_Leap@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flBounceScale@CBarnLight@@@@
@@ -4854,6 +4868,7 @@ $light_emissive
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flOrthoLightWidth@CLightComponent@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flOuterAngle@COmniLight@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flOverrideCooldown@CCitadel_Ability_Familiar_HealHost@@@@
+.?AV?$CNetworkVarBase@MVNetworkVar_m_flParryActiveTime@CCitadel_Ability_MeleeParry@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flParticleRadius@CCitadelProjectile@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flParticleSpacing@CPathParticleRope@@@@
 .?AV?$CNetworkVarBase@MVNetworkVar_m_flParticleTimeScale@CCitadelAbilityComponent@@@@
@@ -5237,6 +5252,7 @@ $light_emissive
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strIconHeroCardOverride@PlayerDataGlobal_t@@@@
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strInteractLocString@CCitadelHideoutInteractableProp@@@@
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strInteractLocString@CCitadelHideoutInteractableTrigger@@@@
+.?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strInteractParticle@CCitadelHideoutInteractableProp@@@@
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strOpacityCurveString@CCitadelHideoutInteractableProp@@@@
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strParentPathUniqueID@CPathNode@@@@
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strPathNodeParameter@CPathNode@@@@
@@ -5334,11 +5350,9 @@ $light_emissive
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flAttackableTime@CItemXP@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flAutoMantleLastPushTime@CCitadel_Ability_Mantle@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flAutoMantlePushStartTime@CCitadel_Ability_Mantle@@@@
-.?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flBeginReelHookTime@CCitadel_Ability_Hook@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flBoostEndTime@CCitadel_Ability_Lash_Ultimate@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flBrewLockTime@CCitadel_Ability_Baba_HexingBrew@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flBuffEndTime@CCitadel_Ability_InfinitySlash@@@@
-.?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flBulletShouldExpireTime@CCitadel_Ability_Hook@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flCancelHookTime@CCitadel_Ability_Hook@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flCastCompletedTime@CCitadelBaseAbility@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_flCastDelayStartTime@CCitadelBaseAbility@@@@
@@ -5514,7 +5528,6 @@ $light_emissive
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_reloadQueuedStartTime@CCitadel_Ability_PrimaryWeapon@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_tAbandonTriggerEarlyTime@CCitadelGameRules@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_tActivationTime@CCitadel_Ability_Deadpack_Flamethrower@@@@
-.?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_tActiveEndTime@CCitadel_Werewolf_UnloadGun2@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_tAmberRejuvExpireTime@CCitadelGameRules@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_tBeginTimeWithPrewarm@PlayOfTheGamePlaybackData_t@@@@
 .?AV?$CNetworkVarBase@VGameTime_t@@VNetworkVar_m_tCancelHoverTime@CCitadel_Ability_Chessmaster_MoveChessPiece@@@@
@@ -5710,6 +5723,7 @@ $light_emissive
 .?AV?$CNetworkVarBase@W4EHideoutButtonAction@@VNetworkVar_m_eHideoutAction@CCitadelHideoutInteractableTrigger@@@@
 .?AV?$CNetworkVarBase@W4EHideoutButtonInteractStyle@@VNetworkVar_m_eInteractStyle@CCitadelHideoutInteractableProp@@@@
 .?AV?$CNetworkVarBase@W4EHideoutPropSlotType_t@@VNetworkVar_m_nSlotType@CCitadelHideoutPropSlot@@@@
+.?AV?$CNetworkVarBase@W4EItemDraftOptionType@@VNetworkVar_m_eType@ItemDraftOption_t@@@@
 .?AV?$CNetworkVarBase@W4ELashGrappleState@@VNetworkVar_m_EGrappleState@CCitadel_Ability_Lash_Ultimate@@@@
 .?AV?$CNetworkVarBase@W4ELeapState_t@@VNetworkVar_m_eLeapState@CCitadel_Ability_Bull_Leap@@@@
 .?AV?$CNetworkVarBase@W4ELockonState@@VNetworkVar_m_eLockonState@LockonTarget_t@@@@
@@ -5850,6 +5864,7 @@ $light_emissive
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bCardIsFlying@CCitadel_Ability_CardToss@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bCastWhileAttached@CCitadel_Ability_Familiar_Ability02@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bCheapEffect@CEntityFlame@@@@
+.?AV?$CNetworkVarBase@_NVNetworkVar_m_bChristmasBrokerDisabledByLobby@CCitadelGameRules@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bClientClothCreationSuppressed@CModelState@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bClientSide@CColorCorrection@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bClientSideRagdoll@CBaseEntity@@@@
@@ -5913,7 +5928,6 @@ $light_emissive
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bFlaggedAsCheater@PlayerDataGlobal_t@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bFlashing@CGlowProperty@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bFlicker@CLightComponent@@@@
-.?AV?$CNetworkVarBase@_NVNetworkVar_m_bFloating@CCitadel_Ability_VampireBat_StealLife@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bFloating@CCitadel_MobileResupply@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bFlying@CCitadel_Ability_Artist_FlyingLion@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bFlying@CCitadel_Upgrade_MagicCarpet@@@@
@@ -5998,7 +6012,6 @@ $light_emissive
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsGrabbing@CCitadel_Ability_Tengu_AirLift@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsHelperAvailableNet@CNPC_FamiliarHelper@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsHoldingBomb@CCitadel_Ability_Tengu_AirLift@@@@
-.?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsInCatform@CCitadel_Ability_Nano_CatForm@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsInExpressShot@CCitadel_WeaponUpgrade_ExpressShot@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsInRecast@CCitadel_Ability_Necro_KillSummon@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsLeaping@CCitadel_Ability_Werewolf_KickFlip@@@@
@@ -6019,6 +6032,7 @@ $light_emissive
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsWorld@CCitadel_DynamicProp@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bIsZoomed@CCitadel_Ability_PrimaryWeapon@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bJetpackDisabledUntilGrounded@CCitadel_Ability_Deadpack_Rocketeer@@@@
+.?AV?$CNetworkVarBase@_NVNetworkVar_m_bJuggleRunActive@CCitadel_Hideout_Ball@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bJumped@CCitadel_Ability_Jump@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bKnownTeamMismatch@CBasePlayerController@@@@
 .?AV?$CNetworkVarBase@_NVNetworkVar_m_bLanded@CCitadel_Ability_Tengu_StoneForm@@@@
@@ -6201,9 +6215,13 @@ $light_emissive
 .?AV?$CObservableNetworkVarStorage@HVNetworkVar_m_iRemainingCharges@CCitadelBaseAbility@@@@
 .?AV?$CObservableNetworkVarStorage@HVNetworkVar_m_iResonantHealingRegenStacks@CItem_ResonantHealing@@@@
 .?AV?$CObservableNetworkVarStorage@HVNetworkVar_m_nLevel@CCitadelPlayerPawn@@@@
+.?AV?$CObservableNetworkVarStorage@MVNetworkVar_m_flBombBonusHits@CCitadel_Ability_StickyBomb@@@@
+.?AV?$CObservableNetworkVarStorage@MVNetworkVar_m_flBombBonusKills@CCitadel_Ability_StickyBomb@@@@
 .?AV?$CObservableNetworkVarStorage@MVNetworkVar_m_flZiplineAirDrag@CCitadel_Ability_ZipLine@@@@
 .?AV?$CObservableNetworkVarStorage@VCitadelAbilityUpgradeInfoPacked_t@@VNetworkVar_m_nUpgradeInfo@CCitadelBaseAbility@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_flAttackTriggeredTime@CCitadel_Ability_Melee_Base@@@@
+.?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_flBeginReelHookTime@CCitadel_Ability_Hook@@@@
+.?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_flBulletShouldExpireTime@CCitadel_Ability_Hook@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_flCooldownEnd@CCitadelBaseAbility@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_flMovementControlActiveTime@CCitadelBaseAbility@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_flParrySuccessEndTime@CCitadel_Ability_MeleeParry@@@@
@@ -6216,13 +6234,16 @@ $light_emissive
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_flStateStartTime@CCitadel_Ability_HoldMelee@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_flSuccessfulRiposteTime@CCitadel_Ability_Fencer_Riposte@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_nFastFireEndTime@CCitadel_WeaponUpgrade_BurstFire@@@@
+.?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_tActiveEndTime@CCitadel_Werewolf_UnloadGun2@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_tDrainLifeStopTime@CCitadel_Ability_LifeDrain@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_tSlowStartTime@CCitadel_Ability_LifeDrain@@@@
 .?AV?$CObservableNetworkVarStorage@VGameTime_t@@VNetworkVar_m_tSlowStopTime@CCitadel_Ability_LifeDrain@@@@
 .?AV?$CObservableNetworkVarStorage@W4EFlightState@@VNetworkVar_m_eFlightState@CCitadel_Ability_Tengu_AirLift@@@@
 .?AV?$CObservableNetworkVarStorage@_NVNetworkVar_m_bChanneling@CCitadelBaseAbility@@@@
+.?AV?$CObservableNetworkVarStorage@_NVNetworkVar_m_bFloating@CCitadel_Ability_VampireBat_StealLife@@@@
 .?AV?$CObservableNetworkVarStorage@_NVNetworkVar_m_bGroundJumpAirDragPenalty@CCitadel_Ability_Jump@@@@
 .?AV?$CObservableNetworkVarStorage@_NVNetworkVar_m_bInCastDelay@CCitadelBaseAbility@@@@
+.?AV?$CObservableNetworkVarStorage@_NVNetworkVar_m_bIsInCatform@CCitadel_Ability_Nano_CatForm@@@@
 .?AV?$CObservableNetworkVarStorage@_NVNetworkVar_m_bIsSliding@CCitadel_Ability_Slide@@@@
 .?AV?$CObservableNetworkVarStorage@_NVNetworkVar_m_bLeaping@CCitadel_Ability_HornetLeap@@@@
 .?AV?$CObservableNetworkVarStorage@_NVNetworkVar_m_bNeedlesOut@CCitadel_Ability_Nurse_HealingNeedles@@@@
@@ -6547,6 +6568,7 @@ $light_emissive
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Deadpack_MaxHeat@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Deadpack_OverloadedLaunch@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Deadpack_RocketSelfJump@@VCBaseModifier@@@@
+.?AV?$CSubclassFactory@VCCitadel_Modifier_Deadpack_ShootSound@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Deadpack_UltimateGoingDown@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_DeathTax@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_DeathTaxTechAmp@@VCBaseModifier@@@@
@@ -6604,6 +6626,7 @@ $light_emissive
 .?AV?$CSubclassFactory@VCCitadel_Modifier_EtherealBullets_BulletBuff@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_EtherealBullets_Watcher@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_ExplosiveShots@@VCBaseModifier@@@@
+.?AV?$CSubclassFactory@VCCitadel_Modifier_ExpressShotIntrinsic@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Extendable_HealthRegen@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_FamiliarHelper_InvisWatcher@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_FamiliarInfestOwnerWatcher@@VCBaseModifier@@@@
@@ -6650,6 +6673,7 @@ $light_emissive
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Forge_MiniTurret_InnateModifier@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Frank_PainAura@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Frank_PainAura_Target@@VCBaseModifier@@@@
+.?AV?$CSubclassFactory@VCCitadel_Modifier_Frank_ReviveCooldownBuff@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Frank_Reviving@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Frank_SelfZap@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Frank_ShockFullyCharged@@VCBaseModifier@@@@
@@ -6711,6 +6735,7 @@ $light_emissive
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Hero_Testing_Dummy_Stats@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_HideoutIntro@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_HideoutIntroExit@@VCBaseModifier@@@@
+.?AV?$CSubclassFactory@VCCitadel_Modifier_HideoutViewing@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Hideout_Teleport@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_HoldingGoldenIdol@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_HollowPoint_Proc@@VCBaseModifier@@@@
@@ -6815,6 +6840,7 @@ $light_emissive
 .?AV?$CSubclassFactory@VCCitadel_Modifier_MoveChessPieceCooldown@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Muted@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_MysticReverbExplosion@@VCBaseModifier@@@@
+.?AV?$CSubclassFactory@VCCitadel_Modifier_MysticReverbLifesteal@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_MysticReverb_Proc@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_MysticShot@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_MysticalPianoAura@@VCBaseModifier@@@@
@@ -7023,6 +7049,7 @@ $light_emissive
 .?AV?$CSubclassFactory@VCCitadel_Modifier_StanceActive@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_StaticCharge@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_StickyBombAttached@@VCBaseModifier@@@@
+.?AV?$CSubclassFactory@VCCitadel_Modifier_StickyBombBonusDamage@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_StickyBombOnGround@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Stimpak_regen@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_StompDebuff@@VCBaseModifier@@@@
@@ -7278,7 +7305,7 @@ $light_emissive
 .?AV?$CSubclassFactory@VCScaleFunctionAbilityProperty_TechRangeRounded@@VCScaleFunctionBase@@@@
 .?AV?$CSubclassFactory@VCScaleFunctionAbilityProperty_WeaponDamage@@VCScaleFunctionBase@@@@
 .?AV?$CSubclassFactoryDictionary@VCBaseModifier@@$01@@
-.?AV?$CSubclassFactoryDictionary@VCScaleFunctionBase@@$04@@
+.?AV?$CSubclassFactoryDictionary@VCScaleFunctionBase@@$05@@
 .?AV?$CSurfacePropReloadableDataTable@VCGameSurfaceProperties@@@@
 .?AV?$CTier0AppSystem@VICitadelClientLocalServerAccess@@$0A@@@
 .?AV?$CTier0AppSystem@VIGameConfiguration@@$0A@@@
@@ -8431,6 +8458,7 @@ $light_emissive
 .?AVCCitadelClientMsg_HideoutStart@@
 .?AVCCitadelClientMsg_HideoutUpdateHeroReleaseVoteTally@@
 .?AVCCitadelClientMsg_HideoutUpdateHeroReleaseVoteTally_VoteRoundToTallyEntry_DoNotUse@@
+.?AVCCitadelClientMsg_HideoutViewingExit@@
 .?AVCCitadelClientMsg_HitMismatch@@
 .?AVCCitadelClientMsg_MapLine@@
 .?AVCCitadelClientMsg_MapPing@@
@@ -8501,6 +8529,7 @@ $light_emissive
 .?AVCCitadelHideoutPropBase@@
 .?AVCCitadelHideoutPropSlot@@
 .?AVCCitadelHideoutTeleportTrigger@@
+.?AVCCitadelHideoutViewingGameSystem@@
 .?AVCCitadelHitboxSystem@@
 .?AVCCitadelHotelExitTrigger@@
 .?AVCCitadelIdolReturnTrigger@@
@@ -9977,6 +10006,7 @@ $light_emissive
 .?AVCCitadel_Modifier_Deadpack_MaxHeatVData@@
 .?AVCCitadel_Modifier_Deadpack_OverloadedLaunch@@
 .?AVCCitadel_Modifier_Deadpack_RocketSelfJump@@
+.?AVCCitadel_Modifier_Deadpack_ShootSound@@
 .?AVCCitadel_Modifier_Deadpack_UltimateGoingDown@@
 .?AVCCitadel_Modifier_DeathTax@@
 .?AVCCitadel_Modifier_DeathTaxTechAmp@@
@@ -10059,6 +10089,7 @@ $light_emissive
 .?AVCCitadel_Modifier_EtherealBullets_BulletBuff@@
 .?AVCCitadel_Modifier_EtherealBullets_Watcher@@
 .?AVCCitadel_Modifier_ExplosiveShots@@
+.?AVCCitadel_Modifier_ExpressShotIntrinsic@@
 .?AVCCitadel_Modifier_Extendable_HealthRegen@@
 .?AVCCitadel_Modifier_FamiliarHelper_InvisWatcher@@
 .?AVCCitadel_Modifier_FamiliarInfestOwnerWatcher@@
@@ -10128,6 +10159,7 @@ $light_emissive
 .?AVCCitadel_Modifier_Frank_PainAuraVData@@
 .?AVCCitadel_Modifier_Frank_PainAura_Target@@
 .?AVCCitadel_Modifier_Frank_PainAura_TargetVData@@
+.?AVCCitadel_Modifier_Frank_ReviveCooldownBuff@@
 .?AVCCitadel_Modifier_Frank_Reviving@@
 .?AVCCitadel_Modifier_Frank_SelfZap@@
 .?AVCCitadel_Modifier_Frank_ShockFullyCharged@@
@@ -10217,6 +10249,8 @@ $light_emissive
 .?AVCCitadel_Modifier_HideoutIntro@@
 .?AVCCitadel_Modifier_HideoutIntroExit@@
 .?AVCCitadel_Modifier_HideoutIntroVData@@
+.?AVCCitadel_Modifier_HideoutViewing@@
+.?AVCCitadel_Modifier_HideoutViewingVData@@
 .?AVCCitadel_Modifier_Hideout_Teleport@@
 .?AVCCitadel_Modifier_Hideout_TeleportVData@@
 .?AVCCitadel_Modifier_HoldingGoldenIdol@@
@@ -10273,6 +10307,7 @@ $light_emissive
 .?AVCCitadel_Modifier_Invis@@
 .?AVCCitadel_Modifier_InvisFading@@
 .?AVCCitadel_Modifier_InvisVData@@
+.?AVCCitadel_Modifier_ItemChoice@@
 .?AVCCitadel_Modifier_ItemPickupAura@@
 .?AVCCitadel_Modifier_ItemPickupAuraTarget@@
 .?AVCCitadel_Modifier_ItemPickupAuraVData@@
@@ -10370,6 +10405,7 @@ $light_emissive
 .?AVCCitadel_Modifier_MutedVData@@
 .?AVCCitadel_Modifier_MysticReverbExplosion@@
 .?AVCCitadel_Modifier_MysticReverbExplosionVData@@
+.?AVCCitadel_Modifier_MysticReverbLifesteal@@
 .?AVCCitadel_Modifier_MysticReverb_Proc@@
 .?AVCCitadel_Modifier_MysticReverb_ProcVData@@
 .?AVCCitadel_Modifier_MysticShot@@
@@ -10492,6 +10528,7 @@ $light_emissive
 .?AVCCitadel_Modifier_PetrifyVData@@
 .?AVCCitadel_Modifier_Pillar@@
 .?AVCCitadel_Modifier_PillarVData@@
+.?AVCCitadel_Modifier_PlayerChoice@@
 .?AVCCitadel_Modifier_PlayerDisconnected@@
 .?AVCCitadel_Modifier_PlayerPinged@@
 .?AVCCitadel_Modifier_PoisonJar_Debuff@@
@@ -10689,6 +10726,7 @@ $light_emissive
 .?AVCCitadel_Modifier_StaticChargeVData@@
 .?AVCCitadel_Modifier_StickyBombAttached@@
 .?AVCCitadel_Modifier_StickyBombAttachedVData@@
+.?AVCCitadel_Modifier_StickyBombBonusDamage@@
 .?AVCCitadel_Modifier_StickyBombOnGround@@
 .?AVCCitadel_Modifier_StickyBombOnGroundVData@@
 .?AVCCitadel_Modifier_Stimpak_regen@@
@@ -10952,6 +10990,7 @@ $light_emissive
 .?AVCCitadel_Neutral_SelfCastModifier@@
 .?AVCCitadel_Neutral_SelfCastModifierVData@@
 .?AVCCitadel_NewYears_Fireworks@@
+.?AVCCitadel_NewYears_FireworksVData@@
 .?AVCCitadel_Omnicharge_Pendant@@
 .?AVCCitadel_ParticleManager@@
 .?AVCCitadel_Pickup@@
@@ -11284,7 +11323,6 @@ $light_emissive
 .?AVCEnvCombinedLightProbeVolumeAlias_func_combined_light_probe_volume@@
 .?AVCEnvCubemap@@
 .?AVCEnvCubemapFog@@
-.?AVCEnvCubemapToolsResourceListener@@
 .?AVCEnvDecal@@
 .?AVCEnvDetailController@@
 .?AVCEnvEntityIgniter@@
@@ -11358,6 +11396,7 @@ $light_emissive
 .?AVCFuncMover@@
 .?AVCFuncMoverRouter@@
 .?AVCFuncMoverSystem@@
+.?AVCFuncMoverVData@@
 .?AVCFuncNavBlocker@@
 .?AVCFuncNavObstruction@@
 .?AVCFuncPlat@@
@@ -11998,6 +12037,7 @@ $light_emissive
 .?AVCMsgEnableSatVolumesEvent@@
 .?AVCMsgEquippedItemList@@
 .?AVCMsgEventAction@@
+.?AVCMsgEventActionGrantResult@@
 .?AVCMsgExtractGems@@
 .?AVCMsgExtractGemsResponse@@
 .?AVCMsgFireBullets@@
@@ -12837,6 +12877,7 @@ $light_emissive
 .?AVCPathQueryComponent@@
 .?AVCPathQueryUtil@@
 .?AVCPathSimple@@
+.?AVCPathSimpleDebugSystem@@
 .?AVCPathTrack@@
 .?AVCPathWithDynamicNodes@@
 .?AVCPathfindGenericTest@@
@@ -14068,6 +14109,7 @@ $light_emissive
 .?AW4EHideoutButtonAction@@
 .?AW4EHideoutButtonInteractStyle@@
 .?AW4EHideoutPropSlotType_t@@
+.?AW4EItemDraftOptionType@@
 .?AW4ELashGrappleState@@
 .?AW4ELeapState_t@@
 .?AW4ELockonState@@
@@ -14404,6 +14446,7 @@ $light_emissive
 /usr/local/ssl/private
 0 == ( pInstance->GetOwnerEntity()->GetEntityIdentity()->GetFlags() & EF_IN_STAGING_LIST )
 0.001
+0.01
 0.25
 0.75
 0123456789
@@ -14443,9 +14486,8 @@ $light_emissive
 60.0
 60000
 666666666666666666666666666666666666666666666666\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\.\ssl\s3_enc.c
-6666666666666666dynamic_weather
+6666666666666666scale_size
 7qp9
-9999
 999999.0
 999999999
 9o!5
@@ -14509,6 +14551,7 @@ $light_emissive
 == PulseGraphDef ==\n
 === sample %d  t=%.4f%s ===\n
 ==== FAILED parse hero KV '%s' ===\n
+============= Attempt to find a deployment position =============
 ==============   %d items with overrides   ===============\n
 ==============   Corrupted Overrides   ===============\n
 ==============   Corrupted Penalties (%d items)   ===============\n
@@ -14861,6 +14904,7 @@ Active events:\n
 ActiveBonusFireRate
 ActiveBonusLifesteal
 ActiveBonusMoveSpeed
+ActiveModifierHotEntries
 ActiveModifiers
 ActiveRadius
 ActiveReloadPercent
@@ -15506,6 +15550,7 @@ Begin testing a condition composed of Observable variable references. Continues 
 Begin testing a value composed of Observable values. Continues checking until canceled.
 BeginRestoreEntities without previous EndRestoreEntities.\n
 BeginScriptDebug
+BeginStop [speed=%.2f time=%.2f]
 BestEnemy
 BfffC
 Big Number part of OpenSSL 1.0.2j  26 Sep 2016
@@ -15952,7 +15997,7 @@ C:\buildworker\citadel_rel_win64\build\src\game\server\citadel\npc_mid_boss.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\server\citadel\npc_neutral.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\server\citadel\npc_neutral_info_spawn.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\server\citadel\npc_neutral_vault.cpp
-C:\buildworker\citadel_rel_win64\build\src\game\server\citadel\npc_shielded_sentry.cpp:405
+C:\buildworker\citadel_rel_win64\build\src\game\server\citadel\npc_shielded_sentry.cpp:415
 C:\buildworker\citadel_rel_win64\build\src\game\server\citadel\npc_trooper.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\server\client.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\server\dynamiclight.cpp
@@ -15994,8 +16039,8 @@ C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_accolades
 C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_audio_limiter.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_audio_util.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_base_ability_shared.cpp
-C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_base_ability_shared.cpp:6547
-C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_base_ability_shared.cpp:6722
+C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_base_ability_shared.cpp:6566
+C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_base_ability_shared.cpp:6741
 C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_base_hero.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_bot_schema.cpp
 C:\buildworker\citadel_rel_win64\build\src\game\shared\citadel\citadel_gaffer.cpp
@@ -16741,6 +16786,7 @@ CCitadelClientMsg_HideoutMatchmakingState_t
 CCitadelClientMsg_HideoutSpawn_t
 CCitadelClientMsg_HideoutStart_t
 CCitadelClientMsg_HideoutUpdateHeroReleaseVoteTally_t
+CCitadelClientMsg_HideoutViewingExit_t
 CCitadelClientMsg_HitMismatch_t
 CCitadelClientMsg_MapLine_t
 CCitadelClientMsg_MapPing_t
@@ -16806,6 +16852,7 @@ CCitadelHideoutPropBase_API
 CCitadelHideoutPropSlot::Spawn
 CCitadelHideoutPropSlot_API
 CCitadelHideoutTeleportTrigger_API
+CCitadelHideoutViewingGameSystem
 CCitadelHotelExitTrigger_API
 CCitadelInteriorTrigger_API
 CCitadelInventoryManager
@@ -16870,6 +16917,7 @@ CCitadelPointPulseAPI::GetHideoutOwnerHasSeasonalAward2024
 CCitadelPointPulseAPI::GetHideoutOwnerHasSeasonalAward2025
 CCitadelPointPulseAPI::GetHideoutOwnerHeroReleaseAugust2025VotesCastTotal
 CCitadelPointPulseAPI::HideoutMemberCount
+CCitadelPointPulseAPI::IsBrokerEnabled
 CCitadelPointPulseAPI::OnGameStateChanged
 CCitadelPointPulseAPI::OnHideoutLobbyChanged
 CCitadelPointPulseAPI::OnHideoutOwnerHeroReleaseVoteTallyUpdated
@@ -17547,6 +17595,7 @@ CFuncMover_API::SetOffsetFromPath
 CFuncMover_API::SetOrientationMode
 CFuncMover_API::SetSpeed
 CFuncMover_API::SetSpeedImmediate
+CFuncMover_API::SetT
 CFuncMover_API::SetTimeToBlendToNewOrientation
 CFuncMover_API::SetTimeToReachMaxSpeed
 CFuncMover_API::SetTimeToReachZeroSpeed
@@ -18637,6 +18686,7 @@ CPathParticleRope_API::StopPlayEndCap
 CPathQueryComponent::Storage_t
 CPathQueryComponentReferenced
 CPathQueryComponentReferencedPtr
+CPathSimpleDebugSystem
 CPathSimple_API
 CPathSimple_API::GetClosestDirToEntity
 CPathSimple_API::GetClosestPosToEntity
@@ -18654,6 +18704,7 @@ CPathTrack_API::EnablePath
 CPathTrack_API::InPass
 CPathTrack_API::ToggleAlternatePath
 CPathTrack_API::TogglePath
+CPathWithDynamicNodesNodeMotionThink
 CPathWithDynamicNodes_API
 CPathfindMulti::FindBestGoal
 CPathfindMulti::MultiPathfind_Core
@@ -19917,6 +19968,7 @@ CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct DestructiblePartDamageRequest
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct NavBatchUpdateAreaInGridOp_t,int,class CMemAllocAllocator>,struct NavBatchUpdateAreaInGridOp_t,int>::AddMultipleToTail
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct NmBoneMaskSetDefinition_t,int,class CMemAllocAllocator>,struct NmBoneMaskSetDefinition_t,int>::InsertBeforeGetPtr
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct PGDInstruction_t,int,class CMemAllocAllocator>,struct PGDInstruction_t,int>::InsertBeforeGetPtr
+CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct PlayerItemDraftRoundParams_t,int,class CMemAllocAllocator>,struct PlayerItemDraftRoundParams_t,int>::AddMultipleToTail
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct RnCapsuleDesc_t,int,class CMemAllocAllocator>,struct RnCapsuleDesc_t,int>::InsertBeforeGetPtr
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct RnCompoundDesc_t,int,class CMemAllocAllocator>,struct RnCompoundDesc_t,int>::InsertBeforeGetPtr
 CUtlLeanVectorImpl<class CUtlLeanVectorBase<struct RnHullDesc_t,int,class CMemAllocAllocator>,struct RnHullDesc_t,int>::InsertBeforeGetPtr
@@ -19955,7 +20007,7 @@ CUtlOrderedMap<class CCitadelBaseAbility const *,class CCitadel_BeamBulletInfo *
 CUtlOrderedMap<class CCitadelPlayerPawn *,class CUtlString,class CDefLess<class CCitadelPlayerPawn *>,int>::FindElement
 CUtlOrderedMap<class CUtlString,enum EAbilitySlots_t,class CDefLess<class CUtlString>,int>::FindElement
 CUtlOrderedMap<class PulseCursorID_t,struct PulseGraphExecutionHistoryCursorDesc_t *,class CDefLess<class PulseCursorID_t>,int>::FindElement
-CUtlOrderedMap<enum EAbilitySlots_t,class CSubclassName<4>,class CDefLess<enum EAbilitySlots_t>,int>::FindElement
+CUtlOrderedMap<enum EAbilitySlots_t,class CSubclassName<5>,class CDefLess<enum EAbilitySlots_t>,int>::FindElement
 CUtlOrderedMap<enum ECitadelAudioLoopSounds,class CSoundEventName,class CDefLess<enum ECitadelAudioLoopSounds>,int>::FindElement
 CUtlOrderedMap<enum EModifierValue,float,class CDefLess<enum EModifierValue>,int>::FindElement
 CUtlOrderedMap<int,float,class CDefLess<int>,int>::FindElement
@@ -20273,7 +20325,6 @@ CitadelDebugOverlay::CDebugOverlaySystem
 CitadelDebugOverlayMovement
 CitadelGaffer_global_server
 CitadelHeroData_t::PostLoad
-CitadelHitMismatch
 CitadelLaneMatchup
 CitadelLaneSwap
 CitadelLaneTrooperOrbs
@@ -20318,8 +20369,6 @@ Citadel_Graph_Mitigation_Immunity
 Citadel_Graph_Mitigation_ItemsAndAbilities
 Citadel_Graph_Mitigation_MeleeResist
 Citadel_Graph_Mitigation_SpiritResist
-Citadel_HUD_CorruptedItemShopRestock_Desc
-Citadel_HUD_CorruptedItemShopSpawn_Desc
 Citadel_HUD_Koth_Warning_Desc
 Citadel_Mantle_Hidden
 Citadel_Mantleable
@@ -20387,7 +20436,6 @@ Clears the target identifier for this entity
 Clears world decals
 ClientFirstActivated
 ClientGamePrecache_server
-ClientHitEntity
 ClientPrecacheRegistry_server
 ClientPutInServer create new player controller [%s]\n
 ClientPutInServer reconnecting player controller [%s]\n
@@ -20597,7 +20645,6 @@ Copy text to Clipboard
 CopyCooldownPercentage
 CopyInternalCooldown
 Corrupted items rerolled with seed %u\n
-CorruptedItemShopSpawn
 Cosine of angle. Input in radians, output in radians
 Cosmetics.HeroPoster.Destroy
 Could not execute '%s' because this graph domain does not support the required IPulseHost
@@ -22810,6 +22857,7 @@ Get entity pitch, yaw, roll as a vector.
 Get float value for an entity attribute.
 Get if Fast Cooldowns are enabled.
 Get if Fast Stamina is enabled.
+Get if the Broker is enabled for this match.
 Get if the owner for the hideout achieved a seasonal award for 2024.
 Get if the owner for the hideout achieved a seasonal award for 2025.
 Get int value for an entity attribute.
@@ -23684,6 +23732,7 @@ Invoke binding %d (%s) not found, converting to NOP\n
 Invulnerable
 IquO
 Is Anim Event Active
+Is Broker Enabled
 Is Destructible Hit Group Intact
 Is Entity Valid
 Is External Choreo Graph Active
@@ -24142,6 +24191,9 @@ Look Time
 Look at %s
 Look at '%s'
 Look at Actor
+Look at Target
+Look at Target Only Pitch
+Look at Target Only Yaw
 Look at position
 LookAtActorName
 LookBuildupScalePercent
@@ -25018,6 +25070,7 @@ Neutral Last Hits
 Neutral Trooper Bounty
 Neutral Trooper Orb
 Neutral World Pickup
+Neutral.BarrelBomb.Wood.Explode
 Neutrals
 Never close the group automatically (used to indicate an error like the process exiting unexpectedly)
 Never received a local lobby
@@ -26299,7 +26352,13 @@ QueryString
 QueryVector
 Queue AgeSaveList\n
 Queue Setup Path Mover
+QueueConfiguredRotation [distance=%.2f]
 QueueMovementTask
+QueuePitch [degrees=%.2f]
+QueueRoll [degrees=%.2f]
+QueueStart [axis=%s angle=%.2f type=%s start_speed=%.2f max_speed=%.2f time_to_complete=%.2f restart=%d]
+QueueStop [rotating=%d speed=%.2f]
+QueueYaw [degrees=%.2f]
 Queued nav entries: %d at tick %d\n
 Queueing
 Quick taps in a row on the same subject, each within citadel_ping_consecutive_window. 1 is a single tap
@@ -26755,6 +26814,7 @@ Return the up vector for the attachment
 Return the value of a String attribute on the entity
 Return the value of an Entity Handle attribute on the entity
 Return the value of an Int attribute on the entity
+Return to Initial Orientation
 Return true if the character (player or NPC) can see the target entity (i.e. within FOV and has LOS)
 Return true if the entity has LOS to the target entity
 ReturnDamage
@@ -26862,6 +26922,7 @@ Rotate a world direction vector into a local direction, not including position o
 RotateOrientation
 RotatePosition
 RotateQuaternionByAxisAngle
+RotateReachedDestination [type=%s angle=%.2f/%.2f returning=%d]
 Rotation Only
 RotationDelta
 RotationDeltaAsAngularVelocity
@@ -27601,6 +27662,7 @@ Searching for entities with class/target name containing substrings:
 Seasonal Achievement 2024 (Historical)
 Seasonal Achievement 2025 (Historical)
 Seasonal Kills 2025 (Historical)
+Seasonal.NyeCelebrate.Fireworks.Rand
 Seasons %s and %s both have rank type %s and interval %u
 Sec/Trans
 SecondHit
@@ -27697,7 +27759,6 @@ ServerBuildConfiguration
 ServerCPUBrand
 ServerCurTime
 ServerHideoutGameSystem
-ServerHitEntity
 ServerMemPeakRSS_MB
 ServerMemRSS_MB
 ServerPOPID
@@ -27990,6 +28051,7 @@ Set Start Touch Event
 Set Steering Mimics Entity
 Set Style
 Set System Inertia Scale
+Set T
 Set Target
 Set Target Entity
 Set Target Identifier Override
@@ -28035,6 +28097,7 @@ Set entity to the position of the provided T value of the spline (world space ve
 Set float value for an entity attribute.
 Set int value for an entity attribute.
 Set object render color (Alpha is ignored)
+Set only by the hideout ball: "reply" (thanks a watcher), "drop" (dropped a combo) or "careful" (watcher warns the juggler); plain pings never set it
 Set rendering on/off for an ehandle
 Set scale of entity's model.
 Set skin (int).
@@ -28111,6 +28174,7 @@ SetMaterialGroupHash( uint32 ): Set the material group hash of this entity.
 SetMaterialGroupMask
 SetMaterialGroupMask( uint64 ): Set the mesh group mask of this entity.
 SetMaxHealth
+SetMaxSpeed [speed=%.2f]
 SetModelScale
 SetMove [move=%s]
 SetOpvarFloatAll
@@ -28145,6 +28209,8 @@ SetRepeatedString
 SetRepeatedUInt32
 SetRepeatedUInt64
 SetReportedPosition
+SetRotateType [type=%s]
+SetRotatorTarget [target=%s]
 SetScriptOwnerEntity
 SetSingleMeshGroup
 SetSingleMeshGroup( string ): Set a single mesh group for this entity.
@@ -28155,6 +28221,7 @@ SetState
 SetStr
 SetStr(name, val) : sets the value of the convar to the string.
 SetTempVar 
+SetTimeToCompleteRotation [time=%.2f]
 SetTimeToReachMaxSpeed [time=%.2f]
 SetTimeToReachZeroSpeed [time=%.2f]
 SetVar V%d (%s) <- R%d
@@ -28200,7 +28267,6 @@ ShootDuration
 ShootDurationForMax
 ShootFrequency
 Shooter %s has %d active bullets\n
-ShooterSlot
 Shoots a server-side decal
 ShortChargeDamagePct
 ShortCooldown
@@ -28320,6 +28386,7 @@ Smooth curve decreasing slower as it approaches zero
 Snap Frame (%s)
 Snap To Start Pos
 Snap the 2nd target's position to target 1's position
+Snap the mover to the given T value on its path.
 SndOpEventGuid_t
 SnipeFOV
 SnipeZoomDuration
@@ -28704,6 +28771,7 @@ Stop Spark
 Stop Tilt
 Stop Waiting
 Stop Waiting For Actor
+Stop [angle=%.2f/%.2f returning=%d]
 Stop a sound event.
 Stop listening to a particular game event.
 Stop listening to all game events within a specific context.
@@ -29685,6 +29753,7 @@ Unable to start stat tracking for player %d stat %u\n
 Unassigned
 Unavailable
 Unblock Nav
+Undefined
 Unexpected character
 Unexpected character '%c' (0x%02X)
 Unexpected end of file expanding save game\n
@@ -29820,6 +29889,7 @@ Usage: citadel_bot_force_abandon <bot name> <bot name...>
 Usage: citadel_bot_kick <bot name> <bot name...>
 Usage: citadel_draw_trooper_path x,y,z x,y,z\n
 Usage: citadel_force_kill <troopers|neutrals|breakables|healing_snacks|guardians|walkers|base_guardians|shrines>\n
+Usage: citadel_hideout_ball_explode <juggles> [nodamage]\n
 Usage: citadel_spawn_parade_floats <x> <y> <z>\n
 Usage: create_explosion_damage <radius> <damage> [force_damage] [inner_radius_fraction] [x y z]\n
 Usage: create_radius_damage <radius> <damage> <nodebugdraw>\n
@@ -30357,6 +30427,10 @@ X9_62_PENTANOMIAL
 X9cm
 XY warp curve blowout detected! Falling back to LERP!
 Xbox VDP is not supported on this platform.
+Xmas 2026 Naughty
+Xmas 2026 Present 1
+Xmas 2026 Present 2
+Xmas 2026 Present 3
 YYYY
 YYYY-MM-DD
 YYYY-MM-DD hh:mm
@@ -30527,6 +30601,7 @@ ZoomTime
 [Tick %d]['%s'
 [Tick: %i] Generated procedural shatter debris model "%s"\n
 [WIP] Helping Hand has lost its VData or Ability - deleting
+[citadel_new_years_fireworks] starting show '%s' at %ds\n
 [dt %5.2f] velocity: %s
 [ex %5.2f] extrap  : frac %.6f%s
 [in %5.2f] interp  : frac %.6f%s
@@ -31265,6 +31340,7 @@ bad variant access
 bad version number
 bad write retry
 bad x509 filetype
+ball_apology
 ball_think
 ban_days
 bank_unique_id
@@ -31599,6 +31675,7 @@ capabilities
 capsule
 capsule drop fallback (%.1f, %.1f, %.1f): %s
 capture_progress
+careful
 carrot: along %.0f, drift %.0f, lane %.0f
 carry
 caseIgnoreIA5StringSyntax
@@ -31762,6 +31839,8 @@ citadel_gcmessages_server.proto
 citadel_guided_bot_match
 citadel_hero_demo_unlock_flex_slots
 citadel_hero_refresh
+citadel_hideout_ball_explode: %d juggles, radius %.0f, damage %.0f, knockback %.0f, color ( %.3f %.3f %.3f )\n
+citadel_hideout_ball_explode: no hideout ball found\n
 citadel_local_botmatch.cfg
 citadel_lose
 citadel_minion
@@ -31980,7 +32059,6 @@ corner_lean
 corporation_id
 corporations
 corrupt code
-corrupted_item_shop_spawn
 corruptitem
 cost
 could not bind to the requested symbol name
@@ -32425,6 +32503,7 @@ down
 draft
 drag_source
 drain_liquid
+drop
 dropped_necro_pickup
 dropped_soul_orb
 dsa not implemented
@@ -32479,6 +32558,7 @@ dynamic_attributes
 dynamic_cast< IProjectileOwner* >( pOwner )
 dynamic_recipe
 dynamic_recipe_component
+dynamic_weather
 dynlock
 eContent
 eContentType
@@ -33314,6 +33394,7 @@ graph_states
 gravity_scale
 greenwich_
 grenade
+grid_only
 ground check: best at (%.1f, %.1f, %.1f)
 ground check: no probe found a candidate
 ground check: up range %.0f down range %.0f
@@ -33505,9 +33586,14 @@ hide_styles_from_ui
 hide_tradecraftdelete
 hideout
 hideout_deadlock_logo
+hideout_juggle
 hideout_lobby_changed
 hideout_voted_sticker_jan2026_
 hideout_voted_sticker_sep2026_
+hideout_xmas_2026_coal
+hideout_xmas_2026_present%d_claimed
+hideout_xmas_2026_present%d_earned
+hideout_xmas_2026_present%d_opened
 highdamage
 highlight_instance_id
 highlight_node_id
@@ -33627,6 +33713,7 @@ ice_path_mesh_%i.vmesh
 ice_path_model_%s_%i.vmdl
 ice_path_phys_%i.vphys
 icepath_friendly_modifier
+icepathing
 icon_path
 icon_replacement
 icon_replacement_hero
@@ -33978,7 +34065,6 @@ inhibitPolicyMapping
 init
 init failed
 initial_position
-initial_spawn
 initialization error
 initialized
 initials
@@ -34220,6 +34306,7 @@ item_schema_initialized
 item_sets
 item_tier
 item_type_name
+itemchoice
 itemdraftclear
 itemdraftreroll
 itemdraftskip
@@ -34676,7 +34763,6 @@ m_strHostName
 m_tail != QUEUE_ITERATOR_INVALID
 m_unFrameFuncThreadID == unCurrentThread
 m_vecChatLines
-m_vecHitMismatches
 m_vecInitialVel %.2f %.2f %.2f
 m_vecLaneSwaps
 m_vecMidBossKills
@@ -35177,6 +35263,7 @@ modifier_citadel_halloween_mask
 modifier_citadel_hideout_intro
 modifier_citadel_hideout_intro_exit
 modifier_citadel_hideout_prop_edit
+modifier_citadel_hideout_viewing
 modifier_citadel_holding_golden_idol
 modifier_citadel_hookself
 modifier_citadel_hooktarget
@@ -35289,6 +35376,7 @@ modifier_citadel_unstick
 modifier_citadel_uppercutted
 modifier_citadel_vandaloverflow
 modifier_citadel_vandalsurge
+modifier_citadel_viewing_fireplace
 modifier_citadel_viper_stackingdebuff
 modifier_citadel_viper_venom_proc_watcher
 modifier_citadel_werewolf_leaping
@@ -35328,6 +35416,7 @@ modifier_deadpack_forcedtoairmovement
 modifier_deadpack_heat_pool
 modifier_deadpack_overloadedlaunch
 modifier_deadpack_rocketselfjump
+modifier_deadpack_shoot_sound
 modifier_deadpack_ultimate_goingdown
 modifier_deadpack_ultimate_target
 modifier_debuff_immunity
@@ -35385,6 +35474,7 @@ modifier_eternal_gift
 modifier_ethereal_bullets_buff
 modifier_ethereal_bullets_bullet_buff
 modifier_ethereal_bullets_watcher
+modifier_express_shot_intrinsic
 modifier_familiar_ai_physics
 modifier_familiar_attach_heal
 modifier_familiar_attach_launchoff
@@ -35425,6 +35515,7 @@ modifier_force_duck
 modifier_forge_mini_turret_innate_modifier
 modifier_frank_painaura
 modifier_frank_painaura_target
+modifier_frank_revive_cooldown_buff
 modifier_frank_reviving
 modifier_frank_selfzap
 modifier_frank_shockfullycharged
@@ -35574,6 +35665,7 @@ modifier_mod_disruptor
 modifier_movechesspiece
 modifier_movechesspiececooldown
 modifier_mystic_reverb_explosion
+modifier_mystic_reverb_lifesteal
 modifier_mystic_reverb_proc
 modifier_mystic_shot
 modifier_mystical_piano_aura
@@ -35759,6 +35851,7 @@ modifier_stabilizing_tripod_self_debuff
 modifier_stamina_regen_jump_reduction
 modifier_stance_active
 modifier_stasis_bomb_aura
+modifier_sticky_bomb_bonus_damage
 modifier_stimpak_regen
 modifier_stomp_debuff
 modifier_street_brawl_intro_player
@@ -35914,6 +36007,7 @@ morph_texture
 motd.txt
 movable_mesh_gravity_follows_rotation
 move
+move to t=%.3f
 move_down_lane
 move_rope has TextureScale greater than 10 at (%2.2f, %2.2f, %2.2f)\n
 move_rope has TextureScale less than 0.1 at (%2.2f, %2.2f, %2.2f)\n
@@ -36202,6 +36296,7 @@ no_key_required
 no_steam_server
 noclip OFF\n
 noclip ON\n
+nodamage
 node_data
 node_dest
 node_id_List
@@ -36642,6 +36737,7 @@ particles/weapon_fx/grenade_warning_aoe_friendly.vpcf
 particles/weapon_fx/sumo/exploding_bullets.vpcf
 particles/weapon_fx/tracers/gigawatt_chain_lightning_tracer.vpcf
 particles/weapon_fx/tracers/shotgun_weapon_tracer_impact_dust.vpcf
+particles/weapon_fx/weapon_grenade_explosion.vpcf
 particles_list
 partners
 partyName
@@ -36854,6 +36950,7 @@ player_test_prediction_smoothing: force move occured on server\n
 player_thrown
 player_used_ability
 player_used_item
+playerchoice
 playercontroller
 playerhealth
 playerhealthfrac
@@ -37321,6 +37418,7 @@ replays/discarded
 replays/discarded/%s
 replays/pending_upload
 replays/recent
+reply
 report
 report_card_bronze
 report_card_gold
@@ -37517,7 +37615,6 @@ scale_function_tech_duration
 scale_function_tech_range
 scale_function_tech_range_floored
 scale_function_tech_range_rounded
-scale_size
 scenefilecache
 scenes/%s%s*.*
 scenes/%s.vcd
@@ -37953,6 +38050,7 @@ snapshot
 snd_mouth
 snipe_power
 snmpv2
+snow
 socket
 socket 1
 socket 10
@@ -39178,6 +39276,7 @@ xAttachOffset
 xBU*
 xTransform
 xform
+xmas_present_claim
 xp_orb
 xp_orb_generic
 xp_orb_idol_dropoff

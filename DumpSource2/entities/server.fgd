@@ -3772,9 +3772,12 @@
 		10 : "k_eSeasonalEvent"
 		12 : "k_eRankedHub"
 		13 : "k_eServerCallback"
+		14 : "k_eClaimSeasonalEvent"
 		18 : "k_eHeroReleaseVoteInGame"
 		19 : "k_eVoiceLines"
+		20 : "k_eFireplaceViewing"
 	]
+	interact_particle(string) // FIELD_UTLSTRING m_strInteractParticle
 	world_panel(string) // FIELD_UTLSTRING m_strWorldPanelEntity
 	world_panel_opacity_curve(string) // FIELD_UTLSTRING m_strOpacityCurveString
 	output OnEndTouch(void)
@@ -3808,8 +3811,10 @@
 		10 : "k_eSeasonalEvent"
 		12 : "k_eRankedHub"
 		13 : "k_eServerCallback"
+		14 : "k_eClaimSeasonalEvent"
 		18 : "k_eHeroReleaseVoteInGame"
 		19 : "k_eVoiceLines"
+		20 : "k_eFireplaceViewing"
 	]
 ]
 
@@ -3995,18 +4000,7 @@
 // CCitadel_NewYears_Fireworks
 @PointClass base(prop_dynamic) = citadel_new_years_fireworks
 [
-	ShowDurationSeconds(integer) // FIELD_UINT32 m_unShowDurationSeconds
 	ShowDelaySeconds(integer) // FIELD_UINT32 m_unShowDelaySeconds
-	FireworkIntervalMin(float) // FIELD_FLOAT32 m_flFireworkIntervalMin
-	FireworkIntervalMax(float) // FIELD_FLOAT32 m_flFireworkIntervalMax
-	FireworkParticle1(string) // FIELD_UTLSTRING m_sFireworkParticle1
-	FireworkParticle2(string) // FIELD_UTLSTRING m_sFireworkParticle2
-	FireworkParticle3(string) // FIELD_UTLSTRING m_sFireworkParticle3
-	FireworkParticle4(string) // FIELD_UTLSTRING m_sFireworkParticle4
-	FireworkParticle5(string) // FIELD_UTLSTRING m_sFireworkParticle5
-	FireworkParticle6(string) // FIELD_UTLSTRING m_sFireworkParticle6
-	FireworkParticle7(string) // FIELD_UTLSTRING m_sFireworkParticle7
-	FireworkParticle8(string) // FIELD_UTLSTRING m_sFireworkParticle8
 	SoundName(string) // FIELD_STRING m_iszSoundName
 	StartSoundVerticalOffset(float) // FIELD_FLOAT32 m_flStartSoundVerticalOffset
 ]
@@ -6024,6 +6018,7 @@
 	distance_to_reach_zero_speed(float) // FIELD_FLOAT32 m_flDistanceToReachZeroSpeed
 	disable_deceleration_to_stop(boolean) // FIELD_BOOLEAN m_bDisableDecelerationToStop
 	time_to_blend_to_new_orientation(float) // FIELD_FLOAT32 m_flTimeToBlendToNewOrientation
+	transition_orientation_correction_time(float) // FIELD_FLOAT32 m_flTransitionOrientationCorrectionTime
 	start_forward_sound(sound) // FIELD_SOUNDNAME m_iszStartForwardSound
 	loop_forward_sound(sound) // FIELD_SOUNDNAME m_iszLoopForwardSound
 	stop_forward_sound(sound) // FIELD_SOUNDNAME m_iszStopForwardSound
@@ -6119,6 +6114,7 @@
 	input SetOrientationMode(integer) // PVAL_INT param
 	input SetSpeed(float) // PVAL_FLOAT param
 	input SetSpeedImmediate(float) // PVAL_FLOAT param
+	input SetT(float) : "Snap the mover to the given T value on its path." // PVAL_FLOAT flT, Pulse node
 	input SetTimeToBlendToNewOrientation(float) // PVAL_FLOAT param
 	input SetTimeToReachMaxSpeed(float) // PVAL_FLOAT param
 	input SetTimeToReachZeroSpeed(float) // PVAL_FLOAT param
@@ -6139,6 +6135,7 @@
 	input Unpause(void)
 	output OnMovementEnd(void)
 	output OnNodePassed(string) // PVAL_STRING param
+	output OnRemove(void)
 	output OnStart(void)
 	output OnStartForward(void)
 	output OnStartReverse(void)
@@ -8572,6 +8569,7 @@
 	tracking_speed(float) // FIELD_FLOAT32 m_flTrackingSpeed
 	deploy_time(float) // FIELD_FLOAT32 m_flDeployTime
 	attack_delay(float) // FIELD_FLOAT32 m_flAttackDelay
+	deploying_ability(target_destination) // FIELD_EHANDLE m_hDeployingAbility
 ]
 
 // CNPC_MidBoss
@@ -8701,6 +8699,7 @@
 		1 : "TGoesUp"
 		2 : "TGoesDown"
 	]
+	always_reevaluate_path(boolean) // FIELD_BOOLEAN m_bAlwaysReevaluateSpline
 ]
 
 // CPathMover

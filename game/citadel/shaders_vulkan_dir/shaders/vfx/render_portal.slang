@@ -54,7 +54,7 @@ VS
 	float3 g_vJitterAmplitudesYB1 < Range3(0, 0, 0, 64, 64, 64); UiType(VectorText); UiGroup("Jitter Vertices"); >;
 	float3 g_vJitterAmplitudesZA1 < Default3(0, 0, 4); Range3(0, 0, 0, 64, 64, 64); UiType(VectorText); UiGroup("Jitter Vertices"); >;
 	float3 g_vJitterAmplitudesZB1 < Range3(0, 0, 0, 64, 64, 64); UiType(VectorText); UiGroup("Jitter Vertices"); >;
-	float3 g_vJitterExpression < Range3(-1024, -1024, -1024, 1024, 1024, 1024); UiType(VectorText); UiGroup("Jitter Vertices"); >;
+	float3 g_vJitterExpression1 < Range3(-1024, -1024, -1024, 1024, 1024, 1024); UiType(VectorText); UiGroup("Jitter Vertices"); >;
 	float3 g_vJitterFrequenciesA1 < Default3(0.02, 0.04, 0.08); Range3(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5); UiType(VectorText); UiGroup("Jitter Vertices"); >;
 	float3 g_vJitterFrequenciesB1 < Default3(0.05, 0.09, 0.17); Range3(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5); UiType(VectorText); UiGroup("Jitter Vertices"); >;
 	

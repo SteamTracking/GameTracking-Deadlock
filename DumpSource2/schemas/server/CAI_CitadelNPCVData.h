@@ -1,7 +1,7 @@
 // MHasKV3TransferPolymorphicClassname
 class CAI_CitadelNPCVData : public CAI_BaseNPCVData
 {
-	CUtlOrderedMap< EAbilitySlots_t, CSubclassName< 4 > > m_mapBoundAbilities;
+	CUtlOrderedMap< EAbilitySlots_t, CSubclassName< 5 > > m_mapBoundAbilities;
 	bool m_bSpawnOnGround;
 	// MPropertyStartGroup = "Ranges"
 	float32 m_flSightRangePlayers;

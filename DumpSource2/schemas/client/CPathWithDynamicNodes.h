@@ -4,4 +4,5 @@ class CPathWithDynamicNodes : public CPathSimple
 	CTransform m_xInitialPathWorldToLocal;
 	DirectionAlongSimplePath_t m_eDesiredDirection;
 	bool m_bIgnoreParentRotation;
+	bool m_bAlwaysReevaluateSpline;
 };

@@ -1,7 +1,7 @@
 // MHasKV3TransferPolymorphicClassname
 class CNPC_BaseDefenseSentryVData : public CNPC_SimpleAnimatingAIVData
 {
-	CSubclassName< 4 > m_AbilityWeapon;
+	CSubclassName< 5 > m_AbilityWeapon;
 	// MPropertyStartGroup = "Visuals"
 	CResourceNameTyped< CWeakHandle< InfoForResourceTypeIParticleSystemDefinition > > m_SentryExplosionParticle;
 	// MPropertyStartGroup = "Gameplay"
