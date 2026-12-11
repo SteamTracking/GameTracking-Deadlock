@@ -19,6 +19,7 @@ class CitadelItemVData : public CitadelAbilityVData
 	bool m_bDisabledForBots;
 	// MPropertyFriendlyName = "Allow Item Stacking"
 	bool m_bAllowItemStacking; // = true
+	bool m_bNotPurchasable;
 	// MPropertyFriendlyName = "Corrupted Item"
 	CorruptedItemInfo_t m_CorruptedItemInfo;
 	CUtlVector< CSubclassName< 5 > > m_vecComponentItems;
