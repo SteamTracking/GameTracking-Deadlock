@@ -8,6 +8,7 @@ class CCitadel_Ability_PrimaryWeapon : public C_CitadelBaseAbility
 	int32 m_iBonusClip;
 	int32 m_nNumContinuousShots;
 	GameTime_t m_flContinuousShotStartTime;
+	bool m_bFiringFromAltFire;
 	float32 m_flSpreadPenalty;
 	GameTime_t m_flZoomTime;
 	GameTime_t m_flZoomOutTime;

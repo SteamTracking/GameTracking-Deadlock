@@ -45,6 +45,8 @@ class CitadelAbilityProperty_t
 	bool m_bCanSetTokenOverride;
 	// MPropertyDescription = "If set, will be used for the conditional localization token lookup instead of [ItemName]_conditional"
 	CUtlString m_strConditionalLocTokenOverride;
+	CUtlString m_strTechPowerFromWeaponDamageLocToken;
+	bool m_bTechPowerFromWeaponDamageConvertValue;
 	// MPropertyDescription = "Do we round the value down? i.e. 2.8 will be 2"
 	bool m_bRoundDown;
 	// MPropertyDescription = "Is this value used to determine damage?"

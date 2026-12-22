@@ -47,9 +47,21 @@ class CitadelGenericData_t
 	int32[6] m_nItemPricePerTier;
 	// MPropertyDescription = "Souls charged to corrupt an owned item of each tier.  Items can override this with m_nSoulCostOverride."
 	int32[6] m_nItemCorruptionPricePerTier;
+	int32 m_nActiveItemSlotCount; // = 4
 	// MPropertyStartGroup = "Corrupted Items"
 	// MPropertyDescription = "Downsides rolled onto every corruptible item at match start.  The networked id is the index into this list, so only ever append."
 	CUtlVector< CorruptedPenaltyDef_t > m_vecCorruptedPenaltyDefs;
+	// MPropertyStartGroup = "Christmas Broker"
+	// MPropertyDescription = "Match time (minutes) when each tier of Christmas Broker items gets stocked, by EModTier_t. Only tiers 1-4 are used, times must be ascending."
+	float32[6] m_flChristmasBrokerStockMinutesPerTier; // = [ 0, 5, 10, 20, 30, 0 ]
+	// MPropertyDescription = "Soul cost of a Christmas Broker item per tier, by EModTier_t"
+	int32[6] m_nChristmasBrokerItemPricePerTier;
+	int32 m_nChristmasBrokerItemSlotCount; // = 4
+	int32 m_nChristmasBrokerActiveItemSlotCount; // = 5
+	CUtlVector< ChristmasBrokerSetOffer_t > m_vecChristmasBrokerSetOffers;
+	EModTier_t m_eChristmasBrokerPickAnnouncementMinTier; // = "EModTier_4"
+	float32 m_flChristmasBrokerShoppingProtectionTime; // = 30
+	float32 m_flChristmasBrokerShoppingProtectionDelay; // = 4
 	// MPropertyStartGroup = ""
 	// MPropertyStartGroup = "Neutral Camps"
 	// MPropertyDescription = "Meters from a neutral camp within which its respawn timer is shown in the world."

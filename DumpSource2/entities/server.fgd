@@ -3549,6 +3549,16 @@
 [
 ]
 
+// CCitadel_BreakableProp_NoPeekingPresent
+@PointClass base(citadel_breakable_prop) = citadel_breakable_prop_no_peeking_present
+[
+]
+
+// CCitadel_BreakableProp_NotASnowman
+@PointClass base(citadel_breakable_prop) = citadel_breakable_prop_not_a_snowman
+[
+]
+
 // CCitadel_BreakableProp_ParadeFloatBox
 @PointClass base(citadel_breakable_prop) = citadel_breakable_prop_parade_float_box
 [
@@ -3595,6 +3605,11 @@
 	lifetime(float) // FIELD_FLOAT32 m_flLifetime
 	chesspiece_state(integer) // FIELD_INT32 m_iChessPieceState
 	chesspiece_type(integer) // FIELD_INT32 m_iChessPieceType
+]
+
+// CCitadelClientPickup
+@PointClass base(baseanimgraph) = citadel_client_pickup
+[
 ]
 
 // CCitadelConfigurableTrackedProjectile
@@ -3755,7 +3770,6 @@
 	[
 		0 : "k_eHideoutUse"
 		1 : "k_eAbilityMelee"
-		2 : "k_eHideoutLookAndUse"
 	]
 	hideout_action(intchoices) : "hideout_action" : : "" = // FIELD_INT32 m_eHideoutAction (EHideoutButtonAction)
 	[
@@ -3768,7 +3782,7 @@
 		6 : "k_eExit"
 		7 : "k_eNews"
 		8 : "k_eHeroReleaseVote"
-		9 : "k_eFireEntityOutput"
+		9 : "k_eClientCallback"
 		10 : "k_eSeasonalEvent"
 		12 : "k_eRankedHub"
 		13 : "k_eServerCallback"
@@ -3776,8 +3790,33 @@
 		18 : "k_eHeroReleaseVoteInGame"
 		19 : "k_eVoiceLines"
 		20 : "k_eFireplaceViewing"
+		30 : "k_eInspectProp"
+	]
+	alt_interact_loc_string(string) // FIELD_UTLSTRING m_strAltInteractLocString
+	alt_hideout_action(intchoices) : "alt_hideout_action" : : "" = // FIELD_INT32 m_eAltHideoutAction (EHideoutButtonAction)
+	[
+		0 : "k_eNone"
+		1 : "k_ePlay"
+		2 : "k_eWatch"
+		3 : "k_eHeroes"
+		4 : "k_eLearn"
+		5 : "k_eResources"
+		6 : "k_eExit"
+		7 : "k_eNews"
+		8 : "k_eHeroReleaseVote"
+		9 : "k_eClientCallback"
+		10 : "k_eSeasonalEvent"
+		12 : "k_eRankedHub"
+		13 : "k_eServerCallback"
+		14 : "k_eClaimSeasonalEvent"
+		18 : "k_eHeroReleaseVoteInGame"
+		19 : "k_eVoiceLines"
+		20 : "k_eFireplaceViewing"
+		30 : "k_eInspectProp"
 	]
 	interact_particle(string) // FIELD_UTLSTRING m_strInteractParticle
+	inspect_title(string) // FIELD_UTLSTRING m_strInspectTitle
+	inspect_description(string) // FIELD_UTLSTRING m_strInspectDescription
 	world_panel(string) // FIELD_UTLSTRING m_strWorldPanelEntity
 	world_panel_opacity_curve(string) // FIELD_UTLSTRING m_strOpacityCurveString
 	output OnEndTouch(void)
@@ -3807,7 +3846,7 @@
 		6 : "k_eExit"
 		7 : "k_eNews"
 		8 : "k_eHeroReleaseVote"
-		9 : "k_eFireEntityOutput"
+		9 : "k_eClientCallback"
 		10 : "k_eSeasonalEvent"
 		12 : "k_eRankedHub"
 		13 : "k_eServerCallback"
@@ -3815,6 +3854,7 @@
 		18 : "k_eHeroReleaseVoteInGame"
 		19 : "k_eVoiceLines"
 		20 : "k_eFireplaceViewing"
+		30 : "k_eInspectProp"
 	]
 ]
 
@@ -6644,6 +6684,12 @@
 // CCitadel_Ability_GenericPerson_4
 @PointClass base(citadel_base_ability) = genericperson_ability_4
 [
+]
+
+// CCitadelGhostOfChristmasPresentClonePlayerPawn
+@PointClass base(player) = ghost_of_christmas_present_clone
+[
+	ghost_owner(target_destination) // FIELD_EHANDLE m_hGhostOwner
 ]
 
 // CCitadel_Projectile_Guided_Arrow
@@ -9776,6 +9822,11 @@
 [
 ]
 
+// CCitadel_Projectile_JackInTheBox
+@PointClass base(citadel_projectile) = projectile_jack_in_the_box
+[
+]
+
 // CProjectile_Necro_ZombieWall_Projectile
 @PointClass base(citadel_projectile) = projectile_necro_zombiewall_projectile
 [
@@ -9788,6 +9839,16 @@
 
 // CProjectile_Rolling_FireBall
 @PointClass base(citadel_projectile) = projectile_rolling_fireball
+[
+]
+
+// CCitadel_Projectile_RollingSnowball
+@PointClass base(citadel_projectile) = projectile_rolling_snowball
+[
+]
+
+// CCitadel_Projectile_SantasSleigh
+@PointClass base(citadel_projectile) = projectile_santas_sleigh
 [
 ]
 
@@ -11087,6 +11148,11 @@
 [
 ]
 
+// CCitadel_Item_AdventCalendar
+@PointClass base(CCitadel_Item) = upgrade_advent_calendar
+[
+]
+
 // CCitadel_Upgrade_AerialAssault
 @PointClass base(CCitadel_Item) = upgrade_aerial_assault
 [
@@ -11132,6 +11198,11 @@
 [
 ]
 
+// CCitadel_Item_BoxingDay
+@PointClass base(CCitadel_Item) = upgrade_boxing_day
+[
+]
+
 // CCitadel_ArmorUpgrade_BulletArmorReductionAura
 @PointClass base(CCitadel_Item) = upgrade_bullet_armor_reduction_aura
 [
@@ -11152,6 +11223,11 @@
 [
 ]
 
+// CCitadel_Item_CandyCaneHook
+@PointClass base(CCitadel_Item) = upgrade_candy_cane_hook
+[
+]
+
 // CItemCapacitor
 @PointClass base(CCitadel_Item) = upgrade_capacitor
 [
@@ -11167,8 +11243,28 @@
 [
 ]
 
+// CCitadel_Item_CharityKettle
+@PointClass base(CCitadel_Item) = upgrade_charity_kettle
+[
+]
+
 // CCitadel_Item_CheatDeath
 @PointClass base(CCitadel_Item) = upgrade_cheat_death
+[
+]
+
+// CCitadel_Item_ChristmasMiracle
+@PointClass base(CCitadel_Item) = upgrade_christmas_miracle
+[
+]
+
+// CCitadel_Item_ChristmasSnare
+@PointClass base(CCitadel_Item) = upgrade_christmas_snare
+[
+]
+
+// CCitadel_Item_ChristmasTruce
+@PointClass base(CCitadel_Item) = upgrade_christmas_truce
 [
 ]
 
@@ -11214,6 +11310,11 @@
 
 // CCitadel_ArmorUpgrade_DamageRecycler
 @PointClass base(CCitadel_Item) = upgrade_damage_recycler
+[
+]
+
+// CCitadel_Item_DashAwayAll
+@PointClass base(CCitadel_Item) = upgrade_dash_away_all
 [
 ]
 
@@ -11282,6 +11383,31 @@
 [
 ]
 
+// CCitadel_Item_GhostOfChristmasPast
+@PointClass base(CCitadel_Item) = upgrade_ghost_of_christmas_past
+[
+]
+
+// CCitadel_Item_GhostOfChristmasYetToCome
+@PointClass base(CCitadel_Item) = upgrade_ghost_of_christmas_yet_to_come
+[
+]
+
+// CCitadel_Item_GiftExchange
+@PointClass base(CCitadel_Item) = upgrade_gift_exchange
+[
+]
+
+// CCitadel_Item_GiftOfTheMagi
+@PointClass base(CCitadel_Item) = upgrade_gift_of_the_magi
+[
+]
+
+// CCitadel_Item_GingerbreadMan
+@PointClass base(CCitadel_Item) = upgrade_gingerbread_man
+[
+]
+
 // CCitadel_WeaponUpgrade_GlassCannon
 @PointClass base(CCitadel_Item) = upgrade_glass_cannon
 [
@@ -11342,6 +11468,16 @@
 [
 ]
 
+// CCitadel_Item_HomeForChristmas
+@PointClass base(CCitadel_Item) = upgrade_home_for_christmas
+[
+]
+
+// CCitadel_Item_IcicleDrop
+@PointClass base(CCitadel_Item) = upgrade_icicle_drop
+[
+]
+
 // CCitadel_WeaponUpgrade_InfiniteMagazine
 @PointClass base(CCitadel_Item) = upgrade_infinitemagazine
 [
@@ -11357,6 +11493,31 @@
 [
 ]
 
+// CCitadel_Item_JackInTheBox
+@PointClass base(CCitadel_Item) = upgrade_jack_in_the_box
+[
+]
+
+// CCitadel_Item_Krampusnacht
+@PointClass base(CCitadel_Item) = upgrade_krampusnacht
+[
+]
+
+// CCitadel_Item_LetterToSanta
+@PointClass base(CCitadel_Item) = upgrade_letter_to_santa
+[
+]
+
+// CCitadel_Item_LongWintersNap
+@PointClass base(CCitadel_Item) = upgrade_long_winters_nap
+[
+]
+
+// CCitadel_Item_LumpOfCoal
+@PointClass base(CCitadel_Item) = upgrade_lump_of_coal
+[
+]
+
 // CCitadel_Upgrade_MagicCarpet
 @PointClass base(CCitadel_Item) = upgrade_magic_carpet
 [
@@ -11364,6 +11525,11 @@
 
 // CCitadel_ArmorUpgrade_MetalSkin
 @PointClass base(CCitadel_Item) = upgrade_metal_skin
+[
+]
+
+// CCitadel_Item_Mistletoe
+@PointClass base(CCitadel_Item) = upgrade_mistletoe
 [
 ]
 
@@ -11382,8 +11548,28 @@
 [
 ]
 
+// CCitadel_Item_NaughtyList
+@PointClass base(CCitadel_Item) = upgrade_naughty_list
+[
+]
+
+// CCitadel_Item_NewYearsCountdown
+@PointClass base(CCitadel_Item) = upgrade_new_years_countdown
+[
+]
+
 // CCitadel_WeaponUpgrade_CultistSacrifice
 @PointClass base(CCitadel_Item) = upgrade_non_player_bonus_sacrifice
+[
+]
+
+// CCitadel_Item_NorthWind
+@PointClass base(CCitadel_Item) = upgrade_north_wind
+[
+]
+
+// CCitadel_Item_NotASnowman
+@PointClass base(CCitadel_Item) = upgrade_not_a_snowman
 [
 ]
 
@@ -11404,6 +11590,11 @@
 
 // CCitadel_Item_PhantomStrike
 @PointClass base(CCitadel_Item) = upgrade_phantom_strike
+[
+]
+
+// CCitadel_Item_Popgun
+@PointClass base(CCitadel_Item) = upgrade_popgun
 [
 ]
 
@@ -11472,6 +11663,36 @@
 [
 ]
 
+// CCitadel_Item_RollingSnowball
+@PointClass base(CCitadel_Item) = upgrade_rolling_snowball
+[
+]
+
+// CCitadel_Item_SantasSleigh
+@PointClass base(CCitadel_Item) = upgrade_santas_sleigh
+[
+]
+
+// CCitadel_Item_SantasSuit
+@PointClass base(CCitadel_Item) = upgrade_santas_suit
+[
+]
+
+// CCitadel_Item_ScroogesLedger
+@PointClass base(CCitadel_Item) = upgrade_scrooges_ledger
+[
+]
+
+// CCitadel_Item_SecondHelpings
+@PointClass base(CCitadel_Item) = upgrade_second_helpings
+[
+]
+
+// CCitadel_Item_SecretSanta
+@PointClass base(CCitadel_Item) = upgrade_secret_santa
+[
+]
+
 // CCitadel_Item_SelfBuffModifier
 @PointClass base(CCitadel_Item) = upgrade_self_buff_modifier
 [
@@ -11487,6 +11708,11 @@
 [
 ]
 
+// CCitadel_Item_ShakeTheGlobe
+@PointClass base(CCitadel_Item) = upgrade_shake_the_globe
+[
+]
+
 // CCitadel_ArmorUpgrade_Shrink_Ray
 @PointClass base(CCitadel_Item) = upgrade_shrink_ray
 [
@@ -11497,8 +11723,23 @@
 [
 ]
 
+// CCitadel_Item_SixGeeseALaying
+@PointClass base(CCitadel_Item) = upgrade_six_geese_a_laying
+[
+]
+
 // CCitadel_ArmorUpgrade_SlowImmunity
 @PointClass base(CCitadel_Item) = upgrade_slow_immunity
+[
+]
+
+// CCitadel_Item_SnowDay
+@PointClass base(CCitadel_Item) = upgrade_snow_day
+[
+]
+
+// CCitadel_Item_Snowblind
+@PointClass base(CCitadel_Item) = upgrade_snowblind
 [
 ]
 
@@ -11509,6 +11750,11 @@
 
 // CCitadel_WeaponUpgrade_SpellslingerHeadshots
 @PointClass base(CCitadel_Item) = upgrade_spellslinger_headshots
+[
+]
+
+// CCitadel_Item_SpikedEggnog
+@PointClass base(CCitadel_Item) = upgrade_spiked_eggnog
 [
 ]
 
@@ -11527,8 +11773,23 @@
 [
 ]
 
+// CCitadel_Item_StarOfWonder
+@PointClass base(CCitadel_Item) = upgrade_star_of_wonder
+[
+]
+
 // CCitadel_Item_Stasis_Bomb
 @PointClass base(upgrade_self_bubble) = upgrade_stasis_bomb
+[
+]
+
+// CCitadel_Item_StaticSweater
+@PointClass base(CCitadel_Item) = upgrade_static_sweater
+[
+]
+
+// CCitadel_Item_SugarCookie
+@PointClass base(CCitadel_Item) = upgrade_sugar_cookie
 [
 ]
 
@@ -11557,8 +11818,23 @@
 [
 ]
 
+// CCitadel_Item_ToAllAGoodNight
+@PointClass base(CCitadel_Item) = upgrade_to_all_a_good_night
+[
+]
+
 // CCitadel_Item_TrophyCollector
 @PointClass base(CCitadel_Item) = upgrade_trophy_collector
+[
+]
+
+// CCitadel_Item_TwoTurtleDoves
+@PointClass base(CCitadel_Item) = upgrade_two_turtle_doves
+[
+]
+
+// CCitadel_Item_UglySweater
+@PointClass base(CCitadel_Item) = upgrade_ugly_sweater
 [
 ]
 
@@ -11602,8 +11878,28 @@
 [
 ]
 
+// CCitadel_Item_WhiteElephant
+@PointClass base(CCitadel_Item) = upgrade_white_elephant
+[
+]
+
+// CCitadel_Item_WhiteElephantGift
+@PointClass base(CCitadel_Item) = upgrade_white_elephant_gift
+[
+]
+
+// CCitadel_Item_WishYouWereHere
+@PointClass base(CCitadel_Item) = upgrade_wish_you_were_here
+[
+]
+
 // CItem_WitheringWhip
 @PointClass base(upgrade_tracking_projectile_apply_modifier) = upgrade_withering_whip
+[
+]
+
+// CCitadel_Item_YuleLog
+@PointClass base(CCitadel_Item) = upgrade_yule_log
 [
 ]
 

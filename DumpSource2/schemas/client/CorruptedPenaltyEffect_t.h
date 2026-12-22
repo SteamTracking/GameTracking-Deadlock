@@ -11,4 +11,6 @@ class CorruptedPenaltyEffect_t
 	CUtlString m_strCSSClass;
 	// MPropertyDescription = "When false the effect is applied but never shown.  Used for hidden twins such as tech radius or heal amp regen."
 	bool m_bDisplay; // = true
+	bool m_bNoVariance;
+	CUtlString m_strRolledValueIncrement;
 };

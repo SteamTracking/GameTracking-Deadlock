@@ -4,6 +4,8 @@ class CCitadel_Ability_Baba_BubblingBrew_VData : public CitadelAbilityVData
 	// MPropertyStartGroup = "Modifiers"
 	CEmbeddedSubclass< CCitadelModifier > m_BuffModifier;
 	CEmbeddedSubclass< CCitadelModifier > m_DebuffModifier;
+	CEmbeddedSubclass< CCitadelModifier > m_WeaponDamageBuffModifier;
+	CEmbeddedSubclass< CCitadelModifier > m_WeaponDamageDebuffModifier;
 	CEmbeddedSubclass< CCitadelModifier > m_PullModifier;
 	// MPropertyStartGroup = "Visuals"
 	CResourceNameTyped< CWeakHandle< InfoForResourceTypeIParticleSystemDefinition > > m_ExplosionParticle;

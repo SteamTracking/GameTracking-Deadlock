@@ -52,6 +52,8 @@ class CCitadelModifierVData : public CModifierVData
 	CUtlVector< EModifierValue > m_vecAlwaysShowInStatModifierUI;
 	// MPropertyDescription = "When set, this modifier is left out of the active stat rows entirely.  For buffs that already present themselves with their own HUD entry and would otherwise be listed twice."
 	bool m_bHideInStatModifierUI;
+	// MPropertyDescription = "When set, show a Red Circle and Slash over the Icon"
+	bool m_bShowProhibitedSymbol;
 	// MPropertyStartGroup = "Responses"
 	CCitadelModifierResponseRules_t m_OnCreateResponse;
 	// MPropertyStartGroup = "Camera"

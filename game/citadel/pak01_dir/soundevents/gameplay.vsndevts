@@ -546,17 +546,19 @@
 		vsnd_files = "sounds/seasonal/winter/model_train/model_train_stop_crossing_lp.vsnd"
 		vsnd_duration = 0.991562
 	}
+	Seasonal.Pickup.PresentOpen = 
+	{
+		base = "Base.Pickup"
+		volume = 0.0
+		vsnd_files = "sounds/seasonal/winter/pickup_gift_open.vsnd"
+		vsnd_duration = 4.376757
+	}
 	Seasonal.NyeCelebrate.Fireworks.Bed = 
 	{
-		base = "Base.MapObjective"
-		limiter_global_event_distance_on = true
-		limiter_global_event_distance_max = 1.0
-		volume = 6.0
-		distance_hpf_on = 0.0
-		occlusion_scale = 0.0
+		base = "Base.SeasonalEvent"
+		position_force_from_player = true
+		volume = 4.0
 		volume_fade_out = 3.0
-		spread_max_value = 0.0
-		spread_min_value = 0.0
 		vsnd_files = 
 		[
 			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_bed.vsnd",
@@ -565,7 +567,7 @@
 	}
 	Seasonal.NyeCelebrate.Fireworks.BoomBig = 
 	{
-		base = "Base.MapObjective"
+		base = "Base.SeasonalEvent"
 		volume = -9.0
 		pitch_rand_min = -0.1
 		pitch_rand_max = 0.3
@@ -586,11 +588,11 @@
 			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_07.vsnd",
 			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_08.vsnd",
 		]
-		vsnd_duration = 5.30619
+		vsnd_duration = 6.414422
 	}
 	Seasonal.NyeCelebrate.Fireworks.BoomMed = 
 	{
-		base = "Base.MapObjective"
+		base = "Base.SeasonalEvent"
 		volume = -9.0
 		pitch = 1.5
 		pitch_rand_min = -0.1
@@ -613,7 +615,7 @@
 			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_07.vsnd",
 			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_08.vsnd",
 		]
-		vsnd_duration = 5.30619
+		vsnd_duration = 6.414422
 	}
 	Seasonal.NyeCelebrate.Fireworks.Rand = 
 	{
@@ -621,25 +623,33 @@
 		base = 
 		[
 			{
-				event_name = "Base.MapObjective"
+				event_name = "Base.SeasonalEvent"
 				field_name = "citadel_default_3d"
 			},
 		]
+		block_duration = 0.05
+		max_distance_recipient_filter = 6000.0
+		volume_falloff_use_curve_editor = false
+		volume_falloff_min = 2500
+		volume_falloff_max = 3500
+		volume_falloff_floor = 1.0
+		hrtf_on = 0.0
 		distance_hpf_on = 0.0
-		occlusion_scale = 0.2
+		distance_lpf_on = 1.0
+		occlusion_scale = 0.1
 		spread_max_value = 0.0
 		spread_min_value = 0.0
 		limiter_global_event_distance_on = true
-		limiter_global_event_distance_max = 15.0
-		volume_fade_out = 0.25
-		probability_block = 0.0
+		limiter_global_event_distance_max = 30.0
+		volume_fade_out = 2.0
+		probability_block = 0.15
 		probability_big = 0.25
-		vol_big_db = -3.0
-		vol_med_db = -9.0
-		pitch_big = 1.0
+		vol_big_db = -7.0
+		vol_med_db = -13.0
+		pitch_big = 0.9
 		pitch_rand_max_big = 0.3
 		pitch_rand_min_big = -0.1
-		pitch_med = 1.5
+		pitch_med = 1.1
 		pitch_rand_max_med = 0.1
 		pitch_rand_min_med = -0.1
 		vsnd_files = 
@@ -652,8 +662,54 @@
 			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_06.vsnd",
 			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_07.vsnd",
 			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_08.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_09.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_10.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_11.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_12.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_13.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_14.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_15.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_16.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_17.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_18.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_19.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_20.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_21.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_22.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_23.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_24.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_boom_25.vsnd",
 		]
-		vsnd_duration = 5.30619
+		track_3.track_percent_chance_to_play = 0.1
+		track_3.vsnd_track_vol_offset_db = 0.0
+		track_3.track_vsnd_files = 
+		[
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_01.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_02.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_03.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_04.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_05.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_06.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_07.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_08.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_09.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_10.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_11.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_12.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_13.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_14.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_15.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_16.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_17.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_18.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_19.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_20.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_21.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_22.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_23.vsnd",
+			"sounds/seasonal/new_year/fireworks/seasonal_fireworks_sweetener_24.vsnd",
+		]
+		vsnd_duration = 6.414422
 	}
 	Thanksgiving.Parade.Float.Hit.Invulnerable = 
 	{

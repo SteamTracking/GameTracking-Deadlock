@@ -1,6 +1,6 @@
 class CCitadelPlayerPawn : public CCitadelPlayerPawnBase
 {
-	int32[43] m_arrGoldSources;
+	int32[47] m_arrGoldSources;
 	QAngle m_angClientCamera;
 	QAngle m_angEyeAngles;
 	QAngle m_angLockedEyeAngles;

@@ -195,6 +195,7 @@ $SPECULARSCALE
 +camdistance
 +cammousemove
 +chatwheel
++citadel_interact
 +citadel_menu_back
 +citadel_swtich_player_cam
 +in_ability_instant_ping
@@ -226,6 +227,7 @@ $SPECULARSCALE
 -camdistance
 -cammousemove
 -chatwheel
+-citadel_interact
 -citadel_swtich_player_cam
 -in_ability_instant_ping
 -in_ability_ping
@@ -347,6 +349,7 @@ $SPECULARSCALE
 3D Sound of the prop taking damage
 3D ambient sound that plays while the prop is alive
 7 Segment
+<1-4> Play one of the four Christmas Broker arrival announcements without changing his stock. 1 = he opens shop with Tier 1, 2-4 = new supply of Tier 2-4.
 <Account ID>
 <Account ID> <MMR> Sets the MMR of the specified account
 <Account ID> Clear recent cheat reports on this account.
@@ -389,6 +392,7 @@ $SPECULARSCALE
 <team number> - Lock the flex slots for a team (or both teams if you omit the team number)
 <team number> - Unlock the flex slots for a team (or both teams if you omit the team number)
 <type> Dumps the contents of the currently subscribed caches of a particular type
+<vmdl> Shows the hideout Inspect Prop popup for a model.
 <xp> [BookID=1] Grants the specified amount of XP to the book
 > this is a large delta
 A
@@ -1049,6 +1053,7 @@ AlwaysNetwork
 Amber Material Group Name
 Ambient Sound
 Ambient noise energy to serve as a floor for reflection energy.
+Ambient snow in the healing area. CP1 = ( radius, 1, 1 )
 AmbientParticleSettings_t
 Ambisonics order to use for convolution reverb. 0th order = 1 channel, 1st order = 4 channels.
 Ambisonics order to use for simulating reverb.
@@ -1331,6 +1336,7 @@ AudioManager
 AudioOffset
 AudioUtil
 Aura - Modifier to Apply
+Aura placed where the owner died
 AuraCenterType_t
 AuraShapeType_t
 Author Texture As Gradient
@@ -1563,6 +1569,7 @@ Blue channel of the color used for the part of an enemy health bar just lost to 
 Blue with Blue as Alpha
 BlurFilterType_t
 Blurry up through this distance.
+Bobs per second while hovering.
 Body
 Body Group
 Body Group Setting
@@ -2384,6 +2391,8 @@ CCitadelBulletRedirectVolumeVData
 CCitadelBulletTimeWarp
 CCitadelBulletTimeWarpVData
 CCitadelCatapultTrigger
+CCitadelClientPickup
+CCitadelClientPickupVData
 CCitadelClimbRopeTrigger
 CCitadelConfigurableTrackedProjectile
 CCitadelControlPointTrigger
@@ -2406,6 +2415,8 @@ CCitadelGaffer
 CCitadelGameRules
 CCitadelGameRulesProxy
 CCitadelGamerules*
+CCitadelGhostOfChristmasPresentClonePlayerPawn
+CCitadelGhostOfChristmasPresentClone_MovementServices
 CCitadelHeroComponent
 CCitadelHeroLoader
 CCitadelHeroModelGameData_t
@@ -3253,6 +3264,10 @@ CCitadel_BreakablePropVData
 CCitadel_BreakableProp_GraphController
 CCitadel_BreakableProp_Hideout
 CCitadel_BreakableProp_HideoutVData
+CCitadel_BreakableProp_NoPeekingPresent
+CCitadel_BreakableProp_NoPeekingPresentVData
+CCitadel_BreakableProp_NotASnowman
+CCitadel_BreakableProp_NotASnowmanVData
 CCitadel_BreakableProp_ParadeFloatBox
 CCitadel_BreakableProp_ParadeFloatBoxVData
 CCitadel_BreakableProp_PunchableTroll
@@ -3298,19 +3313,31 @@ CCitadel_Item_AOERoot
 CCitadel_Item_AOE_Tech_Shield
 CCitadel_Item_AOE_Tech_ShieldVData
 CCitadel_Item_ActiveReload
+CCitadel_Item_AdventCalendar
 CCitadel_Item_ArcticBlast
 CCitadel_Item_ArcticBlast_VData
 CCitadel_Item_Aura_Base
 CCitadel_Item_BaseProjectileAOEModifier
 CCitadel_Item_BaseProjectileAOEModifierVData
+CCitadel_Item_BoxingDay
 CCitadel_Item_Bubble
 CCitadel_Item_BubbleVData
 CCitadel_Item_Camouflage
+CCitadel_Item_CandyCaneHook
+CCitadel_Item_CandyCaneHookVData
 CCitadel_Item_CelestialGuidance
 CCitadel_Item_CelestialGuidanceVData
 CCitadel_Item_Charge_Mastery
+CCitadel_Item_CharityKettle
+CCitadel_Item_CharityKettleVData
 CCitadel_Item_CheatDeath
 CCitadel_Item_CheatDeathVData
+CCitadel_Item_ChristmasMiracle
+CCitadel_Item_ChristmasMiracleVData
+CCitadel_Item_ChristmasSnare
+CCitadel_Item_ChristmasSnareVData
+CCitadel_Item_ChristmasTruce
+CCitadel_Item_ChristmasTruceVData
 CCitadel_Item_ColdFront
 CCitadel_Item_ColdFrontVData
 CCitadel_Item_ComboBreaker
@@ -3319,6 +3346,8 @@ CCitadel_Item_Containment
 CCitadel_Item_ContainmentVData
 CCitadel_Item_DPS_Aura
 CCitadel_Item_DPS_Aura_VData
+CCitadel_Item_DashAwayAll
+CCitadel_Item_DashAwayAllVData
 CCitadel_Item_Disarm
 CCitadel_Item_Disarm_VData
 CCitadel_Item_Discord_Aura
@@ -3332,19 +3361,53 @@ CCitadel_Item_Electric_SlippersVData
 CCitadel_Item_Empty
 CCitadel_Item_FocusLens
 CCitadel_Item_FocusLens_VData
+CCitadel_Item_GhostOfChristmasPast
+CCitadel_Item_GhostOfChristmasPastVData
+CCitadel_Item_GhostOfChristmasYetToCome
+CCitadel_Item_GhostOfChristmasYetToComeVData
+CCitadel_Item_GiftExchange
+CCitadel_Item_GiftExchangeVData
+CCitadel_Item_GiftOfTheMagi
+CCitadel_Item_GingerbreadMan
+CCitadel_Item_GingerbreadManVData
 CCitadel_Item_GooseEgg
 CCitadel_Item_GuardianWard
 CCitadel_Item_GuardianWard_VData
 CCitadel_Item_HealthRegenAura
 CCitadel_Item_HealthRegenAuraVData
+CCitadel_Item_HomeForChristmas
+CCitadel_Item_HomeForChristmasVData
+CCitadel_Item_IcicleDrop
+CCitadel_Item_IcicleDropVData
 CCitadel_Item_Intensifying_Clip
+CCitadel_Item_JackInTheBox
+CCitadel_Item_JackInTheBoxVData
+CCitadel_Item_Krampusnacht
+CCitadel_Item_KrampusnachtVData
+CCitadel_Item_LetterToSanta
+CCitadel_Item_LetterToSantaVData
+CCitadel_Item_LongWintersNap
+CCitadel_Item_LongWintersNapVData
+CCitadel_Item_LumpOfCoal
+CCitadel_Item_LumpOfCoalVData
+CCitadel_Item_Mistletoe
+CCitadel_Item_MistletoeVData
 CCitadel_Item_ModDisruptor
 CCitadel_Item_ModDisruptorVData
 CCitadel_Item_Mystic_Regeneration
 CCitadel_Item_Mystic_RegenerationVData
+CCitadel_Item_NaughtyList
+CCitadel_Item_NewYearsCountdown
+CCitadel_Item_NewYearsCountdownVData
+CCitadel_Item_NorthWind
+CCitadel_Item_NorthWindVData
+CCitadel_Item_NotASnowman
+CCitadel_Item_NotASnowmanVData
 CCitadel_Item_NullificationAura
 CCitadel_Item_NullificationAuraVData
 CCitadel_Item_PhantomStrike
+CCitadel_Item_Popgun
+CCitadel_Item_PopgunVData
 CCitadel_Item_PowerShard
 CCitadel_Item_PrismBlast
 CCitadel_Item_PrismBlastVData
@@ -3362,27 +3425,66 @@ CCitadel_Item_Refresher
 CCitadel_Item_RejuvTrackingProjectile
 CCitadel_Item_RescueBeam
 CCitadel_Item_RescueBeamVData
+CCitadel_Item_RollingSnowball
+CCitadel_Item_RollingSnowballVData
+CCitadel_Item_SantasSleigh
+CCitadel_Item_SantasSleighVData
+CCitadel_Item_SantasSuit
+CCitadel_Item_SantasSuitVData
+CCitadel_Item_ScroogesLedger
+CCitadel_Item_SecondHelpings
+CCitadel_Item_SecondHelpingsVData
+CCitadel_Item_SecretSanta
+CCitadel_Item_SecretSantaVData
 CCitadel_Item_SelfBuffModifier
 CCitadel_Item_SelfBuffModifierVData
 CCitadel_Item_ShadowStep
 CCitadel_Item_ShadowStepVData
 CCitadel_Item_ShadowStrike
 CCitadel_Item_ShadowStrikeVData
+CCitadel_Item_ShakeTheGlobe
+CCitadel_Item_ShakeTheGlobeVData
 CCitadel_Item_SingleTargetStun
+CCitadel_Item_SixGeeseALaying
+CCitadel_Item_SixGeeseALayingVData
+CCitadel_Item_SnowDay
+CCitadel_Item_SnowDayVData
+CCitadel_Item_Snowblind
+CCitadel_Item_SnowblindVData
+CCitadel_Item_SpikedEggnog
+CCitadel_Item_SpikedEggnogVData
 CCitadel_Item_SpiritSap
 CCitadel_Item_SpiritSap_VData
+CCitadel_Item_StarOfWonder
+CCitadel_Item_StarOfWonderVData
 CCitadel_Item_StasisBomb_Aura
 CCitadel_Item_Stasis_Bomb
 CCitadel_Item_Stasis_BombVData
+CCitadel_Item_StaticSweater
+CCitadel_Item_StaticSweaterVData
+CCitadel_Item_SugarCookie
+CCitadel_Item_SugarCookieVData
 CCitadel_Item_TechCleave
 CCitadel_Item_TechCleaveVData
 CCitadel_Item_TechDamagePulse
 CCitadel_Item_TechDamagePulseVData
+CCitadel_Item_ToAllAGoodNight
+CCitadel_Item_ToAllAGoodNightVData
 CCitadel_Item_TrackingProjectileApplyModifier
 CCitadel_Item_TrackingProjectileApplyModifierVData
 CCitadel_Item_TrophyCollector
 CCitadel_Item_TrophyCollectorVData
+CCitadel_Item_TwoTurtleDoves
+CCitadel_Item_TwoTurtleDovesVData
+CCitadel_Item_UglySweater
+CCitadel_Item_UglySweaterVData
 CCitadel_Item_WarpStone
+CCitadel_Item_WhiteElephant
+CCitadel_Item_WhiteElephantGift
+CCitadel_Item_WhiteElephantGiftVData
+CCitadel_Item_WhiteElephantVData
+CCitadel_Item_WishYouWereHere
+CCitadel_Item_YuleLog
 CCitadel_KothCashIn
 CCitadel_KothCashInVData
 CCitadel_Magic_Beam_Blocker
@@ -3404,6 +3506,8 @@ CCitadel_Modifier_AcolytesGlove
 CCitadel_Modifier_AcolytesGlove_VData
 CCitadel_Modifier_ActiveDisarm_SpiritSteal
 CCitadel_Modifier_ActiveDisarm_SpiritSteal_VData
+CCitadel_Modifier_AdventCalendar_Levels
+CCitadel_Modifier_AdventCalendar_LevelsVData
 CCitadel_Modifier_Aerial_Assault
 CCitadel_Modifier_Aerial_Assault_Watcher
 CCitadel_Modifier_AfterburnWatcher
@@ -3536,6 +3640,9 @@ CCitadel_Modifier_Boss_Damage_ProtectionVData
 CCitadel_Modifier_BoucePadVData
 CCitadel_Modifier_Bounce_Pad_Ally
 CCitadel_Modifier_Bounce_Pad_Stomp
+CCitadel_Modifier_BoxingDay_PresentBuff
+CCitadel_Modifier_BoxingDay_Proc
+CCitadel_Modifier_BoxingDay_ProcVData
 CCitadel_Modifier_BoxingGlove
 CCitadel_Modifier_BoxingGloveVData
 CCitadel_Modifier_BreakableMeleeShield
@@ -3595,6 +3702,8 @@ CCitadel_Modifier_Cadence_SleepingVData
 CCitadel_Modifier_Camouflage_Invis
 CCitadel_Modifier_CanDamageMidBoss
 CCitadel_Modifier_CanDamageTier3Phase2
+CCitadel_Modifier_CandyCaneHook_Pull
+CCitadel_Modifier_CandyCaneHook_PullVData
 CCitadel_Modifier_CapacitorSlowDebuff
 CCitadel_Modifier_CardToss_StackingResistShred
 CCitadel_Modifier_CatapultDamageWatcher
@@ -3611,6 +3720,9 @@ CCitadel_Modifier_ChargedBomb
 CCitadel_Modifier_ChargedBombVData
 CCitadel_Modifier_ChargedTackleActive
 CCitadel_Modifier_ChargedTacklePrepare
+CCitadel_Modifier_CharityKettle_DonorBonus
+CCitadel_Modifier_CharityKettle_DonorBonusVData
+CCitadel_Modifier_CharityKettle_RecipientChoice
 CCitadel_Modifier_Charmed
 CCitadel_Modifier_CharmedVData
 CCitadel_Modifier_CharmedWraps
@@ -3635,6 +3747,20 @@ CCitadel_Modifier_Chessmaster_NearbyCasterVData
 CCitadel_Modifier_Chessmaster_QueenHoldInPlace
 CCitadel_Modifier_Chessmaster_QueenHoldInPlaceVData
 CCitadel_Modifier_Chessmaster_StackingSpiritResistReduction
+CCitadel_Modifier_ChristmasBroker
+CCitadel_Modifier_ChristmasBroker_Shopping
+CCitadel_Modifier_ChristmasBroker_ShoppingVData
+CCitadel_Modifier_ChristmasCracker_AllyPull
+CCitadel_Modifier_ChristmasCracker_Popped
+CCitadel_Modifier_ChristmasCracker_Proc
+CCitadel_Modifier_ChristmasCracker_ProcVData
+CCitadel_Modifier_ChristmasMorning_Intrinsic
+CCitadel_Modifier_ChristmasMorning_IntrinsicVData
+CCitadel_Modifier_ChristmasSnare_Gravity
+CCitadel_Modifier_ChristmasSnare_TangledTogether
+CCitadel_Modifier_ChristmasSnare_TangledTogetherVData
+CCitadel_Modifier_ChristmasTruce
+CCitadel_Modifier_ChristmasTruceVData
 CCitadel_Modifier_ChronoSwap_BubbleMove
 CCitadel_Modifier_ChronoSwap_BubbleMoveVData
 CCitadel_Modifier_Chrono_KineticCarbine
@@ -3717,6 +3843,8 @@ CCitadel_Modifier_DebuffImmunity
 CCitadel_Modifier_DebuffImmunityVData
 CCitadel_Modifier_DebugIsVisibleToEnemyTeam
 CCitadel_Modifier_DebugScale
+CCitadel_Modifier_DeepFreezeRounds_Proc
+CCitadel_Modifier_DeepFreezeRounds_ProcVData
 CCitadel_Modifier_DeflectingArmor
 CCitadel_Modifier_DeflectingArmorVData
 CCitadel_Modifier_DelayedApply
@@ -3770,6 +3898,9 @@ CCitadel_Modifier_EconMaterialSwapVData
 CCitadel_Modifier_EconModelSwap
 CCitadel_Modifier_EconModelSwapVData
 CCitadel_Modifier_EconVData
+CCitadel_Modifier_EightMaidsAMilking_Barrier
+CCitadel_Modifier_EightMaidsAMilking_Overheal
+CCitadel_Modifier_EightMaidsAMilking_OverhealVData
 CCitadel_Modifier_EldritchShot
 CCitadel_Modifier_EldritchShotVData
 CCitadel_Modifier_ElectricSlippers
@@ -3889,6 +4020,20 @@ CCitadel_Modifier_GarbageAuraTarget
 CCitadel_Modifier_GarbageAuraTargetModifierVData
 CCitadel_Modifier_GhostBloodShard
 CCitadel_Modifier_GhostBloodShardDebuffVData
+CCitadel_Modifier_GhostOfChristmasPast_History
+CCitadel_Modifier_GhostOfChristmasPast_HistoryVData
+CCitadel_Modifier_GhostOfChristmasPresent_Ghost
+CCitadel_Modifier_GhostOfChristmasPresent_GhostVData
+CCitadel_Modifier_GhostOfChristmasPresent_Watcher
+CCitadel_Modifier_GhostOfChristmasPresent_WatcherVData
+CCitadel_Modifier_GhostOfChristmasYetToCome_Doom
+CCitadel_Modifier_GhostOfChristmasYetToCome_DoomVData
+CCitadel_Modifier_GhostOfChristmasYetToCome_Vision
+CCitadel_Modifier_GhostOfChristmasYetToCome_VisionVData
+CCitadel_Modifier_GiftOfTheMagi
+CCitadel_Modifier_GiftOfTheMagiVData
+CCitadel_Modifier_GiftOfTheMagi_Gift
+CCitadel_Modifier_GiftOfTheMagi_Received
 CCitadel_Modifier_GlassCannonKillBonus
 CCitadel_Modifier_Glitch
 CCitadel_Modifier_GoatCharging
@@ -3920,6 +4065,7 @@ CCitadel_Modifier_Gunslinger_WallStunVData
 CCitadel_Modifier_HalloweenCandyBuff
 CCitadel_Modifier_HalloweenMask
 CCitadel_Modifier_HalloweenMaskVData
+CCitadel_Modifier_HandWarmers
 CCitadel_Modifier_HauntWatcher
 CCitadel_Modifier_HauntWatcherVData
 CCitadel_Modifier_Haunt_Damage
@@ -3987,6 +4133,12 @@ CCitadel_Modifier_IcePath_Explode
 CCitadel_Modifier_IcePath_Explode_VData
 CCitadel_Modifier_IcePath_Friendly
 CCitadel_Modifier_IcePath_TechPowerLinger
+CCitadel_Modifier_IcicleDrop_Falling
+CCitadel_Modifier_IcicleDrop_FallingVData
+CCitadel_Modifier_IcicleDrop_IcePatch
+CCitadel_Modifier_IcicleDrop_IcePatchVData
+CCitadel_Modifier_IcicleRounds_Proc
+CCitadel_Modifier_IcicleRounds_ProcVData
 CCitadel_Modifier_IdolCashInTimer
 CCitadel_Modifier_IdolReturnTimer
 CCitadel_Modifier_Idol_Return
@@ -4018,6 +4170,7 @@ CCitadel_Modifier_ItemPickupAuraVData
 CCitadel_Modifier_ItemPickupTimer
 CCitadel_Modifier_ItemPunchable_Rejuv
 CCitadel_Modifier_ItemPunchable_RejuvVData
+CCitadel_Modifier_ItemSellChoice
 CCitadel_Modifier_ItemWalkBack
 CCitadel_Modifier_ItemWalkBackVData
 CCitadel_Modifier_Item_AOESilence
@@ -4027,6 +4180,10 @@ CCitadel_Modifier_Item_Bleeding_Bullets_ActiveVData
 CCitadel_Modifier_Item_Bleeding_Bullets_DamageOverTime
 CCitadel_Modifier_Item_HealthNova
 CCitadel_Modifier_Item_SmokeBomb_PreCast
+CCitadel_Modifier_JackInTheBox_Trap
+CCitadel_Modifier_JackInTheBox_TrapVData
+CCitadel_Modifier_JollyOldElf_Intrinsic
+CCitadel_Modifier_JollyOldElf_IntrinsicVData
 CCitadel_Modifier_Kelvin_Frozen
 CCitadel_Modifier_Killing_Blow_Glow
 CCitadel_Modifier_Killing_Blow_GlowVData
@@ -4035,10 +4192,13 @@ CCitadel_Modifier_KnockbackAura
 CCitadel_Modifier_Knockdown
 CCitadel_Modifier_KothTrooperBuff
 CCitadel_Modifier_KothTrooperBuffVData
+CCitadel_Modifier_Krampusnacht_Rattled
 CCitadel_Modifier_LashGrappleEnemy_Debuff
 CCitadel_Modifier_LashGrappleTarget
 CCitadel_Modifier_Lash_Flog_Debuff
 CCitadel_Modifier_LearningHeroAbility
+CCitadel_Modifier_LetterToSanta_Delivery
+CCitadel_Modifier_LetterToSanta_Wish
 CCitadel_Modifier_LifeDrain
 CCitadel_Modifier_LifeDrainVData
 CCitadel_Modifier_LifeSteal
@@ -4057,6 +4217,8 @@ CCitadel_Modifier_LockDown_Debuff
 CCitadel_Modifier_Lockdown_BulletResist
 CCitadel_Modifier_LongRangeSlowingTech_Proc
 CCitadel_Modifier_LongRangeSlowingTech_ProcVData
+CCitadel_Modifier_LongWintersNap_Asleep
+CCitadel_Modifier_LongWintersNap_AsleepVData
 CCitadel_Modifier_Low_Health_Glow
 CCitadel_Modifier_Low_Health_GlowVData
 CCitadel_Modifier_LuggageDrag
@@ -4097,6 +4259,11 @@ CCitadel_Modifier_Mirage_SandPhantom_Proc
 CCitadel_Modifier_Mirage_SandPhantom_ProcReady
 CCitadel_Modifier_Mirage_SandPhantom_ProcReady_VData
 CCitadel_Modifier_Mirage_SandPhantom_Proc_VData
+CCitadel_Modifier_Mistletoe_Link
+CCitadel_Modifier_Mistletoe_LinkVData
+CCitadel_Modifier_Mistletoe_MeetInTheMiddle
+CCitadel_Modifier_Mistletoe_MeetInTheMiddleVData
+CCitadel_Modifier_Mistletoe_Rescue
 CCitadel_Modifier_MobileResupply
 CCitadel_Modifier_MobileResupplyAura
 CCitadel_Modifier_MobileResupplyVData
@@ -4130,6 +4297,10 @@ CCitadel_Modifier_Nano_PredatoryStatueTarget
 CCitadel_Modifier_Nano_PredatoryStatueTargetVData
 CCitadel_Modifier_Nano_PredatoryStatueVData
 CCitadel_Modifier_Nano_Shadow_Debuff
+CCitadel_Modifier_NaughtyList_Mark
+CCitadel_Modifier_NaughtyList_MarkVData
+CCitadel_Modifier_NaughtyList_Watcher
+CCitadel_Modifier_NaughtyList_WatcherVData
 CCitadel_Modifier_NearDeathFX
 CCitadel_Modifier_NearDeathFXVData
 CCitadel_Modifier_Near_Climbable_Rope
@@ -4181,9 +4352,20 @@ CCitadel_Modifier_Neutral_LobBook_Aura
 CCitadel_Modifier_Neutral_ShotCounter
 CCitadel_Modifier_Neutral_ShotCounterVData
 CCitadel_Modifier_Neutral_Spore_Aura
+CCitadel_Modifier_NewYearsCountdown_Countdown
+CCitadel_Modifier_NewYearsCountdown_CountdownVData
 CCitadel_Modifier_Nikuman
 CCitadel_Modifier_NoCatapult
+CCitadel_Modifier_NoPeeking_Hider
+CCitadel_Modifier_NoPeeking_HiderVData
 CCitadel_Modifier_NonPlayerCamera
+CCitadel_Modifier_NorthWind_Stream
+CCitadel_Modifier_NorthWind_StreamVData
+CCitadel_Modifier_NorthWind_Windswept
+CCitadel_Modifier_NotASnowman_Hidden
+CCitadel_Modifier_NotASnowman_HiddenVData
+CCitadel_Modifier_NotASnowman_Occupied
+CCitadel_Modifier_NotASnowman_Spirit
 CCitadel_Modifier_NullificationAuraAOE
 CCitadel_Modifier_NullificationAuraAOE_VData
 CCitadel_Modifier_Nurse_AdrenalineRush_Base
@@ -4203,6 +4385,8 @@ CCitadel_Modifier_Nurse_LeechTherapy_Ally
 CCitadel_Modifier_Nurse_LeechTherapy_StackBonus
 CCitadel_Modifier_Nurse_LeechTherapy_Target
 CCitadel_Modifier_Nurse_LeechTherapy_Target_VData
+CCitadel_Modifier_Nutcracker_Proc
+CCitadel_Modifier_Nutcracker_ProcVData
 CCitadel_Modifier_Objective_BulletReistVData
 CCitadel_Modifier_Objective_Bullet_Resist
 CCitadel_Modifier_Objective_HealthGrowth
@@ -4225,6 +4409,10 @@ CCitadel_Modifier_PatronsBlessingProcWatcher
 CCitadel_Modifier_PatronsBlessingProcWatcherVData
 CCitadel_Modifier_PatronsBlessingTarget
 CCitadel_Modifier_PauseUnPause
+CCitadel_Modifier_Peppermint_Proc
+CCitadel_Modifier_Peppermint_ProcVData
+CCitadel_Modifier_Peppermint_StaminaStolen
+CCitadel_Modifier_Peppermint_StaminaStolenVData
 CCitadel_Modifier_PerchedPredatorDrag
 CCitadel_Modifier_PermanentPickup
 CCitadel_Modifier_PermanentPickupVData
@@ -4236,6 +4424,7 @@ CCitadel_Modifier_PlayerChoice
 CCitadel_Modifier_PlayerDisconnected
 CCitadel_Modifier_PlayerPinged
 CCitadel_Modifier_PoisonJar_Debuff
+CCitadel_Modifier_Popgun_LowGravity
 CCitadel_Modifier_PowerGenerator
 CCitadel_Modifier_PowerJump
 CCitadel_Modifier_PowerSurge
@@ -4321,6 +4510,8 @@ CCitadel_Modifier_RespawnCreditVData
 CCitadel_Modifier_RestorativeGoo
 CCitadel_Modifier_ReturnFire
 CCitadel_Modifier_ReturnFireVData
+CCitadel_Modifier_ReturnToSender_Reflect
+CCitadel_Modifier_ReturnToSender_ReflectVData
 CCitadel_Modifier_Ricochet_
 CCitadel_Modifier_Ricochet_VData
 CCitadel_Modifier_RocketBarrageVolley
@@ -4339,8 +4530,23 @@ CCitadel_Modifier_Rutger_Pulse_Target
 CCitadel_Modifier_Rutger_Pulse_VData
 CCitadel_Modifier_SalvoBullet
 CCitadel_Modifier_SalvoBulletVData
+CCitadel_Modifier_SantasSuit_ChimneyProof
+CCitadel_Modifier_SantasWorkshop_Buff
+CCitadel_Modifier_SantasWorkshop_Watcher
+CCitadel_Modifier_SantasWorkshop_WatcherVData
 CCitadel_Modifier_ScalingPowerUp
 CCitadel_Modifier_ScalingPowerUpVData
+CCitadel_Modifier_ScroogesLedger_Entry
+CCitadel_Modifier_ScroogesLedger_EntryVData
+CCitadel_Modifier_ScroogesLedger_Proc
+CCitadel_Modifier_ScroogesLedger_ProcVData
+CCitadel_Modifier_SecondHelpings_KillBonus
+CCitadel_Modifier_SecondHelpings_KillBonusVData
+CCitadel_Modifier_SecretSanta
+CCitadel_Modifier_SecretSanta_Debt
+CCitadel_Modifier_SecretSanta_GiftChoice
+CCitadel_Modifier_SecretSanta_GiftWaiting
+CCitadel_Modifier_SecretSanta_ReturnGiftWaiting
 CCitadel_Modifier_SecureSouls
 CCitadel_Modifier_SecureSoulsVData
 CCitadel_Modifier_ServerOnly
@@ -4352,6 +4558,8 @@ CCitadel_Modifier_Shadow_Step
 CCitadel_Modifier_Shadow_Strike_Debuff
 CCitadel_Modifier_Shadow_Strike_Invis
 CCitadel_Modifier_Shadow_Strike_Watcher
+CCitadel_Modifier_ShakeTheGlobe_Airborne
+CCitadel_Modifier_ShakeTheGlobe_AirborneVData
 CCitadel_Modifier_ShakedownPulse
 CCitadel_Modifier_ShakedownPulseVData
 CCitadel_Modifier_Shield
@@ -4379,6 +4587,8 @@ CCitadel_Modifier_SilencerProcActive
 CCitadel_Modifier_SilencerProcActiveVData
 CCitadel_Modifier_Siphon_Bullets_Watcher
 CCitadel_Modifier_Siphon_Bullets_WatcherVData
+CCitadel_Modifier_SixGeeseALaying_Intrinsic
+CCitadel_Modifier_SixGeeseALaying_IntrinsicVData
 CCitadel_Modifier_Sleep
 CCitadel_Modifier_SleepBomb_Asleep
 CCitadel_Modifier_SleepBomb_Aura
@@ -4386,6 +4596,10 @@ CCitadel_Modifier_SleepDaggerAsleepVData
 CCitadel_Modifier_SleepDagger_Asleep
 CCitadel_Modifier_SleepDagger_Drowsy
 CCitadel_Modifier_SleepDagger_Drowsy_VData
+CCitadel_Modifier_SleighBell_Mark
+CCitadel_Modifier_SleighBell_MarkVData
+CCitadel_Modifier_SleighBell_Watcher
+CCitadel_Modifier_SleighBell_WatcherVData
 CCitadel_Modifier_Slide_Debuff
 CCitadel_Modifier_Slow
 CCitadel_Modifier_SlowImmunity
@@ -4397,11 +4611,23 @@ CCitadel_Modifier_SlowingTech_ProcVData
 CCitadel_Modifier_SmokeBomb_Invis
 CCitadel_Modifier_SmokeGrenade
 CCitadel_Modifier_SmokeGrenadeVData
+CCitadel_Modifier_SnowAngel_Aura
+CCitadel_Modifier_SnowAngel_AuraVData
+CCitadel_Modifier_SnowAngel_Watcher
+CCitadel_Modifier_SnowAngel_WatcherVData
+CCitadel_Modifier_SnowDay_Frozen
+CCitadel_Modifier_SnowDay_FrozenVData
+CCitadel_Modifier_SnowShovel
+CCitadel_Modifier_SnowShovelVData
+CCitadel_Modifier_Snowblind_Whiteout
+CCitadel_Modifier_Snowblind_WhiteoutVData
 CCitadel_Modifier_SpeedBoost
 CCitadel_Modifier_SpeedBoostVData
 CCitadel_Modifier_SpellShield_Buff
 CCitadel_Modifier_Spellbreaker
 CCitadel_Modifier_Spellbreaker_VData
+CCitadel_Modifier_SpikedEggnog_Buff
+CCitadel_Modifier_SpikedEggnog_BuffVData
 CCitadel_Modifier_SpilledBloodThinker
 CCitadel_Modifier_SpilledBloodThinkerVData
 CCitadel_Modifier_Spin
@@ -4424,6 +4650,8 @@ CCitadel_Modifier_Stabilizing_Tripod
 CCitadel_Modifier_Stabilizing_Tripod_Self_Debuff
 CCitadel_Modifier_StanceActive
 CCitadel_Modifier_StanceActiveVData
+CCitadel_Modifier_StarOfWonder_Pillar
+CCitadel_Modifier_StarOfWonder_PillarVData
 CCitadel_Modifier_StatStealBase
 CCitadel_Modifier_StatStealBaseVData
 CCitadel_Modifier_StaticCharge
@@ -4434,15 +4662,21 @@ CCitadel_Modifier_StickyBombBonusDamage
 CCitadel_Modifier_StickyBombOnGround
 CCitadel_Modifier_StickyBombOnGroundVData
 CCitadel_Modifier_Stimpak_regen
+CCitadel_Modifier_StockingStuffer
+CCitadel_Modifier_StockingStufferVData
 CCitadel_Modifier_StompDebuff
 CCitadel_Modifier_StormCloud
 CCitadel_Modifier_StreetBrawlTrooper
 CCitadel_Modifier_StreetBrawl_Phase
 CCitadel_Modifier_StreetBrawl_Phase_VData
+CCitadel_Modifier_StrokeOfMidnight_Clock
+CCitadel_Modifier_StrokeOfMidnight_ClockVData
 CCitadel_Modifier_Stunned
 CCitadel_Modifier_StunnedVData
 CCitadel_Modifier_Succor_Move
 CCitadel_Modifier_Succor_MoveVData
+CCitadel_Modifier_SugarCookie_Rush
+CCitadel_Modifier_SugarCookie_RushVData
 CCitadel_Modifier_SuperAcolytesGlove
 CCitadel_Modifier_SuperAcolytesGlove_VData
 CCitadel_Modifier_SuperNeutralChargeActive
@@ -4527,6 +4761,10 @@ CCitadel_Modifier_Tier3_DamagePulseVData
 CCitadel_Modifier_TimeWall_Aura
 CCitadel_Modifier_TimeWall_AuraVData
 CCitadel_Modifier_TinyCharacter
+CCitadel_Modifier_ToAllAGoodNight_Asleep
+CCitadel_Modifier_ToAllAGoodNight_AsleepVData
+CCitadel_Modifier_ToAllAGoodNight_Cheer
+CCitadel_Modifier_ToAllAGoodNight_CheerVData
 CCitadel_Modifier_TossUp
 CCitadel_Modifier_TrapperPoisonJar_Aura
 CCitadel_Modifier_Trapper_Immobilize
@@ -4546,6 +4784,9 @@ CCitadel_Modifier_TurnCameraToTarget
 CCitadel_Modifier_UIAbilityHudNotificaiton
 CCitadel_Modifier_UIAbilityHudNotificaitonVData
 CCitadel_Modifier_UIHudMessage
+CCitadel_Modifier_UglySweater_Taunted
+CCitadel_Modifier_UglySweater_Wearer
+CCitadel_Modifier_UglySweater_WearerVData
 CCitadel_Modifier_UltCombo_BonusHealth
 CCitadel_Modifier_UltCombo_BonusHealthVData
 CCitadel_Modifier_UltCombo_Self
@@ -4615,6 +4856,9 @@ CCitadel_Modifier_Warden_HighAlert
 CCitadel_Modifier_Warden_RiotProtocol
 CCitadel_Modifier_Warden_RiotProtocol_CastDelay
 CCitadel_Modifier_Warden_RiotProtocol_EnemyDebuff
+CCitadel_Modifier_WarmMittens
+CCitadel_Modifier_WarmMittensVData
+CCitadel_Modifier_WarmMittens_Warmed
 CCitadel_Modifier_WeaponEaterStack
 CCitadel_Modifier_WeaponPowerForHealth
 CCitadel_Modifier_WeaponPowerForHealthVData
@@ -4639,6 +4883,12 @@ CCitadel_Modifier_Werewolf_TransformationWatcher
 CCitadel_Modifier_Werewolf_TransformationWatcherVData
 CCitadel_Modifier_Werewolf_UnloadGun2
 CCitadel_Modifier_Werewolf_UnloadGun2VData
+CCitadel_Modifier_WhiteElephant_Holding
+CCitadel_Modifier_WindUpToy_Watcher
+CCitadel_Modifier_WindUpToy_WatcherVData
+CCitadel_Modifier_WindUpToy_WoundUp
+CCitadel_Modifier_WishYouWereHere_FrostProc
+CCitadel_Modifier_WishYouWereHere_FrostProcVData
 CCitadel_Modifier_Wraith_ProjectMind_Shield
 CCitadel_Modifier_Wraith_RapidFire
 CCitadel_Modifier_Wraith_RapidFireVData
@@ -4652,6 +4902,8 @@ CCitadel_Modifier_Wrecker_Ultimate_ThrowEnemy
 CCitadel_Modifier_WreckingBall_AutoThrow
 CCitadel_Modifier_WreckingBall_Debuff
 CCitadel_Modifier_Yamato_InfinitySlash_BuffTimer
+CCitadel_Modifier_YuleLog_Aura
+CCitadel_Modifier_YuleLog_AuraVData
 CCitadel_Modifier_ZiplineBoost
 CCitadel_Modifier_ZiplineBoostVData
 CCitadel_Modifier_ZiplineKnockdownImmune
@@ -4742,10 +4994,13 @@ CCitadel_Projectile_FeatherBoomerang
 CCitadel_Projectile_FortunaWeapon
 CCitadel_Projectile_Guided_Arrow
 CCitadel_Projectile_HookBlade
+CCitadel_Projectile_JackInTheBox
 CCitadel_Projectile_MagicBolt
 CCitadel_Projectile_Petrify
 CCitadel_Projectile_Pillar
 CCitadel_Projectile_RocketLauncher_Rocket
+CCitadel_Projectile_RollingSnowball
+CCitadel_Projectile_SantasSleigh
 CCitadel_Projectile_SettingSun
 CCitadel_Projectile_SpiderProjectile
 CCitadel_Projectile_Viscous_GooGrenade
@@ -6040,6 +6295,7 @@ CModifier_Baba_BubblingBrew_Buff_VData
 CModifier_Baba_BubblingBrew_GunDamage
 CModifier_Baba_BubblingBrew_GunDamage_VData
 CModifier_Baba_Bubbling_Brew_Debuff
+CModifier_Baba_Bubbling_Brew_WeaponDamageDebuff
 CModifier_Baba_ThreadPull
 CModifier_Baba_ThreadPull_VData
 CModifier_CheatDeathImmunity
@@ -7623,6 +7879,8 @@ C_Citadel_BaseProp_MidStairs
 C_Citadel_Bounce_Pad
 C_Citadel_BreakableProp
 C_Citadel_BreakableProp_Hideout
+C_Citadel_BreakableProp_NoPeekingPresent
+C_Citadel_BreakableProp_NotASnowman
 C_Citadel_BreakableProp_ParadeFloatBox
 C_Citadel_BreakableProp_PunchableTroll
 C_Citadel_CatAnimating
@@ -8303,6 +8561,7 @@ Cancels all ent_fire created outputs that are currently waiting for their delay 
 Candelas
 Candy
 Candy given to every player at the start of each Street Brawl round
+Cap on the height used for ground and wall traces (normally the snowball's radius). Keeps big snowballs from getting stuck on overhangs or climbing onto roofs.
 Capsule
 Capsule - Centered
 Capsule - Generic
@@ -8440,6 +8699,8 @@ ChoreoScriptedMoveTo_t
 ChoreoStrafeMode_t
 Choreography
 Christmas
+Christmas Broker
+ChristmasBrokerSetOffer_t
 Circ
 Circle
 Citadel Ambient Particle Settings
@@ -9296,6 +9557,7 @@ Defrag algorithm 0=Fast 1=Balanced 2=full 3=Extensive
 Degrees
 Degrees of camera deflection away from the thing we pressed on that force the radial open ahead of its delay. Degrees rather than pixels so the mouse sensitivity slider already normalises it. <= 0, ignore gesture angle don't open 
 Degrees per second the float turns to face along the zipline as it bends. 0 snaps to the new direction.
+Degrees per second.
 Degrees pitch to launch the ball up
 Degrees the float leans away from the shooter when pushed the full Max Shot Offset. The lean follows the push, so it eases in and drifts back with it. Negative leans toward the shooter instead. 0 turns the lean off.
 Delay
@@ -9662,6 +9924,7 @@ Don't skip more than N messages in a row when skipping in a demo file.
 Don't test validity of a lag comp restore, just do it.
 Don't turn towards velocity
 Don't use CPU applying small wind gusts to ropes when they're past this distance.
+Donations
 Dont Apply Decals to Owner
 DontMessageParent
 Door End Particle Color
@@ -10372,6 +10635,7 @@ EInCastDelay
 EInPostCast
 EIntraBurstCycleTime
 EInvalidDesc
+EItemCharityKettle
 EItemCooldown
 EItemCultistSacrifice
 EItemDraftOptionType
@@ -10380,8 +10644,11 @@ EItemDraftRerolls
 EItemEnhacementUsed
 EItemEnhancements
 EItemGooseEgg
+EItemNaughtyList
 EItemPurchase
 EItemSale
+EItemScroogesLedger
+EItemSixGeeseALaying
 EItemSlotType_Ability
 EItemSlotType_All
 EItemSlotType_Armor
@@ -10911,6 +11178,7 @@ EShopFilters_t
 EShopGroups
 EShopTab_AllItems
 EShopTab_Build
+EShopTab_ChristmasBroker
 EShopTab_END
 EShopTab_Invalid
 EShopTab_Recommended
@@ -10935,6 +11203,7 @@ ESlot_ActiveItem_1
 ESlot_ActiveItem_2
 ESlot_ActiveItem_3
 ESlot_ActiveItem_4
+ESlot_ActiveItem_5
 ESlot_ActiveItem_First
 ESlot_ActiveItem_Last
 ESlot_Cosmetic_1
@@ -11924,6 +12193,7 @@ Fading and culling
 Fail
 Fake Ent-Fire
 Fall To Ground Settings
+Fall acceleration after the snowball rolls off a ledge
 Fallback World Position
 Fallback values for unspecified style in steam input Glyphs. 0: Knockout, 1: Light, 2: Dark
 Fallback values for unspecified style in steam input Glyphs. 0: Not Solid, 1: Solid
@@ -12076,6 +12346,7 @@ Fire User Entity IO
 Fire a fatal error
 Fire an assertion failure
 Fire input {m_Input}
+Fire particle on the log
 Fire randomized unit queries through the cached and physics paths and compare results
 Fire while disarmed sound
 FireEvent
@@ -12642,6 +12913,7 @@ Give a supply of ammo for current weapon..\n
 Give all bots on a particular team gold
 Give item oriented to player angles.\n\tArguments: <item_name>
 Give item to player.\n\tArguments: <item_name>
+Give players a new broker offer every visit (normally one per stock tier)
 Give the shop search box keyboard focus when the shop opens
 Given a mapname and hammer uniqueid, reveal it in Hammer
 Gives a list of all currently open lessons.
@@ -13031,6 +13303,7 @@ Hop
 HorizJustification_e
 Horizontal Axis
 Horizontal Parameter
+Horizontal knockback speed applied to enemies the snowball hits
 Horizontal speed the leech is thrown with when it lets go of its victim
 Horizontal view punch per shot
 Host
@@ -13072,6 +13345,7 @@ How far back a target must dash during the melee attack delay window  in order t
 How far back before our current playback head in seconds to hold onto fragments.
 How far back the spectator camera should be
 How far down the lane 4 zipline, in units along its path, from the first node inside the move range the first parade float spawns. The rest are spaced on from there.
+How far down to trace for ground to put the snow angel on
 How far each resampled point is pushed sideways into open space. 0 disables the scatter.
 How far forward from the plane of hero and camera forward to move the shoot position
 How far forward the mantle will move the player onto the ledge
@@ -13115,6 +13389,7 @@ How health per second when out of combat?
 How high a step up we'll take
 How high the maximum mantle is
 How logn does the player icon linger on the minimap after they die
+How long (seconds) the caster can be stuck before the pull is cancelled
 How long CAI_CitadelNPC::FVisible() results stay cached
 How long a dead hero's ragdoll exists for before it despawns. Can outlive the death camera ( citadel_death_return_to_spawn_delay ) so that other players still see the body.
 How long a frame must stall before we make a log message.
@@ -13157,6 +13432,7 @@ How long ground friction stays reduced after a parry cancels a ground dash, so t
 How long he holds his height at the apex before slamming down
 How long in addition to the tv_delay do we wait at the end of the match before going to the score screen in seconds
 How long in milliseconds before we warn about lock hold duration
+How long interact has to be held on a hideout button to do its alternate action
 How long is the cinematic intro applied to npcs (shrine/patron)
 How long is the cinematic intro applied to the player
 How long it takes after pressing the +ping command for the chat wheel to appear.
@@ -13177,6 +13453,7 @@ How long the fireworks go for
 How long the rise lasts.
 How long the shield effect lingers after having taken damage
 How long the slow penalty is for spamming duck is
+How long the wind effect lasts after a unit leaves the stream
 How long this modifier must be alive before backdoor protection is activated
 How long to apply 'Dash Boost Friction' after starting a slide out of a dash.
 How long to apply air-drag after jumping out of a slide.
@@ -13280,6 +13557,9 @@ How much vertical speed do we give the player, before fatigue is applied. Fatigu
 How much we dislike ending up off our ray. Steers them back to the ray.
 How much we scale physics impacts against the ragdoll.
 How name is displayed in tools
+How often (seconds) to check for units in the stream
+How often (seconds) to check if the toy is done winding up
+How often (seconds) to check the partner is still alive, linked and in range
 How often bots will roll given damage conditions
 How often do we update (seconds)
 How often the server should check the GC is still connected (in seconds)
@@ -13870,7 +14150,7 @@ Integer
 IntegerPart
 Intensity of the animation
 Interact prompt shown in the HUD while this is a melee target. Empty for no prompt.
-Interact with a targeted hideout button
+Interact with the targeted interactable
 Interactive
 InteractsAs
 InteractsWith
@@ -14556,6 +14836,7 @@ MODIFIER_EVENT_ATTACK_REFLECTED
 MODIFIER_EVENT_BARRIER_ADDED
 MODIFIER_EVENT_BOUNCE_PAD_ACTIVATED
 MODIFIER_EVENT_BREAKABLE_PROP_BROKEN
+MODIFIER_EVENT_BREAKABLE_PROP_DROPPED_PICKUP
 MODIFIER_EVENT_BROADCAST_EVENT_COUNT
 MODIFIER_EVENT_BULLET_CREATED
 MODIFIER_EVENT_BULLET_EVADED
@@ -14572,6 +14853,7 @@ MODIFIER_EVENT_DAMAGE_TAKEN_BROADCAST
 MODIFIER_EVENT_DASH_JUMP_EXECUTED
 MODIFIER_EVENT_DISJOINT_TRACKING_BROADCAST
 MODIFIER_EVENT_ENTITY_PORTALLED_BROADCAST
+MODIFIER_EVENT_ESCAPED_BY_TELEPORT_BROADCAST
 MODIFIER_EVENT_FIRED_FIRST_SHOT_IN_BURST
 MODIFIER_EVENT_FIRED_LAST_SHOT_IN_BURST
 MODIFIER_EVENT_FIRED_LAST_SHOT_IN_CLIP
@@ -14607,6 +14889,7 @@ MODIFIER_EVENT_ON_BECOME_GROUND_FOR
 MODIFIER_EVENT_ON_PRE_ABILITY_CHANNEL_STARTED
 MODIFIER_EVENT_ORB_CLAIMED
 MODIFIER_EVENT_OVERRIDE_CURRENCY_CHANGE
+MODIFIER_EVENT_OVERRIDE_ITEM_PURCHASE
 MODIFIER_EVENT_OVERRIDE_SHOT_PARAMS
 MODIFIER_EVENT_OWNER_DEFER_ADJUSTED_DAMAGE
 MODIFIER_EVENT_PARENT_ACTIVATED
@@ -14730,6 +15013,7 @@ MODIFIER_STATE_CHESSMASTER_PIECE
 MODIFIER_STATE_CHESSMASTER_ROOK_IMMUNE
 MODIFIER_STATE_CHRONO_SWAPPING
 MODIFIER_STATE_CINEMATIC_INTRO
+MODIFIER_STATE_COLD
 MODIFIER_STATE_COMBAT_ABILITIES_DISABLED
 MODIFIER_STATE_COMMAND_RESTRICTED
 MODIFIER_STATE_COOP_TETHER_ACTIVE
@@ -14773,6 +15057,7 @@ MODIFIER_STATE_DUCKING_DISABLED
 MODIFIER_STATE_DUCKING_FORCED
 MODIFIER_STATE_ENABLE_CLOAK_DESAT
 MODIFIER_STATE_ENTERING_VEHICLE
+MODIFIER_STATE_ESCAPABLE_BY_TELEPORT
 MODIFIER_STATE_EXITING_VEHICLE
 MODIFIER_STATE_FACE_VELOCITY_DIRECTION
 MODIFIER_STATE_FADE_ALPHA_TO_ZERO
@@ -14884,6 +15169,7 @@ MODIFIER_STATE_IS_TINY_CHARACTER
 MODIFIER_STATE_ITEMS_DISABLED
 MODIFIER_STATE_ITEMS_IGNORE_COMBAT_ABILITIES_DISABLED
 MODIFIER_STATE_ITEMS_IGNORE_IMMOBILIZE
+MODIFIER_STATE_ITEM_PURCHASES_OVERRIDDEN
 MODIFIER_STATE_JUMP_DISABLED
 MODIFIER_STATE_KEEP_HP_PERCENTAGE_ON_MAXHEALTH_CHANGE
 MODIFIER_STATE_KNOCKDOWN_IMMUNE
@@ -14931,6 +15217,7 @@ MODIFIER_STATE_NPC_ALWAYS_BE_PHYSICS_MOVING
 MODIFIER_STATE_NPC_TARGETABLE_WHILE_INVULNERABLE
 MODIFIER_STATE_OBSCURED
 MODIFIER_STATE_OUT_OF_GAME
+MODIFIER_STATE_PACKED_IN_SNOW
 MODIFIER_STATE_PARRY_ACTIVE
 MODIFIER_STATE_PARRY_DISABLED
 MODIFIER_STATE_PARRY_IGNORES_MELEE_DISABLED
@@ -15159,6 +15446,7 @@ MODIFIER_VALUE_HEALTH_REGEN_PER_SECOND_PERCENT
 MODIFIER_VALUE_HEAL_AMP_CAST_PERCENT
 MODIFIER_VALUE_HEAL_AMP_RECEIVE_PERCENT
 MODIFIER_VALUE_HEAL_AMP_REGEN_PERCENT
+MODIFIER_VALUE_HEAL_REDUCTION_RESISTANCE
 MODIFIER_VALUE_HERO_ATTACH_PARENT
 MODIFIER_VALUE_HERO_BULLET_LIFESTEAL_EFFECTIVENESS
 MODIFIER_VALUE_HERO_CARD_OVERRIDE
@@ -15171,8 +15459,10 @@ MODIFIER_VALUE_INTRA_BURST_SHOT_CYCLE_TIME_OVERRIDE
 MODIFIER_VALUE_INVALID
 MODIFIER_VALUE_INVISIBILITY_LEVEL
 MODIFIER_VALUE_ITEM_COOLDOWN_REDUCTION_PERCENTAGE
+MODIFIER_VALUE_ITEM_SELL_BLOCKED
 MODIFIER_VALUE_JUMP_CHARGE_UP_TIME
 MODIFIER_VALUE_LONG_RANGE_BULLET_DAMAGE_INCREASE
+MODIFIER_VALUE_LOW_FRICTION_GROUND_TRACTION_PERCENT
 MODIFIER_VALUE_MATERIAL_OVERRIDE
 MODIFIER_VALUE_MATERIAL_SWAP
 MODIFIER_VALUE_MAX_HEALTH_OVERRIDE
@@ -15186,6 +15476,7 @@ MODIFIER_VALUE_MINIMAP_CSS_CLASS
 MODIFIER_VALUE_MINIMAP_POSITION_OVERRIDE
 MODIFIER_VALUE_MINIMAP_ZOOM
 MODIFIER_VALUE_MODEL_CHANGE
+MODIFIER_VALUE_MODEL_RENDER_ROTATION
 MODIFIER_VALUE_MODEL_SCALE
 MODIFIER_VALUE_MODEL_SWAP
 MODIFIER_VALUE_MOVEMENT_GAIT_OVERRIDE
@@ -15238,6 +15529,7 @@ MODIFIER_VALUE_RUSH_MOVEMENT_TIME_SCALE_PERCENT
 MODIFIER_VALUE_SCREEN_WHITEOUT_REDUCTION_PERCENT
 MODIFIER_VALUE_SELFCAST_TARGET_OVERRIDE
 MODIFIER_VALUE_SLIDE_EFFECT_REPLACEMENT
+MODIFIER_VALUE_SLIPPERY_GROUND_PERCENT
 MODIFIER_VALUE_SPECTATING_SPEED_OVERRIDE
 MODIFIER_VALUE_SPIN_DOWN_SOUND_OVERRIDE
 MODIFIER_VALUE_SPIN_LOOP_SOUND_OVERRIDE
@@ -15411,6 +15703,7 @@ Match Target Orientation
 Match Time Remaining
 Match Translation
 Match clock time the pickup first appears at. Set to -1 to stay empty until something calls SpawnPickup.
+Match time (minutes) when each tier of Christmas Broker items gets stocked, by EModTier_t. Only tiers 1-4 are used, times must be ascending.
 MatchClosestSyncEventID
 MatchClosestSyncEventIDAndPercentage
 MatchID_t
@@ -15528,9 +15821,11 @@ Max polymorphic variants to spew when spewing a flattened serializer.
 Max reverb gain amount for listener DSP.
 Max reverb gain amount for source-specific DSP.
 Max spread penalty you can incur from taking damage
+Max step height the snowball can roll up or down while staying grounded
 Max stretch (and 1/x compression) ratio a triangle-anchored decal may show relative to its shape at placement. 1 = rigid follow, <= 0 = unlimited.
 Max time between Move Forward presses to toggle auto-move
 Max time in seconds a parry can be held. Highest value wins, 0 = normal parry.
+Max time the bonus stays on the ability it was used on (for channels and other long abilities)
 Max time to attempt a reconnect after a crash.
 Max to fire upon SplitShot (-1 = use default)
 Max turn rate
@@ -15685,6 +15980,7 @@ MinSpawnDistance
 MinTimeout
 MiniMap
 Minimal Text
+Minimap
 MinimapOffsetDesc_t
 MinimapZoom_t
 Minimum % of Captured Zipline nodes we care about
@@ -16420,6 +16716,7 @@ Nominal radius value
 None
 None Specified
 Nonlinear power (1.0 = linear)
+Nonzero when this unit cannot sell the item passed as the ability.
 Normal
 Normal Map
 Normal Map Ping Sound
@@ -16678,6 +16975,7 @@ On Finished
 On Fire
 On Ground
 On Punched Sound
+On a hideout button with an alternate action, releasing interact within this long does the main action. Releasing later does nothing.
 On her while she carries the flask. Its HUD bar shows the brewing timeline
 On which side of the crosshair should this hint show
 On, Frequency Dependent Transmission
@@ -17154,10 +17452,12 @@ Only drag the victim downwards, and end the drag once it lands.
 Only draw the base name and subclass, but no other text data
 Only match items based on the name of the item when searching
 Only query can use this layer, not collision
+Only show Christmas Broker items in the hero testing shop
 Only show on Minimap, no world, no sound
 Only spawn creeps on one team
 Only take the victim off the ground when the pull is upwards, so a level or downward drag still walks along the floor.
 Only text params, renders in real time
+Only the doomed hero hears this. FinalWarningTime should match the sound's length.
 Only warp if there is a warp tag active. Otherwise this node will warp whenever it's active
 OnlySearchAnimEvents
 OnlySearchGraphEvents
@@ -17279,6 +17579,7 @@ Outputs text debugging information to the console about the all the tasks + brea
 Outputs the current max of up to six control inputs.
 Outputs the current state of the NPC
 Outputs timings of neutral camp spawns.
+Overhead effect played on the owner after collecting, showing the pickup model like permanent buff pickups do.
 Overheat Sputter
 OverlapChanged
 Overlay
@@ -18038,6 +18339,7 @@ Percent increase to the pickup drop chance of breakable props broken by the pare
 Percent of damage resisted when attacked by Enemy.
 Percent of incoming Bullet/Melee/Spirit Resist Reductions ignored (0-100)
 Percent of incoming Fire Rate reductions ignored (0-100)
+Percent of the grip lost on low friction ground (ice) that is restored. 100 = normal ground.
 Percent of the target's Spirit Resist that my spirit damage ignores
 Percent of the victims max health the damage needs to be, for it to be dynamically emphasized.
 Percent reduction to knockback, knock-up and pull forces from enemies
@@ -18175,7 +18477,9 @@ Playback Mode
 Playback Speed
 Played at the impact point when a player's bullet hits the float. Only the shooter hears it. The float takes no damage.
 Played on a player at the moment their meter fills.
+Played on the owner when the pickup finishes vacuuming into them.
 Played to assigned earners when an enemy denied their orb.
+Played to the owner when the pickup finishes vacuuming into them.
 Played to the player when they denied an enemy orb.
 Played to the player who claimed the orb.
 Played to the teammates of the player who claimed the orb.
@@ -18227,6 +18531,7 @@ Plays a vsnd container.
 Plays a warning sound when a projectile hits a surface, but before it detonates. Plays ONLY if a warning particle is also created.
 Plays alongside the default footstep.
 Plays on the victim for as long as the hex is in effect. Use this rather than the modifier's own particle effect, which would start before the hex lands
+Plays once when the snow angel appears
 Plays vsnds based on membership in a numbered index.
 Plays vsnds based on trigger parameter changes.
 Plays when a projectile detonates. Not all projectiles detonate.
@@ -18238,6 +18543,7 @@ Plays when the juggle run ends (the ball touches a ground surface). This is not 
 Plays when the point is fully captured.
 Plays when the pre-enable period starts.
 Plays while a projectile is alive.
+Plays while the stream is active. CP0 is starting point, pointing toward fire direction. CP1 is cone end. CP2.x is the radius at the tip, CP2.y is the radius at end.
 Plots view angles yaw at various stages of the frame/tick in Tracy.
 Point
 Point Away
@@ -18327,6 +18633,7 @@ Prefilter
 Preload adjacennt level data - will override regular changelevel code -- PROTOTYPE/WIP
 Prepend Empty Digits
 Prescale the clock by this amount.
+Present
 Press
 PressIn
 PressOut
@@ -18507,8 +18814,10 @@ Protanopia simulation weight. Affects ~2% of males & 0.04% of females.
 Provided in ability code via MModifierFunction to caster
 Public field 'delay' name.
 Public field name to query.
+Pull speed toward the latch point (units/sec)
 Pulling away from the mantle interrupts it, putting you into falling state early.
 Pulse
+Pulse the map quadrants in the enemy color instead of the friendly color
 PulseApiFeature_t
 PulseBestOutflowRules_t
 PulseCollisionGroup_t
@@ -18560,6 +18869,11 @@ Purge and reload all beat pattern data and files.
 Purges the VSnd table
 Purple
 Put all physics in all the worlds to sleep
+Put on all units in the stream, both teams. Slows moving against the wind, speeds up moving with it.
+Put on the caster so they also see the map quadrants pulse
+Put on the caster when the cane latches. Pulls them to the latch point, hitting enemies along the way.
+Put on the owner after they pick a wish. The item is delivered when it expires.
+Put on the target. Kills them if they're in one of the chosen map quadrants when it expires.
 Puts the server into extremely low CPU usage mode when no clients connected
 Q
 Qt
@@ -18769,6 +19083,7 @@ Radially splashed points require exposure to sky
 Radio
 Radius
 Radius Scale
+Radius around the caster that hits enemies during the pull. Each enemy is only hit once.
 Radius calculation mode
 Radius cubed
 Radius factor to multiply the distance between probes with to get the radius withing which probes are averaged.
@@ -18778,6 +19093,7 @@ Radius input
 Radius of each cable, passed to the rope particle as control point 2's x.
 Radius of navigating agent capsule.
 Radius of the parrot sausage cast
+Radius of the projectile model at scale 1, used to scale the model to the snowball's current size
 Radius scale for distance calc
 Radius scale for particle influence
 Radius squared
@@ -18931,6 +19247,7 @@ Relay text chat data to GOTV: 0=off, 1=say, 2=say+say_team
 Relay voice data: 0=off, 1=on
 Release
 Release Time (seconds)
+Release interact
 Release time (ms)
 Reload
 Reload Duration
@@ -19175,6 +19492,8 @@ Right Trigger
 RightFootDown
 RightFootPassing
 RightPhase
+Ring at the edge of the healing area. CP1 = ( radius, 1, 1 )
+Ring at the edge of the warm area. CP1 = ( radius, 1, 1 )
 Rings
 Rise speed multiplier over the rise
 Rise speed of the hop before he plants, before the curve scales it.
@@ -19270,6 +19589,7 @@ Run simulation from both source and listner and average the results. Potential w
 Run the MVP calculation right now
 Runs UnitQueries and physics queries and prints time spent: citadel_unit_query_benchmark [queries] [repetitions]
 Runs the final server tick of the frame in parallel with client work
+Runs the wind stream. Put on a thinker placed where the item was used, facing the owner's aim direction.
 S2NetMsgSize: a fraction of matches that report every message type, regardless of size (to understand if we need to lower size limits on some types)
 S2NetMsgSize: report a client->server message type that has no declared limit when its largest message reaches this many bytes
 S2NetMsgSize: report a client->server message when its size reaches at least this fraction of its declared limit (to understand which messages are approaching or beyond their configured limit)
@@ -19653,6 +19973,7 @@ SatVolumeIndex_t
 Saturate color pre alphablend
 Save
 Save Game
+Save Offset
 Save Result to Group
 Save convars and config values
 Save the ban list to file.
@@ -19857,6 +20178,9 @@ Seconds one full bob up and down takes. Also how long the turkey takes to rise t
 Seconds one full turn takes once the turkey is hovering.
 Seconds the Overstuffed modifier lasts.
 Seconds the float takes to ease out to its pushed position after being shot. It only starts drifting back once it gets there. Another shot in that time restarts it from wherever the float has got to. 0 jumps straight to the pushed position.
+Seconds the pickup hovers before vacuuming in.
+Seconds the pickup takes to fly from its hover spot into the player.
+Seconds the pickup takes to scale up to full size after it spawns.
 Seconds the turkey buff lasts. Collecting another turkey restarts it.
 Seconds to draw the Charged Shot ricochet aim cone (yellow), natural reflection (white) and biased shot (green). 0 disables.
 Seconds to keep the cast delay modifier alive past the end of the cast delay. 0 is default behavior.
@@ -20436,6 +20760,7 @@ Shake the screen.
 ShakeCommand_t
 Shape
 ShardSolid_t
+Share overheal too (healing wasted because the hero was at full health)
 SharedMovementGait_t
 Shatter
 ShatterDamageCause
@@ -20596,6 +20921,7 @@ Show the old neutral camp icons on the minimap
 Show the sorting position when debugging particle systems
 Show the steering regulations associated with the NPC
 Show this dependant in our ability icons as a sub-ability
+Show unfinished items in the Christmas Broker shop view
 Show user command encoding
 Show user info for players on server.
 Show verbose matching output (1 for simple, 2 for rule scoring, 3 for noisy). If set to 4, it will only show response success/failure for npc_selected NPCs.
@@ -20812,6 +21138,9 @@ SosEditItemInfo_t
 SosEditItemType_t
 SosGroupFieldBehavior_t
 SosGroupType_t
+Soul cost of a Christmas Broker item per tier, by EModTier_t
+Soul sources that don't count as income and are skipped
+Soul sources the kettle takes a cut of
 Souls charged to corrupt an owned item of each tier.  Items can override this with m_nSoulCostOverride.
 Souls charged to corrupt this item.  If <= 0, the price for this item's tier from generic_data is used.
 Sound
@@ -20948,6 +21277,8 @@ SpawnPoint
 SpawnThreshold
 SpawnWaveController
 Spawned
+Spawned on the doomed hero when FinalWarningParticleTime seconds remain. Plays its endcap on ending.
+Spawned on the doomed hero when WarningParticleTime seconds remain. Plays with endcap on ending.
 Spawns a pickup using a pickup subclass
 Spawns an entity that activates sandbox mode controls.
 Spawns an entity that activates tutorial mode controls.
@@ -21163,6 +21494,7 @@ Status Effects Offset (from abs origin)
 Status Tag
 StatusEffectProperty_t
 Stay crisp up through this distance.
+Stays on the owner until they pick a wish
 Steam
 Steam Audio DimensionProbe Info
 SteamAudio
@@ -21215,6 +21547,9 @@ Stop continuously removing from the selected set.
 Stop dragging a selection area.
 Stop looping demos (current demo will complete).
 Stop on Tag End
+Stop pulling if the caster moves less than this far in m_flBlockedTime
+Stop pulling if the latched enemy gets farther than this from the caster
+Stop pulling when the caster is this close to the latch point
 Stop recording all mic streams.
 Stop recording movie frames.
 Stop recording to a desired wav.
@@ -21270,6 +21605,9 @@ Stride Retargeting
 StrikeOnce
 StrikeTime
 String
+Stumble
+Stumble can't happen until this many seconds into the buff
+Stumble has to happen at least this many seconds before the buff ends
 Stun the local player
 Stunned
 Style of the HUD subtitle background: 0 solid, 1 outline.
@@ -21639,6 +21977,7 @@ Test node that picks between two outflows as specified in the test domain.
 Test node that randomly picks between two outflows.
 Test pinging a player
 Test pregame draft
+Test shopping mode.
 Test swim paths
 Test the 'on path' search mode for tactical searches using SetGoal w/ possible path clipping (flips between 2 searches). Requires a selected NPC.
 Test the 'on path' search mode for tactical searches. Requires a selected NPC with a current path.
@@ -21677,6 +22016,7 @@ Tests interval ray cast
 Tests physics shape collision detection
 Tests ray cast
 Tests sphere cast
+Tether shown while the two heroes are in range. CP0 and CP1 are the heroes.
 TetherRadiusOverride
 Texel Alpha & Alpha Reference
 Texel Alpha & Particle Alpha & Alpha Reference
@@ -21939,6 +22279,7 @@ Thresholds for mapping a player's played matches with a minimum allowed 'new pla
 Thrust Movement
 Tick count to pause on
 Tick gold payout multiplier for a team at or beyond citadel_tick_gold_deficit_max_ratio behind in net worth. Ramps from 1 at parity.
+Tier of items the owner can wish for
 Tight-camera test mode alternative.
 Tilt
 Tilt Plane Pitch Spring Strength
@@ -21957,6 +22298,7 @@ Time after the local player has taken damage from another player before we show 
 Time before the next animation can start
 Time before we consider a mic stalled out and need to reset it.
 Time between bot using ability
+Time between minimap pulses during the final warning (seconds)
 Time between roll attempts
 Time duration of box filter to pass over phonemes.
 Time for a disconnected player to be taken over by a bot
@@ -23253,6 +23595,7 @@ When set, only show the panel with the corresponding id
 When set, only users in game can be invited
 When set, players drop all their candy when they die
 When set, projectile will not touch anything but the world
+When set, show a Red Circle and Slash over the Icon
 When set, stacks will automatically be decayed after a duration's worth of time has passed.  Only makes sense if adding a stack refreshed the modifier.
 When set, the duration will get reduced based on recent CC applied to the victim
 When set, the duration will get scaled depending on the owner's timescale
@@ -23474,6 +23817,7 @@ World angles the float is set to when it spawns, replacing whatever it was place
 World friction.
 World gravity.
 World-Z Align
+World-space rotation applied to the rendered model only, about the entity's world space center. The entity itself is never pitched or rolled
 WorldBuilderParams_t
 WorldNodeOnDiskBufferData_t
 WorldNode_t
@@ -23561,6 +23905,7 @@ Zoom
 [rank interval] Shows the ranked season completed popup. Defaults to the most recently completed interval.
 [report type] - Shows the reporter updates popup filled in with a fake update
 [seed] Rerolls the random penalty and stat variance of every corrupted item.  Omit the seed or pass 0 for a random one.
+[tier] Roll a Christmas Broker offer for your hero and open the broker menu. Tier is 1-4, random stocked tier if omitted.
 _DisableUpdateTarget
 _EnableUpdateTarget
 _OnLogicBranchChanged
@@ -24083,6 +24428,8 @@ alpha test range scale field
 alpha test sharpness scale field
 alphascale
 also set ouput to previous particle
+alt_hideout_action
+alt_interact_loc_string
 altcolor
 altcolorbrightness
 altpath
@@ -24668,6 +25015,7 @@ childIndex
 childSpawnGroup
 choose_balanced_lanes
 choose_lane_on_interval
+christmasBrokerStockTierChanged
 citadel_1v1_bonus_health
 citadel_1v1_bonus_health_regen
 citadel_1v1_bonus_tech_power
@@ -25050,6 +25398,8 @@ citadel_breakable_prop_break_velocity
 citadel_breakable_prop_breakable_enabled
 citadel_breakable_prop_hideout
 citadel_breakable_prop_initial_spawn_time_override
+citadel_breakable_prop_no_peeking_present
+citadel_breakable_prop_not_a_snowman
 citadel_breakable_prop_parade_float_box
 citadel_breakable_prop_punchable_troll
 citadel_breakable_prop_reject_cooldown
@@ -25172,6 +25522,11 @@ citadel_chat_typing_indicator_fade_time
 citadel_check_walk_on_skyclip
 citadel_chesspiece_entity
 citadel_christmas_broker_enabled
+citadel_christmas_broker_offer
+citadel_christmas_broker_show_unfinished_items
+citadel_christmas_broker_test_announce
+citadel_christmas_broker_test_shopping
+citadel_christmas_broker_unlimited_offers
 citadel_cinematic_intro_duration_npc
 citadel_cinematic_intro_duration_player
 citadel_cinematic_intro_enabled
@@ -25179,6 +25534,7 @@ citadel_clear_all_post_process_effects
 citadel_clear_killstreak
 citadel_clear_killstreak [player_slot]
 citadel_client_mm_ignore_engine_version
+citadel_client_pickup
 citadel_client_solo_mm_keep_alive_check_s
 citadel_client_status_cycle_delay
 citadel_combat_log_compress
@@ -25611,6 +25967,7 @@ citadel_hideout_ball_debug
 citadel_hideout_ball_explode
 citadel_hideout_ball_juggle_minigame
 citadel_hideout_button
+citadel_hideout_button_force_enabled
 citadel_hideout_button_interact_distance
 citadel_hideout_camera_level_enter
 citadel_hideout_camera_level_max
@@ -25622,6 +25979,7 @@ citadel_hideout_hero_id
 citadel_hideout_in_world_ranked_doodle
 citadel_hideout_in_world_ranked_fake_eligible_heroes
 citadel_hideout_in_world_ranked_fake_last_match
+citadel_hideout_inspect_model
 citadel_hideout_interactable_trigger
 citadel_hideout_intro_dismiss_escape_only
 citadel_hideout_intro_version_seen
@@ -25639,7 +25997,6 @@ citadel_hideout_survey_option
 citadel_hideout_survey_skip
 citadel_hideout_teleport_trigger_delay
 citadel_hideout_tick_rate_override
-citadel_hideout_use
 citadel_hideout_use_lobby_server
 citadel_hint_activate
 citadel_hint_system_disable
@@ -25695,6 +26052,8 @@ citadel_increment_killstreak
 citadel_increment_killstreak [player_slot] [first_blood]
 citadel_initial_wall_jump_stamina_cost
 citadel_instant_ping_cancel_time
+citadel_interact_hold_time
+citadel_interact_tap_time
 citadel_invalidate_player_stats_cache
 citadel_invis_volume
 citadel_item
@@ -25898,8 +26257,8 @@ citadel_new_player_flow_finished can't be turned off (because of the callback) u
 citadel_new_player_flow_visible
 citadel_new_player_progress
 citadel_new_years_fireworks
-citadel_new_years_fireworks_epoch_override
 citadel_new_years_fireworks_force_start
+citadel_new_years_fireworks_start_time
 citadel_new_years_fireworks_test
 citadel_news_entries_list_request_count
 citadel_news_entries_seen
@@ -26326,6 +26685,7 @@ citadel_shoot_lean_test_distance
 citadel_shooting_test_target_attachment
 citadel_shooting_test_tracker_window
 citadel_shop_always_show_names
+citadel_shop_christmas_broker_items_only
 citadel_shop_default_tab
 citadel_shop_filters_and_mode
 citadel_shop_hide_empty_tiers
@@ -29204,6 +29564,8 @@ gfx_load_skin_diffusion_profile
 gfx_load_skin_diffusion_profile_image
 gfx_load_skin_diffusion_profile_sum_of_gaussians
 gfx_make_gpu_scrambled_halton_code
+ghost_of_christmas_present_clone
+ghost_owner
 give
 give_oriented
 givecurrentammo
@@ -29714,6 +30076,8 @@ input_filter_relative_analog_inputs
 input_forceuser
 input_state
 input_upimpulsevalue
+inspect_description
+inspect_title
 instanced_scripted_scene
 instant jump threshold
 instant_replay
@@ -30751,6 +31115,7 @@ k_eCitadelTeamObjective_Titan
 k_eCitadelTeamObjective_TitanShieldGenerator_1
 k_eCitadelTeamObjective_TitanShieldGenerator_2
 k_eClaimSeasonalEvent
+k_eClientCallback
 k_eConnectAttemptReconnect
 k_eConnectReacquireTicket
 k_eCreatedParty
@@ -30775,7 +31140,6 @@ k_eFeatureBanReason_MatchAbandons
 k_eFeatureBanReason_ReportedByOtherPlayers
 k_eFeatureBanReason_TooManyReportsSubmitted
 k_eFeatureBanReason_ToxicChat
-k_eFireEntityOutput
 k_eFireplaceViewing
 k_eFriendly
 k_eGCPlatform_Linux
@@ -30791,8 +31155,8 @@ k_eGrazingAngle
 k_eHeroReleaseVote
 k_eHeroReleaseVoteInGame
 k_eHeroes
-k_eHideoutLookAndUse
 k_eHideoutUse
+k_eInspectProp
 k_eInvalid
 k_eInvalidPawn
 k_eJoinedPartyCode
@@ -31371,14 +31735,18 @@ m_AirJumpParticle
 m_AirJumpSound
 m_AirMeleeUpScale
 m_AirSpeedMax
+m_AirborneModifier
 m_AlliedParticle
 m_AllyBounceModifier
 m_AllyBuffModifier
+m_AllyCooldownModifier
 m_AllyFlagAuraModifier
 m_AllyGroundParticle
 m_AllyIndicatorParticle
+m_AllyLandParticle
 m_AllyLockoutModifier
 m_AllyModifier
+m_AllyPullModifier
 m_AlphaAnimationCurve
 m_AlphaCropMode
 m_AltCast
@@ -31455,6 +31823,7 @@ m_AoEModifier
 m_AoEParticle
 m_AoEPlayerParticle
 m_AoEPreviewParticle
+m_AppearParticle
 m_AppendImg
 m_ApplyStackNPCSound
 m_ApplyStackSound
@@ -31474,11 +31843,15 @@ m_ArpeggiatorMode
 m_Arpeggiators
 m_Array
 m_ArrivalDirection
+m_ArrivalParticle
+m_ArriveParticle
 m_ArrowCameraDistance
 m_ArrowCameraHeightOffset
 m_ArrowInitialPitch
 m_ArrowOffsetX
 m_ArtistModifer
+m_AsleepModifier
+m_AsleepParticle
 m_AssassinateShotParticle
 m_AssassinateShotParticleOwnerOnly
 m_AssaultModifier
@@ -31490,6 +31863,7 @@ m_AssociatedEntities
 m_AssociatedEntityNames
 m_AsyncChild1
 m_AsyncChild2
+m_AtTheTableModifier
 m_AttachEndingModifier
 m_AttachHealModifier
 m_AttachModifier
@@ -31595,6 +31969,7 @@ m_Behavior_Opvar
 m_Behavior_Opvar != kMatch
 m_Behavior_String
 m_Behavior_String != kMatch
+m_BellModifier
 m_BenchRunEndParticle
 m_BenchRunModifier
 m_BerserkerSound
@@ -31723,6 +32098,7 @@ m_BurrowInGroundParticle
 m_BurrowModifier
 m_BurrowPlayerParticle
 m_BurrowStartParticle
+m_BurstParticle
 m_BusyActor
 m_CBodyComponent
 m_CCitadelAbilityComponent
@@ -31761,6 +32137,7 @@ m_CartHitAllySound
 m_CartHitSound
 m_Cases
 m_CastBombParticle
+m_CastBonusModifier
 m_CastCompleteParticle
 m_CastDelayParticle
 m_CastHealParticle
@@ -31784,6 +32161,7 @@ m_CasterDebuffModifier
 m_CasterMarkTriggerSound
 m_CasterModifier
 m_CasterParticle
+m_CasterVisionModifier
 m_CatDisappearParticle
 m_CatEyesParticle
 m_CatReappearParticle
@@ -31799,6 +32177,7 @@ m_CenterDamage
 m_CenterEnemyModifier
 m_CenterOffset
 m_CenterRadius
+m_CenterScreenParticle
 m_ChainModifier
 m_ChainParticle
 m_ChainTarget
@@ -31829,9 +32208,11 @@ m_ChargingSpeedCurve
 m_CheckCheatersTimer
 m_CheckIdleTimer
 m_Checks
+m_CheerModifier
 m_ChildRef
 m_ChildTargetName
 m_Children
+m_ChimneyProofModifier
 m_ChoiceWeights
 m_Choices
 m_ChordVoicing
@@ -31882,6 +32263,7 @@ m_Companion
 m_CompileDependsOnResourceTypes
 m_CompilerIdentifier
 m_Completed
+m_CompletedNotificationModifier
 m_ComponentData
 m_CompositeBones
 m_Compound
@@ -31916,6 +32298,8 @@ m_CoreParticle
 m_CornerBoostExecutedSound
 m_CornerLean
 m_CorruptedItemInfo
+m_CountdownModifier
+m_CrackParticle
 m_CrackshotImmuneModifier
 m_CrashDamageSpiritParticle
 m_CrashModifier
@@ -32009,6 +32393,7 @@ m_DeathParticle
 m_DeathSound
 m_DeathSwarmImmuneHeroID
 m_DebrisParticle
+m_DebtModifier
 m_DebuffImmunityModifier
 m_DebuffModifier
 m_DebuffParticle
@@ -32039,6 +32424,9 @@ m_DefenderInPitInvulnerable
 m_DegreeEuler
 m_DegreesPerSecond
 m_DelayedEffectModifier
+m_DeliveryModifier
+m_DeliveryParticle
+m_DepartParticle
 m_DeployParticle
 m_DeployParticleFriendly
 m_DeployProgressModifier
@@ -32089,6 +32477,7 @@ m_DomainIdentifier
 m_DomainSubType
 m_DomainValues
 m_DomeParticle
+m_DoomModifier
 m_DoorDestructionParticle
 m_DoorDurationParticle
 m_DoorEndCastSound
@@ -32154,6 +32543,7 @@ m_Effects
 m_EffigyAmberExplodeSound
 m_EffigyModifier
 m_EffigySapphireExplodeSound
+m_EggBuffNotificationModifier
 m_ElectricBulletImpactParticle
 m_ElectricBulletTracerParticle
 m_ElectricParticle
@@ -32317,7 +32707,9 @@ m_FakeFamiliarParticle
 m_FallSpeedCurve
 m_FallSpeedMax
 m_FallSpeedReductionCurve
+m_FallingModifier
 m_FanForceCurveString
+m_FateParticle
 m_FeModelAnims
 m_FeModelInitPose
 m_FeModelPos
@@ -32326,6 +32718,7 @@ m_FieldName
 m_Filter
 m_FinalDamageParticle
 m_FinalTickParticle
+m_FinalWarningParticle
 m_FindMethod
 m_FinderData
 m_FinishParticle
@@ -32343,6 +32736,8 @@ m_FireRateSlowModifier
 m_FireTrailParticle
 m_FireworkExplodeParticle
 m_FireworkExplosionSound
+m_FireworksBlastParticle
+m_FireworksModifier
 m_FistReadyEffect
 m_FitMatrices
 m_FitWeights
@@ -32418,6 +32813,10 @@ m_FriendlyNearDeathParticle
 m_FriendlyOnlyModifier
 m_FriendlyWallParticle
 m_FrontModel
+m_FrostModifier
+m_FrozenAlliedStructureModifier
+m_FrozenEnemyStructureModifier
+m_FrozenModifier
 m_FruitGlowParticle
 m_FruitPickupParticle
 m_FullyChargedFXModifier
@@ -32428,10 +32827,20 @@ m_FuseFireColor
 m_FuseNoColor
 m_FuseParticle
 m_GainedBatParticle
+m_GainedColor
+m_GainedParticle
 m_GameTimeEnabled
 m_GarbageAuraModifier
 m_GazeModifier
 m_GetupSpeedCurve
+m_GhostCastParticle
+m_GhostModifier
+m_GiftChoiceModifier
+m_GiftGivenModifier
+m_GiftItem
+m_GiftParticle
+m_GiftWaitingModifier
+m_GivenModifier
 m_GlintParticle
 m_GlitchModifier
 m_GlitchSettings
@@ -32472,6 +32881,7 @@ m_GravestoneParticle
 m_Gravity
 m_GravityLassoSelf
 m_GravityLassoTarget
+m_GravityModifier
 m_GrenadeHitSound
 m_GrenadeTrailModifier
 m_Grid
@@ -32499,6 +32909,8 @@ m_HUDPanel
 m_HalloweenMask
 m_HandParticle
 m_Handle
+m_HasteModifier
+m_HatchedItem
 m_HauntDamageModifier
 m_HeadHealthChangeAmberParticle
 m_HeadHealthChangeSapphireParticle
@@ -32515,6 +32927,7 @@ m_HealModifier
 m_HealParticle
 m_HealSound
 m_HealTargetParticle
+m_HealTrailParticle
 m_HealingAuraModifier
 m_HealingFruitModel
 m_HealingFruitModifier
@@ -32565,6 +32978,7 @@ m_HeroState
 m_HexAreaModifier
 m_HexModifier
 m_HexedParticle
+m_HiddenModifier
 m_HideForRetailMods
 m_HideoutProp
 m_HidingModifier
@@ -32591,6 +33005,7 @@ m_HoldingModifier
 m_HomingTargetModifier
 m_HookName
 m_HookOutParticle
+m_HookParticle
 m_HookRetrieveParticle
 m_HookServerImpactParticle
 m_HopOffBuffModifier
@@ -32619,8 +33034,11 @@ m_IKLockArray
 m_IceBeamModifier
 m_IceDomeModifier
 m_IceGrenadeSlowModifier
+m_IceParticle
+m_IcePatchModifier
 m_IcePathBuffParticle
 m_IcePathModifier
+m_IcicleParticle
 m_Icon
 m_IconLg
 m_IconSm
@@ -32764,6 +33182,7 @@ m_KillCheckModifier
 m_KillCreditModifier
 m_KillExplosionParticle
 m_KillModifier
+m_KillParticle
 m_KillStreakFireParticle
 m_KillTrailParticle
 m_KillableModifier
@@ -32779,6 +33198,7 @@ m_KothEarlyWarningParticle
 m_KothOnSpawnParticle
 m_KothParams
 m_KothSpawnLocationParticle
+m_LandParticle
 m_LandingBonusesModifier
 m_LandingParticle
 m_LandingSound
@@ -32829,6 +33249,7 @@ m_LeapSpeedCurve
 m_LeapingModifier
 m_LeapingSpeedCurve
 m_LeapingUpCurve
+m_LedgerModifier
 m_LeechModifier
 m_LeechTargetParticle
 m_LegacyKeyValueText
@@ -32836,6 +33257,8 @@ m_LegacyStretchForce
 m_Length
 m_Lerp
 m_LerpTimes
+m_LevelUpNotificationModifier
+m_LevelUpParticle
 m_Library
 m_LifeDrainCasterModifier
 m_LifeDrainTargetModifier
@@ -32870,6 +33293,7 @@ m_LingerModifier
 m_LingerParticle
 m_LingeringAirControl
 m_LinkEffect
+m_LinkModifier
 m_LinksTouchingSomething
 m_ListEntry
 m_Listeners
@@ -32929,6 +33353,7 @@ m_MaxHealthBuff
 m_MaxHeatModifier
 m_MaxWeight
 m_MedicHealActiveParticle
+m_MeetInTheMiddleModifier
 m_MeleeActivateParticle
 m_MeleeAnimName
 m_MeleeAnnounceSound
@@ -32956,11 +33381,13 @@ m_MiniMapOffsets
 m_MinimapColor
 m_MinimapZoom
 m_MinuteParticle
+m_MiracleParticle
 m_MirvExplodeParticle
 m_MissSound
 m_MissedJarImpactParticle
 m_MixCommands
 m_Mod
+m_Model
 m_ModelBindPose
 m_ModelChange
 m_ModelList
@@ -33073,8 +33500,10 @@ m_NpcOutOfCombatModifier
 m_NumMips
 m_ObjectiveHealthGrowthPhase1
 m_ObjectiveHealthGrowthPhase2
+m_ObjectiveModifier
 m_ObjectiveParams
 m_ObjectiveRegen
+m_OccupiedModifier
 m_OffsetMax
 m_OffsetMin
 m_OldColor
@@ -33485,6 +33914,7 @@ m_PatronKilledSound
 m_PatronTransformDownEyeParticle
 m_PatronTransformStartSound
 m_Pattern
+m_PeckParticle
 m_PendingBulletParticle
 m_PendingDoorParticle
 m_PerfectImpactParticle
@@ -33501,6 +33931,7 @@ m_PickupIndicatorParticle
 m_PickupTimer
 m_PickupTimerModifier
 m_PillarModifier
+m_PillarParticle
 m_PipColor
 m_PipOutlineColor
 m_PlaceDoorParticle
@@ -33530,6 +33961,8 @@ m_PommelDebuffModifier
 m_PoofInParticle
 m_PoofOutParticle
 m_PoofParticle
+m_PopParticle
+m_PoppedModifier
 m_PopularItems
 m_PortName
 m_PortalBarrierModifier
@@ -33561,6 +33994,7 @@ m_PrecastSpiritBuffModifier
 m_PredatoryStatueModel
 m_PredatoryStatueModifier
 m_PrepareParticle
+m_PresentHiddenModifier
 m_PreviewEffect
 m_PreviewModifier
 m_PreviewPathParticle
@@ -33639,6 +34073,7 @@ m_RadiusGrowthCurve
 m_RadiusIndicatorClientParticle
 m_RadiusIndicatorParticle
 m_RadiusParticle
+m_RadiusRingParticle
 m_RadiusScaleAnimationCurve
 m_RagdollPose
 m_RageDrainSuppressedHandle
@@ -33677,13 +34112,16 @@ m_RecastWindowEnd
 m_RecastWindowModifier
 m_RecastWindowModifierHandle
 m_ReceiveItem
+m_ReceivedModifier
 m_Receivers
 m_RecentDamageModifier
 m_RecentExecConnectionIndicatorImg
+m_RecipientChoiceModifier
 m_Recipients
 m_RecoilDistanceCurve
 m_RedirectParticle
 m_RefCount
+m_ReflectParticle
 m_ReflectedBulletTracerParticle
 m_RefreshParticle
 m_RegenModifier
@@ -33713,6 +34151,7 @@ m_RequireSearchableIntValue
 m_RequiredRuntimeType
 m_RequiredSpecialDependency
 m_RequirementNodeIDs
+m_RescueModifier
 m_ResetMaterialGroup
 m_ResistBuffModifier
 m_ResistBuffParticle
@@ -33737,14 +34176,18 @@ m_RestrictAutoTagToAssetType
 m_RestrictAutoTagToAssetType == ""
 m_RestrictionModifier
 m_RetargetParticle
+m_ReturnGiftWaitingModifier
 m_ReturnValues
+m_ReturnedNotificationModifier
 m_ReuseDelay
 m_RevealModifier
 m_ReverseLeechModifier
 m_ReverseOffsets
 m_ReviveCooldownBuffModifier
 m_RevivingModifier
+m_RewindTrailParticle
 m_RicochetTracerParticle
+m_RideModifier
 m_RidingZipLineModifier
 m_RigidColliderPriorities
 m_RiposteDashParticle
@@ -33765,7 +34208,9 @@ m_Rotation
 m_RotationVector
 m_RtEnvName
 m_RunTimePhonemes
+m_RunningModifier
 m_RunningParticle
+m_RushModifier
 m_SDFRigids
 m_SalvageBeam
 m_SalvageEnemyModifier
@@ -33826,6 +34271,7 @@ m_SelfCastModifier
 m_SelfCollisionLayers
 m_SelfCubeModelName
 m_SelfCubeModelSwapModifier
+m_SelfLaunchParticle
 m_SelfModifier
 m_SelfModifierDurationAbilityProp
 m_SelfParticle
@@ -33870,6 +34316,7 @@ m_ShootDuration
 m_ShootParticle
 m_ShootSound
 m_ShootSpreadPenaltyPerShotNormalization
+m_ShooterHitParticle
 m_ShootingModifier
 m_ShopStatDisplay
 m_ShopState
@@ -33946,11 +34393,16 @@ m_SmokeGrenadeModifier
 m_SmokeParticle
 m_SnapshotType
 m_SnipeModifier
+m_SnoozeParticle
+m_SnowConeParticle
+m_SnowParticle
+m_SnowballHitModifier
 m_SnowballModifier
 m_SolidBlockerModel
 m_SolverSettingSource
 m_SolverSettings
 m_SolverType
+m_SootedModifier
 m_SoundClose
 m_SoundJiggle
 m_SoundLatch
@@ -34003,6 +34455,7 @@ m_SpiritBulletImpactParticle
 m_SpiritBulletTracerParticle
 m_SpiritBurnDamageTracker
 m_SpiritMeleeProcModifier
+m_SpiritModifier
 m_SpiritReflectTracerReplacement
 m_SpiritStealDebuffModifier
 m_SpiritStealParticle
@@ -34019,6 +34472,7 @@ m_SpreadParticle
 m_SpreadPenaltyScaleCurve
 m_SpreadPerShotFactor
 m_SpringIntegrator
+m_SpringParticle
 m_Springs
 m_SprintParticle
 m_StackAppliedParticle
@@ -34038,6 +34492,7 @@ m_StackingModifier
 m_StageModel
 m_StaggerWatcherModifier
 m_StaggeredModifier
+m_StaminaStolenModifier
 m_Stamp
 m_StanceActiveModifier
 m_StanceModel
@@ -34062,6 +34517,7 @@ m_StatueInvis
 m_StatusEffect
 m_StatusEffectParticle
 m_StatusImmuneModifier
+m_StealParticle
 m_StealWatcherModifier
 m_SteeringSpeedCurve
 m_Stencil
@@ -34082,12 +34538,14 @@ m_StompWarningEffect
 m_StoneFormParticle
 m_StormCloudModifier
 m_Stream
+m_StreamModifier
 m_StreetBrawl
 m_StrikeParticle
 m_StrikeParticleFriendly
 m_StringParticle
 m_StrokeParticle
 m_StuckMineAuraModifier
+m_StuffedSound
 m_StunAttachedParticle
 m_StunDelayModifier
 m_StunDuration
@@ -34126,6 +34584,7 @@ m_SurfacePropStringToken
 m_SurgeWindowModifier
 m_SwapModifier
 m_SwapParticle
+m_SwapTrailParticle
 m_SwappedMaterial
 m_SwappedModel
 m_SwappedToTime
@@ -34150,6 +34609,8 @@ m_TagName
 m_TagStatus
 m_Tags
 m_TakeOffParticle
+m_TakenModifier
+m_TangledTogetherModifier
 m_TaperedCapsuleRigids
 m_TaperedCapsuleStretches
 m_TargetAbilityEffectsToApply
@@ -34197,6 +34658,8 @@ m_TargetingPreviewParticle
 m_TargetingSilenceColor
 m_TargetingSpringStrength
 m_Targets
+m_TauntedModifier
+m_TeamSpotlightParticle
 m_TeammateBeamParticle
 m_TechCleaveModifier
 m_TechDamageReductionModifier
@@ -34204,6 +34667,7 @@ m_TechDebuffModifier
 m_TechImpactParticle
 m_TechShieldModifier
 m_TeleportArriveSound
+m_TeleportCameraModifier
 m_TeleportCompleteSound
 m_TeleportDestinationParticle
 m_TeleportEndParticle
@@ -34237,6 +34701,7 @@ m_ThreadSapAmpParticle
 m_ThrowSound
 m_ThumbnailOverlayImage
 m_TickParticle
+m_TickingModifier
 m_TileExplodeParticle
 m_TileModifier
 m_TilePreviewParticle
@@ -34265,6 +34730,7 @@ m_ToggleOnTime
 m_ToolIcon
 m_TornadoAura
 m_TornadoCastParticle
+m_TossParticle
 m_TouchType
 m_TracePrefix
 m_Tracepoints
@@ -34305,6 +34771,7 @@ m_TrooperHealthMult
 m_TrooperModifier
 m_TrooperType
 m_TrophyStacksModifier
+m_TruceModifier
 m_TurkeyBuffModifier
 m_TurretModel
 m_TurretModifier
@@ -34416,6 +34883,7 @@ m_VulnerableModifier
 m_WaitComplete
 m_WaitingToPullModifier
 m_WakeFail
+m_WakeHealParticle
 m_WakeResume
 m_WakeUpDamageParticle
 m_WalkBackModifier
@@ -34434,7 +34902,9 @@ m_WallTravelSoundLoop
 m_WallWarningEffect
 m_WallWarningParticle
 m_WardenBuffModifier
+m_WarmedModifier
 m_WarningParticle
+m_WarningParticleFriendly
 m_WarningSound
 m_WatchForStringValue
 m_WatcherModifier
@@ -34446,12 +34916,15 @@ m_WeakenedSound
 m_WeaponBuffParticle
 m_WeaponDamageBonusModifier
 m_WeaponDamageBuff
+m_WeaponDamageBuffModifier
+m_WeaponDamageDebuffModifier
 m_WeaponEaterTracker
 m_WeaponFxParticle
 m_WeaponImpactParticle
 m_WeaponInfo
 m_WeaponOffsetCrouch
 m_WeaponOffsetStand
+m_WearerModifier
 m_WebWallDestroyedParticle
 m_WebWallHitParticle
 m_WebWallParticle
@@ -34463,11 +34936,16 @@ m_WerewolfModifier
 m_WhenFalse
 m_WhenTrue
 m_WhirlwindEvasionModifier
+m_WhiteoutModifier
 m_Width
+m_WindConeParticle
+m_WindsweptModifier
 m_Wings
+m_WishModifier
 m_WorkingDir
 m_WorldCollisionNodes
 m_WorldCollisionParams
+m_WoundUpModifier
 m_Yes
 m_YieldResume1
 m_YieldResume2
@@ -34490,6 +34968,7 @@ m_ZipLineTetherStartParticle
 m_ZipboostModifier
 m_ZombieSummonModifier
 m_ZoneParticle
+m_ZoneRingParticle
 m_aAngOffset
 m_aAttachedObjects
 m_aAttachedObjectsFromServer
@@ -34779,7 +35258,10 @@ m_bAllowedInTunnels
 m_bAllowedToCompileInTestMode
 m_bAlphaOverride
 m_bAlphaToCoverageEnable
+m_bAltBurstActive
 m_bAltCast
+m_bAltChargeHeld
+m_bAltFireHeld
 m_bAlwaysBounceDamage
 m_bAlwaysFireBlockedOutputs
 m_bAlwaysReevaluateSpline
@@ -34983,6 +35465,7 @@ m_bCannotBeShown
 m_bCapsule
 m_bCapturable
 m_bCardIsFlying
+m_bCarriesCaster
 m_bCashedIn
 m_bCastShadows
 m_bCastStaticShadows
@@ -34990,6 +35473,7 @@ m_bCastWhileAttached
 m_bCasterCountsAsAssister
 m_bCastsShadows
 m_bCenter
+m_bCenterCleared
 m_bCenterOffset
 m_bChanneling
 m_bCharge
@@ -35008,6 +35492,10 @@ m_bCheckExposedToSky
 m_bCheckForExplosion
 m_bCheckPlayerFit
 m_bChristmasBrokerDisabledByLobby
+m_bChristmasBrokerDisabledInStreetBrawl
+m_bChristmasBrokerOfferedToOnePlayerPerTeam
+m_bChristmasBrokerOfferedToTrailingTeamOnly
+m_bChristmasBrokerUnfinished
 m_bClamp
 m_bClampDurationToSource
 m_bClampLowerRange
@@ -35392,6 +35880,8 @@ m_bFilterGoalDistance
 m_bFilterGoalOvershoot
 m_bFinal
 m_bFinalEmitOnStop
+m_bFinalWarningParticleCreated
+m_bFinalWarningSoundPlayed
 m_bFinishEarly
 m_bFinished
 m_bFireEventsOnPath
@@ -35407,10 +35897,12 @@ m_bFiredEndingSoonSound
 m_bFiredRecently
 m_bFiredStartEndOutput
 m_bFiring
+m_bFiringFromAltFire
 m_bFirstBlocked
 m_bFirstCollisionAfterLaunch
 m_bFirstFrame
 m_bFirstFrameGoingDown
+m_bFirstGust
 m_bFirstMovementTick
 m_bFirstShotPerfectAccuracy
 m_bFirstThink
@@ -35501,6 +35993,8 @@ m_bGatheringScheduleRelatedConditions
 m_bGenerateMuzzleLight
 m_bGenerateNormals
 m_bGetUpCamSeqStarted
+m_bGhostHidden
+m_bGiftWaitingForActiveSlot
 m_bGiveToWholeTeam
 m_bGiveUpHasWarned
 m_bGivenUp
@@ -35525,6 +36019,7 @@ m_bGravityOverrideSet
 m_bGridMinorPoints
 m_bGroundCheck
 m_bGroundJumpAirDragPenalty
+m_bGrounded
 m_bGroupByPrefab
 m_bGroupByVolume
 m_bGroupOtherGroups
@@ -35651,6 +36146,7 @@ m_bHoldingAbilityButton
 m_bHoldingBall
 m_bHoldingJump
 m_bHollow
+m_bHostilePulse
 m_bHull_Human
 m_bHull_Large
 m_bHull_LargeCentered
@@ -36164,6 +36660,7 @@ m_bNoRamp
 m_bNoSave
 m_bNoSky
 m_bNoTouch
+m_bNoVariance
 m_bNodeFOVCheckBehind
 m_bNoiseImgPreviewLive
 m_bNonUniformScaling
@@ -36252,6 +36749,7 @@ m_bPainting
 m_bPanelShowThruWalls
 m_bParallel
 m_bParentFrozen
+m_bParentInChosenQuadrant
 m_bParentToCamera
 m_bParentWantsModifierStateChangeCallback
 m_bParryOnlyBlocksParrier
@@ -36433,6 +36931,10 @@ m_bRealtime
 m_bReceivedEnemyDeadNotification
 m_bReciprocal
 m_bRecomputeSmoothNormalsAfterAnimation
+m_bRedirectAlongForward
+m_bRedirectBulletsInside
+m_bRedirectFriendlyBullets
+m_bRedirectProjectiles
 m_bRefPosSet
 m_bReform
 m_bRefract
@@ -36512,6 +37014,7 @@ m_bReturnNegatedResult
 m_bReturning
 m_bReturningToInitialRotation
 m_bRevealed
+m_bRevealedToCaster
 m_bRevealing
 m_bReverse
 m_bReverseHudProgressBar
@@ -36613,6 +37116,7 @@ m_bSetVelocity
 m_bSetZDown
 m_bShadowAlphaOverride
 m_bShadowFormCast
+m_bShareOverheal
 m_bShieldActive
 m_bShieldMode
 m_bShieldUp
@@ -36697,6 +37201,7 @@ m_bShowLight
 m_bShowLostLOSOnHUD
 m_bShowModelOverhead
 m_bShowOnMinimap
+m_bShowProhibitedSymbol
 m_bShowPropertyValue
 m_bShowStacksOnProgress
 m_bShowTargetingPreviewWhileCasting
@@ -36725,6 +37230,7 @@ m_bSnapSizeToGrid
 m_bSnapToZeroSpeedOnEnd
 m_bSnapshotDPS
 m_bSnapshotRegen
+m_bSnoozedThisNap
 m_bSoftEdges
 m_bSolid
 m_bSolidAfterDeath
@@ -36859,6 +37365,7 @@ m_bTargetingPreviewDesaturatesScreen
 m_bTeamSpecificCameras
 m_bTeamSpecificCameras == false
 m_bTeamSpecificCameras == true
+m_bTechPowerFromWeaponDamageConvertValue
 m_bTeleport
 m_bTeleportOnEnd
 m_bTeleportParentedEntities
@@ -37100,6 +37607,7 @@ m_bWantsInitialVelocity
 m_bWantsSlide
 m_bWantsSlow
 m_bWarnIfNoAffectedAbilities
+m_bWarningParticleCreated
 m_bWarpAroundCenter
 m_bWarpOrientation
 m_bWarpOrientationDuringTranslation
@@ -37115,6 +37623,7 @@ m_bWasMovingOffPath
 m_bWasPlaying
 m_bWasSelected
 m_bWasSpinningUp
+m_bWeaponWasSelected
 m_bWillBeCallingPostDataUpdate
 m_bWillLeapOff
 m_bWithinTrackingRange
@@ -37137,6 +37646,7 @@ m_bZ
 m_bZDownOnly
 m_bZeroPitchAndRoll
 m_bZeroVelocityOnEnd
+m_bZoneActive
 m_bZoomMispredicted
 m_bZoomed
 m_backStencilDepthFailOp
@@ -37295,6 +37805,7 @@ m_cameraSequenceImpact
 m_cameraSequenceInSatchel
 m_cameraSequenceInShadow
 m_cameraSequenceLatched
+m_cameraSequenceMiddleSnowman
 m_cameraSequenceMiss
 m_cameraSequencePreRelease
 m_cameraSequenceRemoved
@@ -37622,6 +38133,7 @@ m_eAdditionalShopFilters
 m_eAggregate
 m_eAliveState
 m_eAllegiance
+m_eAltHideoutAction
 m_eAngleMode
 m_eApplyFilter
 m_eArmPosition
@@ -37655,6 +38167,8 @@ m_eCardType
 m_eCategory
 m_eChessPieceType
 m_eChoreoState
+m_eChristmasBrokerPickAnnouncementMinTier
+m_eChristmasBrokerTier
 m_eCitadelDamageType
 m_eClass
 m_eClimbState
@@ -37701,6 +38215,7 @@ m_eGGTeam
 m_eGameMode
 m_eGameState
 m_eGeneratedShopFilters
+m_eGiftTier
 m_eGuidedBotMatchObjective
 m_eHeight
 m_eHeroDevelopmentState
@@ -37795,6 +38310,7 @@ m_eRecipientsType
 m_eRespawnMechanic
 m_eRespawnMechanic != RejuvenatorRespawnMechanic_FixedDelay
 m_eRestartType
+m_eReturnGiftTier
 m_eRollType
 m_eRollType == ECitadelRandomRoll_BreakablePowerupPickup
 m_eRollingState
@@ -37881,6 +38397,7 @@ m_eWeaponAttributes
 m_eWeaponStatDisplay
 m_eWeaponStatsDisplay
 m_eWeaponType
+m_eWishTier
 m_eZipLineLaneColor
 m_easeTime
 m_easing
@@ -38201,6 +38718,7 @@ m_flAirSpeed
 m_flAirSpeedForMaxDrag
 m_flAirSpeedForMinDrag
 m_flAirSpeedMax
+m_flAirTime
 m_flAirTurnRatio
 m_flAirYawSpeedRatio
 m_flAjarAngle
@@ -38211,11 +38729,13 @@ m_flAllyAutoAimStrengthDistMax
 m_flAllyAutoAimStrengthDistMin
 m_flAllyAutoAimStrengthMax
 m_flAllyAutoAimStrengthMin
+m_flAllyBoxTransparency
 m_flAllyCollideRadius
 m_flAllyDelayedBoostTime
 m_flAllyGrabCancelTime
 m_flAllyMinTargetRange
 m_flAllyPitTimeMin
+m_flAllySearchInterval
 m_flAllyTargetRangeMult
 m_flAlongDamping
 m_flAlongStiffness
@@ -38230,6 +38750,7 @@ m_flAltCastHoldStartTime
 m_flAmberFavored
 m_flAmbientScale
 m_flAmbushReadyTime
+m_flAmmo
 m_flAmmoFrac
 m_flAmount
 m_flAmountPerSecond
@@ -38299,8 +38820,11 @@ m_flArmingSpeed
 m_flArmingTime
 m_flArmorPower
 m_flArmorReductionRatioNonHero
+m_flArrivalDistance
 m_flArrivalFlyingSpeedScale
+m_flArrivalRadiusScale
 m_flArrivalTime
+m_flArrivedDistance
 m_flArrowModelTurnSpringStrength
 m_flArrowSpeed
 m_flArtistGestureDrawingScale
@@ -38404,6 +38928,7 @@ m_flBarnSoftY
 m_flBarrageEndTime
 m_flBarrelBounceVelocity
 m_flBarrelUpFactor
+m_flBarrier
 m_flBase
 m_flBaseCooldown
 m_flBaseDPS
@@ -38434,6 +38959,7 @@ m_flBatTickRate
 m_flBeadCount
 m_flBeadRadius
 m_flBeamDPS
+m_flBeamHeight
 m_flBeamLength
 m_flBeamMoveSpeedm
 m_flBeamPreviewRadius
@@ -38450,6 +38976,7 @@ m_flBeginCullSize
 m_flBeginReelHookTime
 m_flBeginStopT
 m_flBehindOutputRemap
+m_flBehindVictimConeDegrees
 m_flBias
 m_flBiasAndClampPitchOffset
 m_flBiasAndClampYawOffset
@@ -38471,7 +38998,9 @@ m_flBlendWeightMin
 m_flBlendWeightMinScale
 m_flBlockCommentRegionAlpha
 m_flBlockDamage
+m_flBlockedDistance
 m_flBlockedTalkTime
+m_flBlockedTime
 m_flBlockerExtent
 m_flBloomStartValue
 m_flBloomStrength
@@ -38479,6 +39008,8 @@ m_flBloomThreshold
 m_flBloomThresholdWidth
 m_flBlurBloomStrength
 m_flBlurWeight
+m_flBobAmplitude
+m_flBobFrequency
 m_flBobbingFrequency
 m_flBobbingStrength
 m_flBodyForwardForce
@@ -38506,6 +39037,8 @@ m_flBonusHealth
 m_flBonusMoveSpeedMeterPerSecond
 m_flBonusProjectileBackOffset
 m_flBonusProjectileLeftOffset
+m_flBonusSpirit
+m_flBonusSpiritResist
 m_flBonusTechPower
 m_flBonusWeaponDamage
 m_flBoostEndTime
@@ -38524,6 +39057,7 @@ m_flBossHealthMax
 m_flBossHealthMin
 m_flBossVictimCalmTime
 m_flBossVictimNoMeleeTime
+m_flBotGiftDelay
 m_flBottomOffset
 m_flBounceAmount
 m_flBounceBackXYSpeedLimit
@@ -38552,6 +39086,7 @@ m_flBoundaryRadius
 m_flBoundingRadius
 m_flBoundingRadiusSqr
 m_flBoundsExpandRadius
+m_flBoxFacingYawOffset
 m_flBoxFallbackZ
 m_flBpm
 m_flBranchDistanceScale
@@ -38589,6 +39124,8 @@ m_flBrightnessMult
 m_flBrightnessScale
 m_flBrightnessTimeStart
 m_flBrokenConnectionOffset
+m_flBrokenPresentRemoveDelay
+m_flBrokenRemoveDelay
 m_flBuffDuration
 m_flBuffEndTime
 m_flBufferTimeBeforeLanding
@@ -38610,6 +39147,7 @@ m_flBulletLifetime
 m_flBulletOnlyTriggerRadius
 m_flBulletRadius
 m_flBulletRadiusVsWorld
+m_flBulletRedirectVolumeSpacing
 m_flBulletResistancePctMax
 m_flBulletResistancePctMin
 m_flBulletShouldExpireTime
@@ -38685,6 +39223,7 @@ m_flCastDelayMin
 m_flCastDelaySpeedScale
 m_flCastDelayStartTime
 m_flCastDelayTime
+m_flCastParticleRadius
 m_flCastRangeVisualFixup
 m_flCastTime
 m_flCastTimeDamage
@@ -38699,6 +39238,7 @@ m_flCenterXOffset
 m_flCenterYOffset
 m_flCents
 m_flChainRotationWeight
+m_flChance
 m_flChannelEndEnemyPopUpCylinderHeight
 m_flChannelEndEnemyPopUpForce
 m_flChannelStartTime
@@ -38734,6 +39274,10 @@ m_flChaseMoveDistance
 m_flCheckPlayerRate
 m_flCheckRadius
 m_flChestDamageMultiplier
+m_flChristmasBrokerOfferWeight
+m_flChristmasBrokerShoppingProtectionDelay
+m_flChristmasBrokerShoppingProtectionTime
+m_flChristmasBrokerStockMinutesPerTier
 m_flClientCullRadius
 m_flClientLocalScale
 m_flClimbDownAccelTime
@@ -38833,6 +39377,8 @@ m_flCooldownTime
 m_flCoreDeathTime
 m_flCoreRadius
 m_flCoreVerticalOffset
+m_flCornerSidestepBudget
+m_flCornerSidestepStep
 m_flCounterRotationScale
 m_flCoverLOSBackDist
 m_flCpMovementTolerance
@@ -39014,6 +39560,7 @@ m_flDeathFadeTimeStart
 m_flDeathSwarmSpawnDistMax
 m_flDeathSwarmSpawnDistMin
 m_flDeathTime
+m_flDebtAnnouncementDuration
 m_flDebuffDuration
 m_flDebuffScale
 m_flDebugDrawDuration
@@ -39136,6 +39683,7 @@ m_flDisengageDistance
 m_flDisengageFromEnemyToLaneDist
 m_flDismountSpeedMax
 m_flDismountSpeedMaxBrawl
+m_flDisplacementScale
 m_flDissolveStartTime
 m_flDistMax
 m_flDistMaxSqr
@@ -39315,6 +39863,7 @@ m_flEngageDistance
 m_flEnhancedOwnerSkipChancePct
 m_flEnhancedWeight
 m_flEntIndex
+m_flEnterCameraPitch
 m_flEntitySimTime
 m_flEntryDistance
 m_flEnvMapIntensity
@@ -39332,6 +39881,8 @@ m_flEscortFriendlyHeroFastMoveSearchRadius
 m_flEscortFriendlyHeroSlowMoveSearchRadius
 m_flExcludeSoundsMaxThresholdValue
 m_flExcludeSoundsMinThresholdValue
+m_flExitCastTime
+m_flExitInputDelay
 m_flExitTimeSeconds
 m_flExitVelocityScale
 m_flExpirationTime
@@ -39436,6 +39987,7 @@ m_flFakeBulletSpread
 m_flFakeBulletsCycleTime
 m_flFallGravity
 m_flFallGravityScale
+m_flFallHeight
 m_flFallRate
 m_flFallSpeed
 m_flFallSpeedMax
@@ -39478,6 +40030,9 @@ m_flFinalTextureScaleU
 m_flFinalTextureScaleV
 m_flFinalTextureUVRotation
 m_flFinalValue
+m_flFinalWarningParticleTime
+m_flFinalWarningPulseInterval
+m_flFinalWarningTime
 m_flFinishedDyingThink
 m_flFinishedTime
 m_flFireAtChargePercent
@@ -39569,7 +40124,9 @@ m_flFogStartDistance
 m_flFogStartHeight
 m_flFogStrength
 m_flFogVerticalExponent
+m_flFollowAccelTime
 m_flFollowDistance
+m_flFollowLagTime
 m_flFollowMinimumSpeed
 m_flFollowMoverCalculatedDistance
 m_flFollowMoverDistance
@@ -39580,6 +40137,8 @@ m_flFollowMoverVelocity
 m_flFontSize
 m_flFootBaseLength
 m_flFootLength
+m_flFootstepSoundBurstCooldown
+m_flFootstepSoundBurstDuration
 m_flForce
 m_flForceClientTime
 m_flForceDistScale
@@ -39739,6 +40298,7 @@ m_flGroundPoundDiveSpeed
 m_flGroundPoundGravityScale
 m_flGroundPoundLaunchSpeed
 m_flGroundProbeSpeed
+m_flGroundSearchDistance
 m_flGroundSnapDistance
 m_flGroundStepDown
 m_flGroundStepUp
@@ -39753,12 +40313,14 @@ m_flGuideBotLastTimeTaskCompleted
 m_flGuideBotMatchLastTaskNagVO
 m_flGustDuration
 m_flHDRColorScale
+m_flHalfHeight
 m_flHangTime
 m_flHangTime == 0
 m_flHeadAlphaScale
 m_flHeadDamageMultiplier
 m_flHeadingDeg
 m_flHealAmount
+m_flHealCheckInterval
 m_flHealFixed
 m_flHealInterval
 m_flHealMaxHealthPercent
@@ -39779,6 +40341,7 @@ m_flHeavyMeleeBuildUp
 m_flHeavyMeleeDmg
 m_flHeavyMeleeMaxTurnRate
 m_flHeavyMeleeRefresh
+m_flHeavyMeleeSweepInterval
 m_flHeight
 m_flHeightAboveGround
 m_flHeightAboveZipline
@@ -39802,8 +40365,10 @@ m_flHeroLockRange
 m_flHeroStateDuration
 m_flHertz
 m_flHexStartTime
+m_flHideCheckInterval
 m_flHideDuration
 m_flHighCutoffFreq
+m_flHighlightStrength
 m_flHintRecoveryStrength
 m_flHipBoneTranslationScale
 m_flHipDipDelay
@@ -39812,6 +40377,7 @@ m_flHipDipSpringStrength
 m_flHipShiftScale
 m_flHitConeAngleExtra
 m_flHitHeading
+m_flHitRadius
 m_flHitReactDuration
 m_flHitSpeed
 m_flHitStrength
@@ -39845,11 +40411,15 @@ m_flHorizontalStaggerPerSoldier
 m_flHorizontalTime
 m_flHour
 m_flHourChimeInterval
+m_flHoverCheckInterval
+m_flHoverDuration
 m_flHoverHeight
+m_flHoverHighlightLingerTime
 m_flHoverInputAcceleration
 m_flHoverInputSpeedMax
 m_flHoverOffset
 m_flHoverOutlineWidth
+m_flHoverPulseStrength
 m_flHoverRate
 m_flHoverSpeedDecay
 m_flHoverTime
@@ -39859,6 +40429,7 @@ m_flHybridRatio
 m_flHysteresisInnerAngle
 m_flHysteresisOuterAngle
 m_flIRDuration
+m_flIceParticleRadiusScale
 m_flIdealSpringLength
 m_flIdealSpringLengthOverride
 m_flIdleDuration
@@ -39959,7 +40530,6 @@ m_flIntentSpaceSurplusSpringStrength
 m_flIntentSpaceVerticalWithXYInput
 m_flIntentSpaceVerticalZInputOnly
 m_flInteractDistance
-m_flInteractLookRadius
 m_flInteractionDistance
 m_flInternalPressure
 m_flInterpEndTime
@@ -39981,6 +40551,9 @@ m_flIronSightsTime
 m_flJarLaunchUpSpeed
 m_flJointFriction
 m_flJokerWeight
+m_flJoltMaxHeight
+m_flJoltMinHeight
+m_flJoltScatter
 m_flJuggleTelegraphSpin
 m_flJuggleTimeAdd
 m_flJumpAirDrag
@@ -40025,6 +40598,7 @@ m_flKillerPlaneLaunchOffset
 m_flKillerPlaneOffset
 m_flKillerPlaneSpeedNoise
 m_flKillerPlaneVerticalSpeed
+m_flKnockAwaySpeed
 m_flKnockUpStrength
 m_flKothRadius
 m_flKothWarningDropHeight
@@ -40044,6 +40618,7 @@ m_flLagTime
 m_flLandHoldTime
 m_flLandedFlatGroundFrictionGraceTime
 m_flLandedTime
+m_flLandingNavSearchDistance
 m_flLandingSlopeScaleBias
 m_flLandingTime
 m_flLaserCooldownPhase1
@@ -40137,6 +40712,7 @@ m_flLastUpdateTime
 m_flLastUppercutRestoreTime
 m_flLastWallJumpFatigueStrength
 m_flLastWallJumpTime
+m_flLastWarmthUpdateTime
 m_flLastWeakpointHitTime
 m_flLatchSpeed
 m_flLatchTime
@@ -40173,6 +40749,7 @@ m_flLeanSmoothingFactor
 m_flLeapStartTime
 m_flLedgeExtraDropHeight
 m_flLedgeForwardClearance
+m_flLedgerRefreshInterval
 m_flLeftLevel
 m_flLeftMove
 m_flLeftOffset
@@ -40245,8 +40822,10 @@ m_flLinearStrength
 m_flLingerDuration
 m_flLingerEndTime
 m_flLingeringAssistWindow
+m_flLinkCheckInterval
 m_flLip
 m_flLiquidContentsField
+m_flListRefreshInterval
 m_flListenerReverbModifierWhenSourceReverbIsActive
 m_flLiteralLabelSpacing
 m_flLiteralValue
@@ -40295,6 +40874,8 @@ m_flLoopPercentCheck
 m_flLoopRadiusMultiplier
 m_flLoopStart
 m_flLootDelay
+m_flLootLiftSpeed
+m_flLootScatterSpeed
 m_flLowCutoffFreq
 m_flLowHealthSoundHealthFraction
 m_flLowHealthSoundHealthFractionLeading
@@ -40314,6 +40895,10 @@ m_flMantleSlowOnHitDuration
 m_flMantleStartDistance
 m_flManualModelSelection
 m_flManualTargetSpeed
+m_flMapHeightMaxPercent
+m_flMapHeightMinPercent
+m_flMapWidthMaxPercent
+m_flMapWidthMinPercent
 m_flMarkTolerance
 m_flMashProtectTime
 m_flMashProtectionTime
@@ -40325,6 +40910,7 @@ m_flMatchClockAtLastUpdate
 m_flMaterialOverrideEnabled
 m_flMaterialSelection
 m_flMax
+m_flMaxAirTime
 m_flMaxAngDiff
 m_flMaxAngle
 m_flMaxAngleBetweenNormalAndGravity
@@ -40339,6 +40925,7 @@ m_flMaxBoneVelocity
 m_flMaxBulletsToProcInShot
 m_flMaxBurstFireCooldownOverride
 m_flMaxCameraAngleForSeeing
+m_flMaxCastBonusTime
 m_flMaxChargeJumpDuration
 m_flMaxClimbUp
 m_flMaxCloak
@@ -40372,6 +40959,7 @@ m_flMaxFrame
 m_flMaxGoalOvershootScale
 m_flMaxGravity
 m_flMaxGravityScale
+m_flMaxGroundTestHeight
 m_flMaxGustDelay
 m_flMaxHealth
 m_flMaxHealthBarDrawDistance
@@ -40381,6 +40969,8 @@ m_flMaxHealthForThreshold
 m_flMaxHealthHeal
 m_flMaxHealthPctDamage
 m_flMaxHeight
+m_flMaxHeightDifference
+m_flMaxHidingSpeed
 m_flMaxHighlightLum
 m_flMaxHoldDuration
 m_flMaxHookTravelTime
@@ -40390,6 +40980,7 @@ m_flMaxIdleTurnScaleUp
 m_flMaxImpactForce
 m_flMaxInputValue
 m_flMaxInterval
+m_flMaxJoltSpeed
 m_flMaxLagCompensation
 m_flMaxLegStraightAmount
 m_flMaxLegTwist
@@ -40466,7 +41057,9 @@ m_flMaxTimeRemaining
 m_flMaxTimeStep
 m_flMaxTimeout
 m_flMaxTorque
+m_flMaxTossDistance
 m_flMaxTraceLength
+m_flMaxTumbleSpeed
 m_flMaxTurnAmount
 m_flMaxTurnRate
 m_flMaxTwist
@@ -40524,6 +41117,7 @@ m_flMinAlpha
 m_flMinAngle
 m_flMinAngleBetweenNormalAndGravity
 m_flMinAngleToConsiderASlope
+m_flMinArrivalRadius
 m_flMinAttackTime
 m_flMinBashDelay
 m_flMinBlendRate
@@ -40576,6 +41170,7 @@ m_flMinLifetime
 m_flMinLogExposure
 m_flMinLowHealthPercentage
 m_flMinMeleeAttackTime
+m_flMinMetersPerDamageTick
 m_flMinMidHealthPercentage
 m_flMinMoveDistance
 m_flMinNormalVelocity
@@ -40591,6 +41186,8 @@ m_flMinPushIntoWallDot
 m_flMinRadius
 m_flMinRange
 m_flMinReconnectTime
+m_flMinReflectSoundInterval
+m_flMinReleaseTime
 m_flMinRestitution
 m_flMinRevealTime
 m_flMinRootHeightOffset
@@ -40626,8 +41223,10 @@ m_flMinTimeRemaining
 m_flMinTimeToRoofCheck
 m_flMinTimeToRoofCheckLatchDist
 m_flMinTimeout
+m_flMinTossDistance
 m_flMinTrackingTimeBeforeImpact
 m_flMinTravelTime
+m_flMinTumbleSpeed
 m_flMinTurnRadius
 m_flMinTwistAngle
 m_flMinVal
@@ -40688,11 +41287,13 @@ m_flMoveAwayTime
 m_flMoveChildArrowOffset
 m_flMoveChildArrowSize
 m_flMoveCollideSpeed
+m_flMoveDamageInterval
 m_flMoveDistance
 m_flMoveDoneTime
 m_flMoveDownStartTime
 m_flMoveInterpTime
 m_flMoveIntoPositionSpringStrength
+m_flMoveSampleInterval
 m_flMoveSlashThreshold
 m_flMoveSoundMaxDuration
 m_flMoveSoundMaxPitch
@@ -40805,6 +41406,7 @@ m_flNextPrimaryAttack
 m_flNextPrimaryAttackTickRatio
 m_flNextProcTime
 m_flNextProjectileTime
+m_flNextPulseElapsedTime
 m_flNextPulseTime
 m_flNextRandomLightningStrike
 m_flNextRandomPositionTime
@@ -40988,6 +41590,7 @@ m_flOvertimeRespawnTimeIncreaseUrgent
 m_flOvertimeTrooperDamageScale
 m_flOvertimeTrooperHealthScale
 m_flOwnerEventMitigationScale
+m_flOwnerMovedDistance
 m_flPanel1
 m_flPanelDrawDistance
 m_flPanelHeight
@@ -41017,6 +41620,7 @@ m_flParticleSimulationRate
 m_flParticleSpacing
 m_flParticleTimeScale
 m_flParticlesPerOrbit
+m_flPartnerCheckInterval
 m_flPassiveTargetingConeAngle
 m_flPassiveTargetingHalfWidth
 m_flPassiveTargetingNearbyCasterRadius
@@ -41205,6 +41809,7 @@ m_flPreferredRotationThreshold
 m_flPreferredSpeed
 m_flPrefilter
 m_flPrepareStartTime
+m_flPresentDropDistance
 m_flPressureDelay
 m_flPrevAnimTime
 m_flPrevCycle
@@ -41252,12 +41857,16 @@ m_flPullDistanceMin
 m_flPullDownSpeedMin
 m_flPullDownSpeedScale
 m_flPullForce
+m_flPullSpeed
 m_flPullSpeedMax
 m_flPullSpeedMin
 m_flPullTargetSpeed
 m_flPullToCasterLocationDuration
 m_flPulseDelay
+m_flPulseFadeTime
 m_flPulseFrequency
+m_flPulseInterval
+m_flPulseStrength
 m_flPulseWidth
 m_flPushForce
 m_flPushRange
@@ -41293,6 +41902,7 @@ m_flRadiusMax
 m_flRadiusMin
 m_flRadiusMultiplier
 m_flRadiusRandExponent
+m_flRadiusRingAlpha
 m_flRadiusScale
 m_flRadiusScaleFOVBase
 m_flRadiusScaleMax
@@ -41353,6 +41963,7 @@ m_flRayDriftPenalty
 m_flRayLookahead
 m_flReRandomRate
 m_flReadIndex
+m_flReadyHighlightDuration
 m_flRealTime
 m_flRearOffset
 m_flRecalcRate
@@ -41375,6 +41986,8 @@ m_flRecordingTime
 m_flRecoveryDelay
 m_flRecursionSplitScale
 m_flRecycleTime
+m_flRedirectChance
+m_flRedirectSpreadAngle
 m_flReductionPerModifier
 m_flReelStartTime
 m_flRefDot
@@ -41396,6 +42009,9 @@ m_flRegenHPS
 m_flRegenMaxHealthPercent
 m_flRegenPerSecond
 m_flRegenTrooperMulti
+m_flReindeerLeadDistance
+m_flReindeerSideSpacing
+m_flReindeerStepBack
 m_flRejuvinatorBuffDuration
 m_flRejuvinatorDropDuration
 m_flRejuvinatorDropHeight
@@ -41470,6 +42086,7 @@ m_flReturnSpeedFail
 m_flReturnStuckTime
 m_flReturnToSpawnSpeed
 m_flReturnTurnRate
+m_flRevealCheckInterval
 m_flRevealDuration
 m_flRevealFadeDuration
 m_flRevealStartLevel
@@ -41567,6 +42184,7 @@ m_flSampleSpacing
 m_flSampleVelDiffStdDevScaleCutoff
 m_flSamplingPositionErrorThreshold
 m_flSamplingPositionErrorThresholdSq
+m_flSantaCheckInterval
 m_flSapphireFavored
 m_flSatVolumeConeCurve
 m_flSatVolumeFadeOut
@@ -41580,6 +42198,7 @@ m_flScalarAttributeTextureCoordScale
 m_flScale
 m_flScaleDuration
 m_flScaleEnd
+m_flScaleInTime
 m_flScalePerParentParticle
 m_flScaleTimeEnd
 m_flScaleTimeStart
@@ -41587,6 +42206,7 @@ m_flScaleVOffsetByControlPointDistance
 m_flScaleVScrollByControlPointDistance
 m_flScaleVSizeByControlPointDistance
 m_flScaleVariation
+m_flScanInterval
 m_flScanlineStrength
 m_flScatterYawScale
 m_flScattering
@@ -41675,6 +42295,7 @@ m_flShootingInaccuracyDurationAfterJump
 m_flShootingInaccuracyPercentageAfterJump
 m_flShootingLockoutAfterJump
 m_flShootingUpSpreadPenalty
+m_flShoppingProtectionStartTime
 m_flShortestAcross
 m_flShortestEdge
 m_flShotChargeFrac
@@ -41721,6 +42342,7 @@ m_flSkyboxBloomStrength
 m_flSkyboxBrightnessScale
 m_flSkyclipVelocityZ
 m_flSlack
+m_flSlackTetherRadius
 m_flSlamAcc
 m_flSlamCurve
 m_flSlamEnabledTime
@@ -41770,7 +42392,12 @@ m_flSnapAnglesBackTime
 m_flSnapDestinationToPathGoalThreshold
 m_flSnapShotDPS
 m_flSnapValue
+m_flSnapshotInterval
 m_flSndLvlScale
+m_flSnowConeParticleTime
+m_flSnowballHitDuration
+m_flSnowballModelRadius
+m_flSnowmanCheckInterval
 m_flSoftX
 m_flSoftY
 m_flSolidRadius
@@ -41830,6 +42457,7 @@ m_flSpikeSharpness
 m_flSpinAxisFriction
 m_flSpinDecayRate
 m_flSpinIncreaseRate
+m_flSpinRate
 m_flSpinRateGoingDownDegreesPerSec
 m_flSpinStrength
 m_flSpinUpDecayOverride
@@ -42004,6 +42632,8 @@ m_flStuckDistance
 m_flStuckStartTime
 m_flStuckTime
 m_flStuckTimeAir
+m_flStumbleEarliestTime
+m_flStumbleLatestTimeBeforeEnd
 m_flStunDuration
 m_flStunDurationOnLand
 m_flSubPixelAAScale
@@ -42045,6 +42675,8 @@ m_flTackleRadius
 m_flTackleStartTime
 m_flTagStartAnimTime
 m_flTailAlphaScale
+m_flTakenPresentRemoveDelay
+m_flTangleBehindConeAngle
 m_flTapeSpeedAttackTime
 m_flTapeSpeedReleaseTime
 m_flTaps
@@ -42088,6 +42720,7 @@ m_flTechResistancePctMax
 m_flTechResistancePctMin
 m_flTeleportDelay
 m_flTeleportDistance
+m_flTeleportSpeed
 m_flTeleportToHotelDelay
 m_flTeleportToSourceDelay
 m_flTeleportedTime
@@ -42122,6 +42755,7 @@ m_flTickRate
 m_flTickRemainder
 m_flTickSoundInterval
 m_flTickStartTime
+m_flTickingDuration
 m_flTier1MaxResistTime
 m_flTier1PlayerClipCapsuleHeight
 m_flTier1PlayerClipCapsuleRadius
@@ -42219,6 +42853,7 @@ m_flTorqueScale
 m_flTossGravityScale
 m_flTossHorizontalMax
 m_flTossHorizontalMin
+m_flTossParticleRadius
 m_flTossSpeed
 m_flTossUpSpeed
 m_flTossUpStrength
@@ -42349,7 +42984,9 @@ m_flUWidthSrc
 m_flUltimateCooldownEnd
 m_flUltimateCooldownStart
 m_flUltimateStoppedCooldownRemaining
+m_flUnclaimedShare
 m_flUninterruptableAfter
+m_flUnitCheckInterval
 m_flUnitHitTargetingRadius
 m_flUnitTraceRadius
 m_flUnusedAbilityRemainder
@@ -42379,6 +43016,7 @@ m_flVPhysicsUpdateLocalTime
 m_flVSpacing
 m_flVTopSrc
 m_flVacuumCloseEnoughToPickup
+m_flVacuumDuration
 m_flVacuumStartTime
 m_flVal
 m_flValSetOnDisable
@@ -42460,6 +43098,7 @@ m_flWalkSpeed
 m_flWallAngleMin
 m_flWallBackTraceDistance
 m_flWallCheckGroundOffset
+m_flWallClearance
 m_flWallClingBackupDistance
 m_flWallClingSearchRadius
 m_flWallClingStickyForce
@@ -42492,7 +43131,9 @@ m_flWallTraceRadius
 m_flWallTransmission
 m_flWallTurnRatioMax
 m_flWallTurnRatioMin
+m_flWarmth
 m_flWarningOffset
+m_flWarningParticleTime
 m_flWarpStartTime
 m_flWarpTime
 m_flWatchForFloatValue
@@ -42507,6 +43148,7 @@ m_flWaveRadius
 m_flWaveSpeed
 m_flWaypointSuccessRadius
 m_flWaypointSuccessRadiusWhenBlocked
+m_flWeaponDamage
 m_flWeaponPower
 m_flWeight
 m_flWeight0
@@ -42533,11 +43175,13 @@ m_flWhitePoint
 m_flWhizbyMaxRange
 m_flWidth
 m_flWindDrag
+m_flWindLingerTime
 m_flWindMapMax
 m_flWindMapMin
 m_flWindMax
 m_flWindMin
 m_flWindSpeed
+m_flWindUpCheckInterval
 m_flWindage
 m_flWindowUIScale
 m_flWindupRepeatCycle
@@ -42583,6 +43227,11 @@ m_flZombieSpawnVerticalOffset
 m_flZone1Distance
 m_flZone2Distance
 m_flZoneHeightMeters
+m_flZoneNavSearchDistance
+m_flZoneRingAlpha
+m_flZoneRingFadeDistance
+m_flZoneRingHeightTolerance
+m_flZoneRingShowDistance
 m_flZoomFOV
 m_flZoomFOV_Relative
 m_flZoomMoveSpeedPercent
@@ -42786,6 +43435,7 @@ m_hCamera
 m_hCameraTarget
 m_hCastDelayingAbility
 m_hCaster
+m_hCasterVision
 m_hCastingAbility
 m_hChannellingAbility
 m_hChargingParticle
@@ -42878,6 +43528,7 @@ m_hFriendlyAura
 m_hFullyChargedFXModifier
 m_hGameSoundEventScript
 m_hGeneratedVOEventScript
+m_hGhostOwner
 m_hGoalEntity
 m_hGooCube
 m_hGrabTarget
@@ -42921,6 +43572,7 @@ m_hLastObserverTarget
 m_hLastOrbTarget
 m_hLastSpawnedShard
 m_hLastWeapon
+m_hLatchTarget
 m_hLayerSpawnGroup
 m_hLeech
 m_hLerpTarget
@@ -43016,6 +43668,7 @@ m_hParentPanel
 m_hParentShard
 m_hParticleDef
 m_hParticleSystem
+m_hPartner
 m_hPath
 m_hPathCorner
 m_hPathMover
@@ -43056,6 +43709,7 @@ m_hPushedFakeWall
 m_hPushedFakeWallLastThink
 m_hRagdoll
 m_hRagdollSource
+m_hRecipient
 m_hReference
 m_hReferenceReplacement
 m_hRegenModifier
@@ -43075,6 +43729,7 @@ m_hScenes
 m_hScript
 m_hScriptScope
 m_hScriptedSequence
+m_hSecretSanta
 m_hSelectedAbility
 m_hSelfCellInstance
 m_hSelfCellInstanceUntyped
@@ -44080,6 +44735,7 @@ m_nActiveEventUniqueID
 m_nActiveFX
 m_nActiveHero
 m_nActiveIKChainMask
+m_nActiveItemSlotCount
 m_nActiveMotorIndex
 m_nActiveRopeFX
 m_nActiveShieldEffect
@@ -44277,10 +44933,12 @@ m_nBuffParticle
 m_nBuffParticleEnemy
 m_nBufferUsage
 m_nBuildFlags
+m_nBuilderTeam
 m_nBuildingHealth
 m_nBulgeControl
 m_nBulletCount
 m_nBulletIndex
+m_nBulletRedirectVolumeCount
 m_nBulletsFiredAtEnemyHeroes
 m_nBulletsFiredAtUs
 m_nBulletsHit
@@ -44302,7 +44960,6 @@ m_nCP3
 m_nCP4
 m_nCPBroadcast
 m_nCPColor
-m_nCPEndPnt
 m_nCPExtraArcData
 m_nCPField
 m_nCPFieldMax
@@ -44323,7 +44980,6 @@ m_nCPReference
 m_nCPSSPosOut
 m_nCPScale
 m_nCPSnapshot
-m_nCPStartPnt
 m_nCPVelocity
 m_nCPin
 m_nCPin == -1
@@ -44370,6 +45026,7 @@ m_nChannelSet
 m_nChannels
 m_nChargeEffect
 m_nChartPackIterations
+m_nCheatOfferCount
 m_nCheckType
 m_nChild
 m_nChildCP
@@ -44379,7 +45036,12 @@ m_nChildNode
 m_nChildNodeIdx
 m_nChildren
 m_nChoice
+m_nChristmasBrokerActiveItemSlotCount
+m_nChristmasBrokerItemPricePerTier
+m_nChristmasBrokerItemSlotCount
+m_nChristmasBrokerStockTier
 m_nChunk
+m_nClaimedTier
 m_nClavicleLeftJointIndex
 m_nClavicleRightJointIndex
 m_nClientOutputFrames
@@ -44508,6 +45170,7 @@ m_nDataSlotIdx
 m_nDeathMarkParticle
 m_nDeathReplayAvailable
 m_nDeathSwarmCount
+m_nDebuffFXIndex
 m_nDebuffsTotal
 m_nDebugBand
 m_nDebugCurIndex
@@ -44592,6 +45255,7 @@ m_nDistancePreview
 m_nDistrictNumber
 m_nDoNotSetAnimTimeInInvalidatePhysicsCount
 m_nDomainValueIdx
+m_nDoomedHeroID
 m_nDoorPlacementSphere
 m_nDotOutlineGap
 m_nDotOutlineWidth
@@ -44620,6 +45284,7 @@ m_nEffectedBoneCount
 m_nEffectorBoneIdx
 m_nEffectorTargetBoneIdx
 m_nEffectorTargetNodeIdx
+m_nEggSouls
 m_nElectricBeamCasts
 m_nElementCount
 m_nElementIndexArray
@@ -44709,6 +45374,7 @@ m_nFillMode
 m_nFilterCP
 m_nFilterSlope
 m_nFilterType
+m_nFinalWarningFXIndex
 m_nFireParticleOnSequenceFrame
 m_nFirstChild
 m_nFirstControlPoint
@@ -44838,6 +45504,7 @@ m_nHealthLost
 m_nHealthPercent
 m_nHealthToGrant
 m_nHeavyMeleeHitCount
+m_nHeavyMeleeHitsToBreak
 m_nHeight
 m_nHeightCP
 m_nHeightControlPointNumber
@@ -44846,6 +45513,7 @@ m_nHeldWeaponBehavior
 m_nHeroDraftPosition
 m_nHeroID
 m_nHideoutOwner
+m_nHidingTeam
 m_nHierarchicalDepth
 m_nHierarchyId
 m_nHierarchyType
@@ -44878,6 +45546,8 @@ m_nHullCheckMode
 m_nHullIdx
 m_nID
 m_nIKAnchorBoneIndex
+m_nIceParticleCount
+m_nIcicleShotID
 m_nId
 m_nIdealMotionType
 m_nIdleAnimLoopMode
@@ -44969,6 +45639,7 @@ m_nItemQuality
 m_nItemRarity
 m_nIterVal
 m_nJiggleParent
+m_nJoltCount
 m_nJuggles
 m_nJugglesRequiredToBeginJuggleRun
 m_nJumpsThisSlideSession
@@ -44987,6 +45658,8 @@ m_nLODGroupMask
 m_nLODOverride
 m_nLODSetupIndex
 m_nLPVEncoding
+m_nLandingSpotAttempts
+m_nLastAlternatingBeat
 m_nLastBulletHitCount
 m_nLastBulletHitShotID
 m_nLastCommandNumberProcessed
@@ -44999,7 +45672,9 @@ m_nLastFireResult
 m_nLastGroundDashTick
 m_nLastHandshakeUpdateTick
 m_nLastHitShotID
+m_nLastInKillzone
 m_nLastInstance
+m_nLastInterval
 m_nLastKnownNavAreaVersion
 m_nLastLocalPlayerObservedTeam
 m_nLastMatchTime
@@ -45296,6 +45971,7 @@ m_nObjectTypeFlags
 m_nObstacleSubMotorCount
 m_nOctave
 m_nOctaves
+m_nOfferTier
 m_nOffset
 m_nOffsetCP
 m_nOldPointer
@@ -45433,6 +46109,7 @@ m_nPlayerShieldFXIndex
 m_nPlayerSlot
 m_nPlayerTeamEvent
 m_nPoolState
+m_nPoorestRecipientChoices
 m_nPosX
 m_nPosY
 m_nPoseTimeValueNodeIdx
@@ -45480,6 +46157,7 @@ m_nPushEnumCount
 m_nQuadCount1
 m_nQuadCount2
 m_nQuadVelocitySmoothIterations
+m_nQuadrantMask
 m_nQuality
 m_nQuantizeType
 m_nQuestPhase
@@ -45508,6 +46186,8 @@ m_nRate
 m_nRatsPerSpawn
 m_nRatsRemaining
 m_nRatsToAttach
+m_nReadyHighlightPulses
+m_nRecipientSoulsReceived
 m_nRecoilSeed
 m_nRedCyanBalH
 m_nRedCyanBalM
@@ -45528,6 +46208,7 @@ m_nReg
 m_nReg0
 m_nReg1
 m_nReg2
+m_nReindeerCount
 m_nRejuvinatorBreakGold
 m_nRejuvinatorBreakGoldPerMinute
 m_nRejuvinatorDropCount
@@ -45657,6 +46338,7 @@ m_nShadowHeight
 m_nShadowMapSize
 m_nShadowPriority
 m_nShadowWidth
+m_nShakeSeed
 m_nShape
 m_nShapeCount
 m_nShapeInBody
@@ -45703,12 +46385,14 @@ m_nSnapshotControlPoint
 m_nSnapshotControlPoint < 0
 m_nSnapshotControlPointNumber
 m_nSndLvlField
+m_nSnowParticleCount
 m_nSolidType
 m_nSoloNameHash
 m_nSortMethod
 m_nSortOverridePositionCP
 m_nSortType
 m_nSoulCostOverride
+m_nSoulsSetAside
 m_nSoundSourceEntIndex
 m_nSourceCP
 m_nSourceLine
@@ -45805,6 +46489,7 @@ m_nSyncEventIdx
 m_nTagIndex
 m_nTailFrame
 m_nTakeDamageFlags
+m_nTakenItemID
 m_nTaperedCapsuleRigidIndex
 m_nTarget
 m_nTargetAxis
@@ -45835,6 +46520,7 @@ m_nTextureChannels
 m_nTextureRepetitionMode
 m_nTextureType
 m_nTextureVParamsCP
+m_nThrowDirectionAttempts
 m_nTickActivated
 m_nTickBase
 m_nTickCount
@@ -45904,6 +46590,8 @@ m_nTriangleIndex
 m_nTriangleOffset
 m_nTrooperMeleeHits
 m_nTrueValueNodeIdx
+m_nTumblePitchFlips
+m_nTumbleRollFlips
 m_nTunnelID
 m_nTurbulence
 m_nTurretFXIndex
@@ -45971,6 +46659,7 @@ m_nVolumeField
 m_nVolumeID
 m_nVoxelGridResolution
 m_nVradQuality
+m_nWarningFXIndex
 m_nWaterSpeed
 m_nWaterTouch
 m_nWaterType
@@ -46006,6 +46695,7 @@ m_nZCount
 m_nZSpacing
 m_nZeroGravityAttribute
 m_nZiplineLane
+m_nZoneAttempts
 m_nZoneParticle
 m_name
 m_nameAnchor
@@ -46843,7 +47533,9 @@ m_sLandmarkName
 m_sLastHitSound
 m_sLayoutOwnerSheet
 m_sLayoutOwnerSheet != "" 
+m_sLedgerHeroNames
 m_sLegacyOptions
+m_sListedHeroNames
 m_sLocHint01
 m_sLocHint02
 m_sLocUnitName
@@ -46948,6 +47640,8 @@ m_sPlayerLastHitSound
 m_sPoseParameter
 m_sPoseTransitionName
 m_sPredictedHitLimboGlowParticle
+m_sPresentBuffPickup
+m_sPresentProp
 m_sPreviousStance
 m_sProceduralWorldNameForRelays
 m_sReferenceSequence
@@ -46965,6 +47659,7 @@ m_sSharedPoseSlotID
 m_sShootTarget
 m_sSinglePickupOverride
 m_sSlashSound
+m_sSnowmanProp
 m_sSoundNameDamaged
 m_sSourceAttachment
 m_sSourceEntName
@@ -47253,14 +47948,17 @@ m_strAdjective
 m_strAfterburnHitSound
 m_strAirDashSound
 m_strAlignmentBoneName
+m_strAllyLandSound
 m_strAllyPositionPreview
 m_strAltCastButtonLocToken
+m_strAltInteractLocString
 m_strAmberTrooperPickupToDrop
 m_strAmbientLoopSound
 m_strAmbientLoopingLocalPlayerSound
 m_strAmbientZapSound
 m_strAnimationName
 m_strAnimationTarget
+m_strAppearSound
 m_strApplyLockonStack
 m_strApplyMaxLockonStack
 m_strApplySlowSound
@@ -47322,6 +48020,7 @@ m_strBishopExpireSound
 m_strBishopTracer
 m_strBlockedDamageSound
 m_strBloodSpillStatName
+m_strBoardSound
 m_strBodygroupName
 m_strBolaExplodeSound
 m_strBoltDelay
@@ -47348,6 +48047,7 @@ m_strBucket
 m_strBucketName
 m_strBuffGainedSound
 m_strBuffReceivedSound
+m_strBuildSound
 m_strBuilding
 m_strBulletImpactSound
 m_strBulletLoopingSound
@@ -47398,6 +48098,7 @@ m_strChargingSound
 m_strChargingStartSound
 m_strCheats
 m_strCheckmateSound
+m_strChimeSound
 m_strChimeraDiveSound
 m_strClassName
 m_strClothEffect
@@ -47405,12 +48106,15 @@ m_strCoatedAppliedSound
 m_strCoatedConsumeSound
 m_strCollectSound
 m_strCommsWheelLabelToken
+m_strCompletedSound
 m_strConditionalLocTokenOverride
 m_strConfigName
 m_strContext
 m_strCooldownCompleteQueenSound
 m_strCooldownCompleteSound
 m_strCountKeyName
+m_strCountdownSound
+m_strCrackSound
 m_strCrackingSound
 m_strCrashSound
 m_strCrashingSound
@@ -47451,12 +48155,14 @@ m_strDataString
 m_strDeathSequenceName
 m_strDeathSound
 m_strDeathVOSound
+m_strDebtSound
 m_strDebuffStatName
 m_strDecal
 m_strDefaultSkin
 m_strDefaultString
 m_strDeferredDamageTickSound
 m_strDelayPublicFieldName
+m_strDeliverySound
 m_strDepartSound
 m_strDeploySound
 m_strDestLandmark
@@ -47473,6 +48179,7 @@ m_strDistrict
 m_strDiveSound
 m_strDomeCreated
 m_strDomeEndSound
+m_strDonationSound
 m_strDropDownLabelToken
 m_strEarnedSound
 m_strEffectName
@@ -47487,6 +48194,7 @@ m_strEndLocatorParentName
 m_strEndPointsName
 m_strEndTouchEventName
 m_strEndingWarningSound
+m_strEnemyLandSound
 m_strEnemyParticle
 m_strEnemySkin
 m_strEntangleBuildupSound
@@ -47515,7 +48223,9 @@ m_strExtraTimerSound
 m_strFailSound
 m_strFailureSound
 m_strFallCollideImpactSound
+m_strFallingWarningSound
 m_strFastMaterialGroup
+m_strFateSound
 m_strFearAppliedNPCSound
 m_strFearAppliedSound
 m_strFileName
@@ -47523,9 +48233,11 @@ m_strFilterAbilityName
 m_strFilterName
 m_strFinalExplodeSound
 m_strFinalPigeonWarning
+m_strFinalWarningSound
 m_strFireBatSound
 m_strFirePendingBulletSound
 m_strFireSound
+m_strFireworkSound
 m_strFiringLoopSound
 m_strFirstExplosionSound
 m_strFirstShotSound
@@ -47548,6 +48260,9 @@ m_strFullyCharged
 m_strFullyChargedSound
 m_strGainedBatSound
 m_strGainedSound
+m_strGiftGivenSound
+m_strGiftReceivedSound
+m_strGiveSound
 m_strGoalSoundName
 m_strGoingDownSounds
 m_strGoingUpSounds
@@ -47570,6 +48285,7 @@ m_strGunTag
 m_strHOTToppedOff
 m_strHUDSnippetName
 m_strHangSound
+m_strHatchSound
 m_strHealCastSound
 m_strHealSound
 m_strHeatWarningSound
@@ -47640,6 +48356,8 @@ m_strInWorldCSSClasses
 m_strIndividualStat
 m_strInitialImpactSound
 m_strInkShootSound
+m_strInspectDescription
+m_strInspectTitle
 m_strInteractLocString
 m_strInteractParticle
 m_strInventoryImage
@@ -47661,6 +48379,7 @@ m_strKeyLoopStartSound
 m_strKeyTurnSound
 m_strKickSoundName
 m_strKillConfirmSound
+m_strKillSound
 m_strKilledSound
 m_strKnightChargeExplosionSound
 m_strKnockoffArmorSound
@@ -47703,6 +48422,7 @@ m_strLayoutFile == ""
 m_strLeechRemoveSound
 m_strLevel2HitConfirmNPCSound
 m_strLevel2HitConfirmSound
+m_strLevelUpSound
 m_strLightKickBeginSound
 m_strLightKickSound
 m_strLightMeleeSweetenerSound
@@ -47750,6 +48470,7 @@ m_strMinimapCSSClassDead
 m_strMinimapClass
 m_strMinimapImage
 m_strMinuteSound
+m_strMiracleSound
 m_strMissSound
 m_strMissedDissolveSound
 m_strModelName
@@ -47817,8 +48538,10 @@ m_strPathTarget
 m_strPerfectDamageHitSound
 m_strPeriodicPointsName
 m_strPhysicsType
+m_strPillarLoopSound
 m_strPillowHitSound
 m_strPingIcon
+m_strPlacedSound
 m_strPlayerKill
 m_strPlayerKillAssist
 m_strPlayerOrb
@@ -47834,6 +48557,9 @@ m_strPowerUp3Sounds
 m_strPreCastSound
 m_strPreEnableParticle
 m_strPreEnableStartSound
+m_strPresentClaimedSound
+m_strPresentHiddenSound
+m_strPresentTakenSound
 m_strPreviewClass
 m_strPreviewParticleEffectConfig
 m_strProcDeflectionImpactSound
@@ -47862,6 +48588,7 @@ m_strRatReleaseSound
 m_strRecallSound
 m_strRedirect
 m_strReflectSound
+m_strRefreshSound
 m_strRefreshStackSound
 m_strRegenAbilityPropertyName
 m_strRegenPerSecondProperty
@@ -47872,13 +48599,16 @@ m_strReloadSound
 m_strRenderedChordEvent
 m_strRestoreValue
 m_strReturnSound
+m_strReturnedSound
 m_strRewardDescription
 m_strRewardFlavor
 m_strRewardName
+m_strRideEndSound
 m_strRocketeerAirDashJumpSound
 m_strRocketeerLoopStopSound
 m_strRocketeerLoopingSound
 m_strRocketeerOverheatedLoopingSound
+m_strRolledValueIncrement
 m_strRootTargetSound
 m_strRopeMaterialModel
 m_strRosterAvoidedSound
@@ -47933,6 +48663,7 @@ m_strSmallIconCssClass
 m_strSmallIconCssClassMax
 m_strSnapSound
 m_strSnapshotSubset
+m_strSnoozeSound
 m_strSoldierShootSound
 m_strSound
 m_strSoundEvent
@@ -47944,6 +48675,7 @@ m_strSpinUpLoopSound
 m_strSpinUpSound
 m_strSpiritBulletHitSound
 m_strSplashSound
+m_strSpringSound
 m_strSprintSound
 m_strStackGainedSound
 m_strStackProcEffect
@@ -47963,11 +48695,13 @@ m_strStartingAmount
 m_strStateBlob
 m_strStatusEffectValue
 m_strStatusEffectValue == ''
+m_strStealSound
 m_strStompExplosionSound
 m_strStopSound
 m_strStreetBrawlBonus
 m_strStreetBrawlValue
 m_strStrokeSound
+m_strStumbleSound
 m_strStunImpactSound
 m_strStunSound
 m_strStyleLocName
@@ -48006,6 +48740,8 @@ m_strTargetingCompletedSound
 m_strTargetingExpireSound
 m_strTargetingLoopSound
 m_strTeamAmberModel
+m_strTechPowerFromWeaponDamageLocString
+m_strTechPowerFromWeaponDamageLocToken
 m_strTeleportedSound
 m_strTellSound
 m_strTetherHitConfirmSound
@@ -48023,6 +48759,7 @@ m_strToken
 m_strTooltipCSSClass
 m_strTopBarVertical
 m_strTopOffSound
+m_strTossSound
 m_strTreasureChest
 m_strTriggerID
 m_strTripSound
@@ -48072,6 +48809,7 @@ m_strWallHitSound
 m_strWallPopSound
 m_strWallRemoveSound
 m_strWallSlamSound
+m_strWarmAllySound
 m_strWeaponDescLocString
 m_strWeaponImage
 m_strWeaponImpactEffect
@@ -48080,14 +48818,19 @@ m_strWeaponShootSound
 m_strWebWallCreated
 m_strWebWallDestroyed
 m_strWhizbySound
+m_strWindConeClosestSound
+m_strWindConeOriginSound
+m_strWindUpSound
 m_strWindowEnteredSound
 m_strWindupSound
 m_strWorldHitSound
 m_strWorldImpactSound
 m_strWorldPanelEntity
+m_strZapSound
 m_strZipLineStartSound
 m_strZipLineSummonSound
 m_strZiplineAttachFX_AttachmentName
+m_strZoneReadySound
 m_strZoomInSound
 m_strZoomOutSound
 m_strafingRequests
@@ -48459,6 +49202,7 @@ m_unEconAccountID
 m_unEventPointsPerLevel
 m_unExpectedPlayerCount
 m_unGameTimePurchased
+m_unGiftItemID
 m_unGrantCount
 m_unHeroBadgeXP
 m_unHeroBuildID
@@ -48468,6 +49212,7 @@ m_unImbuedAbilityID
 m_unInterval
 m_unItemDef
 m_unItemID
+m_unItemToReceiveID
 m_unLeaderboardID
 m_unLeaderboardXPPoolSize
 m_unLobbyPlayerSlot
@@ -48503,6 +49248,7 @@ m_unSlotStyleID
 m_unSpectatorCount
 m_unStatID
 m_unSteamCacheVersion
+m_unTakenItemID
 m_unTimestamp
 m_unTraceID
 m_unValue
@@ -48697,6 +49443,7 @@ m_vKnockAwayVector
 m_vKothCashInCurrentLocation
 m_vKothSpawnLocationDeck
 m_vLODOrigin
+m_vLanding
 m_vLastAbsOrigin
 m_vLastAbsVelocity
 m_vLastAwakeForceAccum
@@ -48720,6 +49467,7 @@ m_vLastValidWallJumpNormal_PlayerPosition
 m_vLastVelocity
 m_vLastWallCollidedWithNormal
 m_vLastWishDir
+m_vLatchPosition
 m_vLaunchPosition
 m_vLaunchTarget
 m_vLaunchVelocity
@@ -48970,6 +49718,7 @@ m_vToStrideStartPos
 m_vToeOffset
 m_vTop
 m_vTossUpForce
+m_vTossedFrom
 m_vTransform
 m_vTransitionVelocityDeltaWS
 m_vUnitStatusOffset
@@ -48996,6 +49745,7 @@ m_vWallJumpNormalUsed
 m_vWaypointPosWS
 m_vWindDir
 m_vWindDirection
+m_vWindOrigin
 m_vWorldPosition
 m_vWorldSpacePos
 m_vWsBreakDamageForce
@@ -49007,6 +49757,7 @@ m_vWsPositionEnd
 m_vWsPositionStart
 m_vWsStart
 m_vYamatoCastPos
+m_vZoneCenter
 m_vZoomOrigin
 m_vacuumStartParticle
 m_value
@@ -49033,6 +49784,7 @@ m_variationTimeValue
 m_variations
 m_vecAPPerRound
 m_vecAbilities
+m_vecAbilitiesExcludedFromImbue
 m_vecAbilityInfoSections
 m_vecAbilityNames
 m_vecAbilityProperties
@@ -49137,6 +49889,8 @@ m_vecCharmLocation
 m_vecChatTextTriggers
 m_vecChoreoEntityFacings
 m_vecChoreography
+m_vecChristmasBrokerSetOffers
+m_vecChristmasBrokerTierPerRound
 m_vecClawSwipeInfos
 m_vecClientAngles
 m_vecClientOrigin
@@ -49195,6 +49949,7 @@ m_vecDistanceBias
 m_vecDistanceBiasAbs
 m_vecDistanceOperations
 m_vecDistanceScale
+m_vecDonationSources
 m_vecDraggedEntities
 m_vecDynamicAbilityValues
 m_vecEffects
@@ -49283,9 +50038,12 @@ m_vecHomingPosition
 m_vecHookTargetStartPos
 m_vecHorizOffsetOperations
 m_vecHunterAbilitySlots
+m_vecIgnoredHealTypes
+m_vecIgnoredSources
 m_vecImbuedAbilities
 m_vecImbuedAbilityIDs
 m_vecImbuements
+m_vecImpaledTargets
 m_vecImportantAbilityProperties
 m_vecImpulse
 m_vecInOut
@@ -49305,6 +50063,7 @@ m_vecIntroCameraSequenceSapphire
 m_vecItemDraftRerollsPerRound
 m_vecItemDraftRounds
 m_vecItemDraftRoundsPerGameRound
+m_vecItems
 m_vecKickOffVelocity
 m_vecKnockbackDirection
 m_vecKnockbackedUnits
@@ -49436,7 +50195,6 @@ m_vecPatternKeys
 m_vecPatternMidi
 m_vecPatternSndEvts
 m_vecPatterns
-m_vecPickupRewards
 m_vecPlaneDirection
 m_vecPlaneNormal
 m_vecPlayerLeftOffset
@@ -49589,6 +50347,7 @@ m_vecTargetVelocity
 m_vecTargetWarps
 m_vecTargets
 m_vecTargetsHit
+m_vecTargetsHitThisCast
 m_vecTargetsInCone
 m_vecTargettingTiers
 m_vecTeamKothStates
@@ -51625,10 +52384,13 @@ projectile_cyclone
 projectile_doorman_cart_projectile
 projectile_dust_storm
 projectile_gravestone_projectile
+projectile_jack_in_the_box
 projectile_necro_zombiewall_projectile
 projectile_perched_predator
 projectile_range_scale
 projectile_rolling_fireball
+projectile_rolling_snowball
+projectile_santas_sleigh
 projectile_stomp_projectile
 projectile_time_scale
 projectile_touch_volume
@@ -54426,6 +55188,7 @@ upgrade_ability_vampire
 upgrade_ablative_coat
 upgrade_active_bullet_shield
 upgrade_active_reload
+upgrade_advent_calendar
 upgrade_aerial_assault
 upgrade_ammo_scavenger
 upgrade_aoe_root
@@ -54435,14 +55198,20 @@ upgrade_apex_combat
 upgrade_arctic_blast
 upgrade_auto_cleanse
 upgrade_blood_tribute
+upgrade_boxing_day
 upgrade_bullet_armor_reduction_aura
 upgrade_bullet_shield
 upgrade_burst_fire
 upgrade_camouflage
+upgrade_candy_cane_hook
 upgrade_capacitor
 upgrade_celestial_guidance
 upgrade_charge_mastery
+upgrade_charity_kettle
 upgrade_cheat_death
+upgrade_christmas_miracle
+upgrade_christmas_snare
+upgrade_christmas_truce
 upgrade_cloaking_device
 upgrade_cloaking_device_active
 upgrade_cold_front
@@ -54452,6 +55221,7 @@ upgrade_containment
 upgrade_cooldown_on_miss
 upgrade_corpse_explosion
 upgrade_damage_recycler
+upgrade_dash_away_all
 upgrade_debuff_absorb
 upgrade_disarm
 upgrade_divine_barrier
@@ -54465,6 +55235,11 @@ upgrade_fleetfoot_boots
 upgrade_focus_lens
 upgrade_frenzy
 upgrade_fury_trance
+upgrade_ghost_of_christmas_past
+upgrade_ghost_of_christmas_yet_to_come
+upgrade_gift_exchange
+upgrade_gift_of_the_magi
+upgrade_gingerbread_man
 upgrade_glass_cannon
 upgrade_goose_egg
 upgrade_greater_withering_whip
@@ -54477,19 +55252,32 @@ upgrade_health_nova
 upgrade_health_regen_aura
 upgrade_health_stimpak
 upgrade_high_impact_armor
+upgrade_home_for_christmas
+upgrade_icicle_drop
 upgrade_infinitemagazine
 upgrade_infuser
 upgrade_intensifying_clip
+upgrade_jack_in_the_box
+upgrade_krampusnacht
+upgrade_letter_to_santa
+upgrade_long_winters_nap
+upgrade_lump_of_coal
 upgrade_magic_carpet
 upgrade_metal_skin
+upgrade_mistletoe
 upgrade_mod_disruptor
 upgrade_mystic_regeneration
 upgrade_mystic_reverb
+upgrade_naughty_list
+upgrade_new_years_countdown
 upgrade_non_player_bonus_sacrifice
+upgrade_north_wind
+upgrade_not_a_snowman
 upgrade_nullification_aura
 upgrade_omnicharge_pendant
 upgrade_personal_rejuvenator
 upgrade_phantom_strike
+upgrade_popgun
 upgrade_prism_blast
 upgrade_recharging_bullets
 upgrade_reduce_debuff_duration
@@ -54502,26 +55290,43 @@ upgrade_return_fire
 upgrade_ricochet
 upgrade_rocket_booster
 upgrade_rocket_boots
+upgrade_rolling_snowball
+upgrade_santas_sleigh
+upgrade_santas_suit
+upgrade_scrooges_ledger
+upgrade_second_helpings
+upgrade_secret_santa
 upgrade_self_bubble
 upgrade_self_buff_modifier
 upgrade_shadow_step
 upgrade_shadow_strike
+upgrade_shake_the_globe
 upgrade_shrink_ray
 upgrade_silence_glyph
+upgrade_six_geese_a_laying
 upgrade_slow_immunity
+upgrade_snow_day
+upgrade_snowblind
 upgrade_spellshield
 upgrade_spellslinger_headshots
+upgrade_spiked_eggnog
 upgrade_spirit_bubble
 upgrade_spirit_sap
 upgrade_split_shot
+upgrade_star_of_wonder
 upgrade_stasis_bomb
+upgrade_static_sweater
+upgrade_sugar_cookie
 upgrade_superacolytegloves
 upgrade_surging_power
 upgrade_target_stun
 upgrade_tech_cleave
 upgrade_tech_damage_pulse
+upgrade_to_all_a_good_night
 upgrade_tracking_projectile_apply_modifier
 upgrade_trophy_collector
+upgrade_two_turtle_doves
+upgrade_ugly_sweater
 upgrade_vex_barrier
 upgrade_warp_stone
 upgrade_weapon_eater
@@ -54530,7 +55335,11 @@ upgrade_weapon_overdrive_clip
 upgrade_weapon_power_and_health_drain
 upgrade_weapon_shielding
 upgrade_weapon_siphon_bullets
+upgrade_white_elephant
+upgrade_white_elephant_gift
+upgrade_wish_you_were_here
 upgrade_withering_whip
+upgrade_yule_log
 url_execute
 use AABB
 use Movement Basic for Local Gravity & Buoyancy Scale

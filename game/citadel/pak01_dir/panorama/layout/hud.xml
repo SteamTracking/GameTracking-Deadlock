@@ -181,10 +181,17 @@
 					</Panel>
 					<Panel class="action_corrupted_shop context_action">
 						<Image id="shop_sign" scaling="stretch-to-fit-preserve-aspect" src="s2r://panorama/images/shop/corrupted_items/logo_broker_psd.vtex" />
+						<Label class="light action_binding christmas_broker_offer_label" text="#Citadel_Hud_OpenCorruptedShop" html="true" />
+						<Label class="light action_binding christmas_broker_restocking_label" text="#Citadel_Hud_ChristmasBrokerRestocking" html="true" />
+						<Label class="light action_binding christmas_broker_closed_label" text="#Citadel_Hud_ChristmasBrokerClosed" html="true" />
 						<Label class="light action_binding christmas_broker_returning_soon_label" text="#Citadel_Hud_ChristmasBrokerReturningSoon" html="true" />
 					</Panel>
 					<Panel class="action_hideout_interact context_action">
 						<Label class="light action_binding" text="{s:hideout_interact}" html="true" />
+						<Panel class="hideout_alt_interact">
+							<Label class="light action_binding" text="{s:hideout_alt_interact}" html="true" />
+							<Panel id="HideoutAltInteractProgress" />
+						</Panel>
 					</Panel>
 				</Panel>
 				<Panel id="death_penalty_gold_flash" />
@@ -215,6 +222,13 @@
 							<Label id="MinimapTip1" html="true" text="#Minimap_HintControls_MinimapPing" />
 							<Label id="MinimapTip2" html="true" text="#Minimap_HintControls_MinimapRadialMenu" />
 							<Label id="MinimapTip3" html="true" text="#Minimap_HintControls_MinimapDrawing" />
+						</Panel>
+						<Panel id="MinimapNotice" hittest="false" hittestchildren="false">
+							<Panel class="minimap_notice_header">
+								<Label class="minimap_notice_title" text="{s:minimap_notice_title}" />
+								<Label class="minimap_notice_time" text="{s:minimap_notice_time}" />
+							</Panel>
+							<Label class="minimap_notice_status" text="{s:minimap_notice_status}" />
 						</Panel>
 						<Panel id="minimap_container" hittest="false">
 							<Panel id="minimap_blur" hittest="false" />
@@ -324,7 +338,7 @@
 				<GlobalClassListener classes="gDetailView gScoreboardOpen gShopOpen gItemDraftOpen" />
 				<CitadelHudPassiveAbilities id="hud_passive_items" class="items passive_items" hittest="false" hittestchildren="false" />
 				<CitadelHudAbilities id="hud_signature" class="abilities" slots="signature_1 signature_2 signature_3 signature_4" />
-				<ActiveAbilitiesMenu id="ActiveAbilitiesMenu" class="active_abilities" slots="item_1 item_2 item_3 item_4" />
+				<ActiveAbilitiesMenu id="ActiveAbilitiesMenu" class="active_abilities" slots="item_1 item_2 item_3 item_4 item_5" />
 				<ActiveAbilitiesMenu id="CosmeticAbilitiesMenu" class="active_abilities" slots="cosmetic_1" />
 				<ActiveAbilitiesMenu id="HeldAbilitiesMenu" class="active_abilities" slots="ability_held" />
 				<Panel class="scoreboardBindMessages">

@@ -59,6 +59,7 @@ class CitadelAbilityVData : public CEntitySubclassVDataBase
 	CBitVecEnum< EModifierState > m_bitsPostCastEnabledStateMask;
 	// MPropertyDescription = "This ability provides these types of ability target effects."
 	ECitadelTargetAbilityEffects m_TargetAbilityEffectsToApply;
+	CUtlVector< CSubclassName< 5 > > m_vecAbilitiesExcludedFromImbue;
 	// MPropertyDescription = "Scale Damage to Objectives by this amount"
 	float32 m_flBossDamageScale; // = 1
 	bool m_bShowTargetingPreviewWhileChanneling;

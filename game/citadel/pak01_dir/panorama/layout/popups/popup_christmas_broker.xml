@@ -1,0 +1,38 @@
+<!-- xml reconstructed by Source 2 Viewer - https://valveresourceformat.github.io -->
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/citadel_base_styles.vcss" />
+		<include src="s2r://panorama/styles/popups/popups_shared.vcss" />
+		<include src="s2r://panorama/styles/popups/popup_corrupt_item.vcss" />
+		<include src="s2r://panorama/styles/ability_icons.vcss" />
+	</styles>
+	<snippets>
+		<snippet name="BrokerOfferItem">
+			<Panel class="buttonToCorrupt">
+				<CitadelShopMod id="ModView" class="IgnoreOwnership" showcanpurchase="false" />
+				<Panel class="CorruptCostRow">
+					<Panel class="goldIcon" />
+					<Label class="CorruptCost" text="{i:broker_item_cost}" />
+				</Panel>
+			</Panel>
+		</snippet>
+	</snippets>
+	<PopupChristmasBroker class="PopupPanel Hidden" popupbackground="dim" oncancel="CitadelChristmasBrokerPopupSkip()">
+		<Panel id="Background" />
+		<Image id="shop_sign" scaling="stretch-to-fit-preserve-aspect" src="s2r://panorama/images/shop/corrupted_items/logo_broker_psd.vtex" />
+		<Panel id="ModsCorruptContainer">
+			<Panel id="HeaderContainer">
+				<SplitLabel id="HeaderLabel" text="#Citadel_Shop_ChristmasBroker_Title" />
+				<Label class="headerDesc fade_in" text="#Citadel_Shop_ChristmasBroker_Desc" html="true" />
+				<Label class="headerDesc headerDescStreetBrawl fade_in" text="#Citadel_Shop_ChristmasBroker_StreetBrawlDesc" html="true" />
+			</Panel>
+			<Panel id="InventorySlots">
+				<Panel id="ModsContainer" class="centerAlign" />
+			</Panel>
+			<Label id="NoItemsLabel" class="centerAlign" text="#Citadel_Shop_ChristmasBroker_None" />
+			<Panel id="ButtonsContainer">
+				<CitadelButton id="SkipButton" class="Large" text="#Citadel_Shop_PickCorruptItem_Skip" onactivate="CitadelChristmasBrokerPopupSkip()" />
+			</Panel>
+		</Panel>
+	</PopupChristmasBroker>
+</root>

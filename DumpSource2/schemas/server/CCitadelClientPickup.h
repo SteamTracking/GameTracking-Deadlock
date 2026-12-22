@@ -1,0 +1,3 @@
+class CCitadelClientPickup : public CBaseAnimGraph
+{
+};

@@ -279,6 +279,8 @@ CCitadelCatapultTrigger
 	VectorWS m_vLaunchTarget
 	float m_flLaunchSpeed
 
+CCitadelClientPickup
+
 CCitadelControlPointTrigger
 	float m_flInitialRadius
 	float m_flEndRadius
@@ -306,6 +308,12 @@ CCitadelGaffer
 	Vector m_vSunlightScale
 	GameTime_t m_LerpTimes (sent as: float32)
 
+CCitadelGhostOfChristmasPresentClonePlayerPawn
+	include by name: m_pMovementServices
+	var type overrides: m_pMovementServices CCitadelGhostOfChristmasPresentClone_MovementServices
+
+CCitadelGhostOfChristmasPresentClone_MovementServices
+
 CCitadelHeroComponent
 	CitadelHeroSpawnData_t m_spawnedHero (change callbacks: OnHeroChanged)
 	CitadelHeroSpawnData_t m_loadingHero (priority: 32)
@@ -319,8 +327,12 @@ CCitadelHideoutInteractableProp
 	CUtlString m_strInteractLocString
 	EHideoutButtonInteractStyle m_eInteractStyle
 	EHideoutButtonAction m_eHideoutAction
+	CUtlString m_strAltInteractLocString
+	EHideoutButtonAction m_eAltHideoutAction
 	float m_flInteractDistance
 	CUtlString m_strInteractParticle
+	CUtlString m_strInspectTitle
+	CUtlString m_strInspectDescription
 	CUtlString m_strWorldPanelEntity
 	CUtlString m_strOpacityCurveString
 
@@ -1383,6 +1395,7 @@ CCitadel_Ability_PrimaryWeapon
 	int32 m_iBonusClip (serializer: minusone; priority: 32; user groups: LocalPlayerOwnerAndObserversExclusive)
 	int32 m_nNumContinuousShots (priority: 32; user groups: LocalPlayerOwnerAndObserversExclusive)
 	GameTime_t m_flContinuousShotStartTime (sent as: float32; user groups: LocalWeaponExclusive)
+	bool m_bFiringFromAltFire (user groups: LocalPlayerOwnerAndObserversExclusive)
 	float m_flSpreadPenalty (user groups: LocalPlayerOwnerAndObserversExclusive)
 	GameTime_t m_flZoomTime (sent as: float32; user groups: LocalPlayerOwnerAndObserversExclusive)
 	GameTime_t m_flZoomOutTime (sent as: float32; user groups: LocalPlayerOwnerAndObserversExclusive)
@@ -1976,22 +1989,39 @@ CCitadel_Item_AOE_Tech_Shield
 
 CCitadel_Item_ActiveReload
 
+CCitadel_Item_AdventCalendar
+
 CCitadel_Item_ArcticBlast
 
 CCitadel_Item_Aura_Base
 
 CCitadel_Item_BaseProjectileAOEModifier
 
+CCitadel_Item_BoxingDay
+
 CCitadel_Item_Bubble
 	GameTime_t m_flEndTime (sent as: float32; user groups: LocalPlayerOwnerAndObserversExclusive)
 
 CCitadel_Item_Camouflage
 
+CCitadel_Item_CandyCaneHook
+
 CCitadel_Item_CelestialGuidance
 
 CCitadel_Item_Charge_Mastery
 
+CCitadel_Item_CharityKettle
+	int m_nSoulsSetAside (user groups: LocalPlayerOwnerAndObserversExclusive)
+	CHandle< CCitadelPlayerController> m_hRecipient (sent as: ehandle; user groups: LocalPlayerOwnerAndObserversExclusive)
+	int m_nRecipientSoulsReceived (user groups: LocalPlayerOwnerAndObserversExclusive)
+
 CCitadel_Item_CheatDeath
+
+CCitadel_Item_ChristmasMiracle
+
+CCitadel_Item_ChristmasSnare
+
+CCitadel_Item_ChristmasTruce
 
 CCitadel_Item_ColdFront
 
@@ -2000,6 +2030,8 @@ CCitadel_Item_ComboBreaker
 CCitadel_Item_Containment
 
 CCitadel_Item_DPS_Aura
+
+CCitadel_Item_DashAwayAll
 
 CCitadel_Item_Disarm
 
@@ -2013,6 +2045,16 @@ CCitadel_Item_Empty
 
 CCitadel_Item_FocusLens
 
+CCitadel_Item_GhostOfChristmasPast
+
+CCitadel_Item_GhostOfChristmasYetToCome
+
+CCitadel_Item_GiftExchange
+
+CCitadel_Item_GiftOfTheMagi
+
+CCitadel_Item_GingerbreadMan
+
 CCitadel_Item_GooseEgg
 	int m_iAccruedGold (user groups: LocalPlayerOwnerAndObserversExclusive)
 
@@ -2020,7 +2062,24 @@ CCitadel_Item_GuardianWard
 
 CCitadel_Item_HealthRegenAura
 
+CCitadel_Item_HomeForChristmas
+
+CCitadel_Item_IcicleDrop
+
 CCitadel_Item_Intensifying_Clip
+
+CCitadel_Item_JackInTheBox
+
+CCitadel_Item_Krampusnacht
+
+CCitadel_Item_LetterToSanta
+
+CCitadel_Item_LongWintersNap
+	bool m_bSnoozedThisNap (user groups: LocalPlayerOwnerAndObserversExclusive)
+
+CCitadel_Item_LumpOfCoal
+
+CCitadel_Item_Mistletoe
 
 CCitadel_Item_ModDisruptor
 
@@ -2028,9 +2087,19 @@ CCitadel_Item_Mystic_Regeneration
 	int m_iRegenStacks (user groups: LocalPlayerOwnerAndObserversExclusive; change callbacks: ObservableRecv_m_iRegenStacks)
 	float m_flPendingIncomingHeal
 
+CCitadel_Item_NaughtyList
+
+CCitadel_Item_NewYearsCountdown
+
+CCitadel_Item_NorthWind
+
+CCitadel_Item_NotASnowman
+
 CCitadel_Item_NullificationAura
 
 CCitadel_Item_PhantomStrike
+
+CCitadel_Item_Popgun
 
 CCitadel_Item_PowerShard
 
@@ -2058,28 +2127,75 @@ CCitadel_Item_RejuvTrackingProjectile
 CCitadel_Item_RescueBeam
 	bool m_bCanPull
 
+CCitadel_Item_RollingSnowball
+
+CCitadel_Item_SantasSleigh
+
+CCitadel_Item_SantasSuit
+
+CCitadel_Item_ScroogesLedger
+
+CCitadel_Item_SecondHelpings
+
+CCitadel_Item_SecretSanta
+	CHandle< CCitadelPlayerController> m_hSecretSanta (sent as: ehandle; user groups: LocalPlayerOwnerAndObserversExclusive)
+	AbilityID_t m_unGiftItemID (sent as: uint32; user groups: LocalPlayerOwnerAndObserversExclusive)
+	bool m_bGiftWaitingForActiveSlot (user groups: LocalPlayerOwnerAndObserversExclusive)
+
 CCitadel_Item_SelfBuffModifier
 
 CCitadel_Item_ShadowStep
 
 CCitadel_Item_ShadowStrike
 
+CCitadel_Item_ShakeTheGlobe
+
 CCitadel_Item_SingleTargetStun
+
+CCitadel_Item_SixGeeseALaying
+	int m_nEggSouls (user groups: LocalPlayerOwnerAndObserversExclusive)
+
+CCitadel_Item_SnowDay
+
+CCitadel_Item_Snowblind
+
+CCitadel_Item_SpikedEggnog
 
 CCitadel_Item_SpiritSap
 
+CCitadel_Item_StarOfWonder
+
 CCitadel_Item_Stasis_Bomb
+
+CCitadel_Item_StaticSweater
+
+CCitadel_Item_SugarCookie
 
 CCitadel_Item_TechCleave
 
 CCitadel_Item_TechDamagePulse
+
+CCitadel_Item_ToAllAGoodNight
 
 CCitadel_Item_TrackingProjectileApplyModifier
 
 CCitadel_Item_TrophyCollector
 	int m_iTrophyCount
 
+CCitadel_Item_TwoTurtleDoves
+
+CCitadel_Item_UglySweater
+
 CCitadel_Item_WarpStone
+
+CCitadel_Item_WhiteElephant
+
+CCitadel_Item_WhiteElephantGift
+	AbilityID_t m_unTakenItemID (sent as: uint32; user groups: LocalPlayerOwnerAndObserversExclusive)
+
+CCitadel_Item_WishYouWereHere
+
+CCitadel_Item_YuleLog
 
 CCitadel_KothCashIn
 
@@ -2130,6 +2246,8 @@ CCitadel_Projectile_FortunaWeapon
 
 CCitadel_Projectile_HookBlade
 
+CCitadel_Projectile_JackInTheBox
+
 CCitadel_Projectile_MagicBolt
 	bool bIsCloneProjectile
 
@@ -2138,6 +2256,11 @@ CCitadel_Projectile_Petrify
 CCitadel_Projectile_Pillar
 
 CCitadel_Projectile_RocketLauncher_Rocket
+
+CCitadel_Projectile_RollingSnowball
+
+CCitadel_Projectile_SantasSleigh
+	bool m_bGrounded
 
 CCitadel_Projectile_SpiderProjectile
 
@@ -3074,6 +3197,7 @@ C_CitadelGameRules
 	CitadelTeam_t m_iWinningTeam
 	HeroID_t m_vecBannedHeroes (sent as: uint32)
 	uint32 m_nCorruptedPenaltySeed
+	int m_nChristmasBrokerStockTier (change callbacks: christmasBrokerStockTierChanged)
 	bool m_bChristmasBrokerDisabledByLobby
 	TeamKothState_t m_vecTeamKothStates
 	CitadelTeam_t m_nKothScoringTeam
@@ -3270,6 +3394,13 @@ C_Citadel_BreakableProp
 	int m_nMeleeHitsTaken
 
 C_Citadel_BreakableProp_Hideout
+
+C_Citadel_BreakableProp_NoPeekingPresent
+	int m_nHidingTeam
+
+C_Citadel_BreakableProp_NotASnowman
+	int m_nBuilderTeam
+	int m_nHeavyMeleeHitsToBreak
 
 C_Citadel_BreakableProp_ParadeFloatBox
 

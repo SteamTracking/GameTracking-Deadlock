@@ -22,6 +22,12 @@ class CitadelItemVData : public CitadelAbilityVData
 	bool m_bNotPurchasable;
 	// MPropertyFriendlyName = "Corrupted Item"
 	CorruptedItemInfo_t m_CorruptedItemInfo;
+	EModTier_t m_eChristmasBrokerTier; // = "EModTier_Invalid"
+	bool m_bChristmasBrokerUnfinished;
+	bool m_bChristmasBrokerDisabledInStreetBrawl;
+	bool m_bChristmasBrokerOfferedToOnePlayerPerTeam;
+	bool m_bChristmasBrokerOfferedToTrailingTeamOnly;
+	float32 m_flChristmasBrokerOfferWeight; // = 1
 	CUtlVector< CSubclassName< 5 > > m_vecComponentItems;
 	// MPropertyCustomFGDType = "vdata_choice:scripts/heroes.vdata"
 	CUtlVector< CUtlString > m_vecDisabledOnHeroes;

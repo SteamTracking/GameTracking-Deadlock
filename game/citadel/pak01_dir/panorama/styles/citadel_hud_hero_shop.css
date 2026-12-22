@@ -77,7 +77,37 @@ CitadelHudHeroShop.gEditingBuilds
 	visibility: collapse;
 }
 
-.showingAllItems #ShopFilters
+.showingAllItems #ShopFilters,.showingChristmasBroker #ShopFilters
+{
+	visibility: visible;
+}
+
+#ChristmasBrokerItemsNote
+{
+	width: 100%;
+	height: 78px;
+	vertical-align: top;
+	visibility: collapse;
+	padding: 0px 185px 0px 20px;
+}
+
+.showingChristmasBroker #ChristmasBrokerItemsNote
+{
+	visibility: visible;
+}
+
+#ChristmasBrokerItemsNote Label
+{
+	width: 100%;
+	vertical-align: middle;
+	text-align: center;
+	color: warningRed;
+	font-size: 18px;
+	font-weight: bold;
+	visibility: collapse;
+}
+
+.ChristmasBrokerItemsBrowseOnly #ChristmasBrokerItemsNote Label
 {
 	visibility: visible;
 }
@@ -775,14 +805,14 @@ CitadelTrainingPage #HeroScenePanel
 	background-size: cover;
 }
 
-.showingWeapon #ShopModListsContainer,.showingTech #ShopModListsContainer,.showingArmor #ShopModListsContainer,.showingAllItems #ShopModListsContainer
+.showingWeapon #ShopModListsContainer,.showingTech #ShopModListsContainer,.showingArmor #ShopModListsContainer,.showingAllItems #ShopModListsContainer,.showingChristmasBroker #ShopModListsContainer
 {
 	background-image: url("s2r://panorama/images/shop/catalog/catalog_shop_filter_bg_psd.vtex");
 	background-position: 0px 0px;
 	background-repeat: no-repeat;
 }
 
-.showingAllItems #ShopModListsContainer
+.showingAllItems #ShopModListsContainer,.showingChristmasBroker #ShopModListsContainer
 {
 	background-image: url("s2r://panorama/images/shop/catalog/catalog_shop_filter_bg_psd.vtex");
 	background-position: 0px 75px;
@@ -965,7 +995,7 @@ CitadelShopModsList,CitadelShopModsBuild,CitadelShopModsFiltered,CitadelShopMods
 	transition-duration: 0.21s;
 }
 
-.showingFavorites #ShopModsSelectedBuild,.showingAllItems #ShopModsFiltered,.showingWeapon #ShopModsFiltered,.showingTech #ShopModsFiltered,.showingArmor #ShopModsFiltered,.showingRecommendations #ShopModsRecommended
+.showingFavorites #ShopModsSelectedBuild,.showingAllItems #ShopModsFiltered,.showingChristmasBroker #ShopModsFiltered,.showingWeapon #ShopModsFiltered,.showingTech #ShopModsFiltered,.showingArmor #ShopModsFiltered,.showingRecommendations #ShopModsRecommended
 {
 	opacity: 1.0;
 	transform: none;
@@ -1662,6 +1692,16 @@ CitadelTrainingPage #BackButton,CitadelTrainingPage .APHeader,CitadelTrainingPag
 	opacity-brush: gradient( linear, 85% 0%, 100% 0%, from( rgb(222, 105, 72) ), color-stop ( 0.5, rgb(206, 90, 69) ), to( rgb(210, 86, 63) ) );
 }
 
+#ChristmasBrokerNav .ShopNavigationTabBackground
+{
+	opacity-brush: gradient( linear, 0% 0%, 100% 0%, from( rgb(196, 58, 58) ), to( rgb(196, 58, 58) ) );
+}
+
+.CitadelHudHeroShop:not(.showingChristmasBroker) #ChristmasBrokerNav .ShopNavigationTabBackground
+{
+	opacity-brush: gradient( linear, 85% 0%, 100% 0%, from( rgb(196, 58, 58) ), color-stop ( 0.5, rgb(176, 46, 46) ), to( rgb(128, 30, 30) ) );
+}
+
 .ShopNavigationTabEdgeOverlay
 {
 	width: 100%;
@@ -1726,6 +1766,13 @@ CitadelTrainingPage #BackButton,CitadelTrainingPage .APHeader,CitadelTrainingPag
 	background-image: url("s2r://panorama/images/shop/catalog/catalog_shop_tab_icon_recommendations_psd.vtex");
 }
 
+#ChristmasBrokerNav .ShopNavigationTabIcon
+{
+	background-image: url("s2r://panorama/images/seasonal/2026/xmas_broker_icon_blk_psd.vtex");
+	background-size: 46px 36px;
+	width: 55px;
+}
+
 .NavigationButton
 {
 	horizontal-align: right;
@@ -1741,9 +1788,19 @@ CitadelTrainingPage #BackButton,CitadelTrainingPage .APHeader,CitadelTrainingPag
 	transition-timing-function: ease-in-out;
 }
 
-#WeaponNav.NavigationButton,#TechNav.NavigationButton,#ArmorNav.NavigationButton
+#WeaponNav.NavigationButton,#TechNav.NavigationButton,#ArmorNav.NavigationButton,#ChristmasBrokerNav.NavigationButton
 {
 	width: 60px;
+}
+
+#ChristmasBrokerNav.NavigationButton
+{
+	visibility: collapse;
+}
+
+.ChristmasBrokerTabAvailable #ChristmasBrokerNav.NavigationButton
+{
+	visibility: visible;
 }
 
 .CitadelHudHeroShop:not(.showingFavorites) #FavoritesNav.NavigationButton:hover .ShopNavigationTabBackground
@@ -1776,23 +1833,28 @@ CitadelTrainingPage #BackButton,CitadelTrainingPage .APHeader,CitadelTrainingPag
 	opacity-brush: gradient( linear, 80% 0%, 100% 0%, from( rgb(216, 216, 216) ), to( rgb(206, 209, 179) ) );
 }
 
-.showingFavorites #FavoritesNav.NavigationButton,.showingWeapon #WeaponNav.NavigationButton,.showingArmor #ArmorNav.NavigationButton,.showingTech #TechNav.NavigationButton,.showingAllItems #FilteredNav.NavigationButton,.showingRecommendations #RecommendedNav.NavigationButton
+.CitadelHudHeroShop:not(.showingChristmasBroker) #ChristmasBrokerNav.NavigationButton:hover .ShopNavigationTabBackground
+{
+	opacity-brush: gradient( linear, 80% 0%, 100% 0%, from( rgb(240, 110, 110) ), to( rgb(196, 58, 58) ) );
+}
+
+.showingFavorites #FavoritesNav.NavigationButton,.showingWeapon #WeaponNav.NavigationButton,.showingArmor #ArmorNav.NavigationButton,.showingTech #TechNav.NavigationButton,.showingAllItems #FilteredNav.NavigationButton,.showingRecommendations #RecommendedNav.NavigationButton,.showingChristmasBroker #ChristmasBrokerNav.NavigationButton
 {
 	height: 200px;
 	z-index: 2;
 }
 
-.showingFavorites #FavoritesNav.NavigationButton .ShopNavigationTabBackground,.showingWeapon #WeaponNav.NavigationButton .ShopNavigationTabBackground,.showingArmor #ArmorNav.NavigationButton .ShopNavigationTabBackground,.showingTech #TechNav.NavigationButton .ShopNavigationTabBackground,.showingAllItems #FilteredNav.NavigationButton .ShopNavigationTabBackground,.showingRecommendations #RecommendedNav.NavigationButton .ShopNavigationTabBackground
+.showingFavorites #FavoritesNav.NavigationButton .ShopNavigationTabBackground,.showingWeapon #WeaponNav.NavigationButton .ShopNavigationTabBackground,.showingArmor #ArmorNav.NavigationButton .ShopNavigationTabBackground,.showingTech #TechNav.NavigationButton .ShopNavigationTabBackground,.showingAllItems #FilteredNav.NavigationButton .ShopNavigationTabBackground,.showingRecommendations #RecommendedNav.NavigationButton .ShopNavigationTabBackground,.showingChristmasBroker #ChristmasBrokerNav.NavigationButton .ShopNavigationTabBackground
 {
 	height: 200px;
 }
 
-.showingFavorites #FavoritesNav.NavigationButton .ShopNavigationTabEdgeOverlay,.showingWeapon #WeaponNav.NavigationButton .ShopNavigationTabEdgeOverlay,.showingArmor #ArmorNav.NavigationButton .ShopNavigationTabEdgeOverlay,.showingTech #TechNav.NavigationButton .ShopNavigationTabEdgeOverlay,.showingAllItems #FilteredNav.NavigationButton .ShopNavigationTabEdgeOverlay,.showingRecommendations #RecommendedNav.NavigationButton .ShopNavigationTabEdgeOverlay
+.showingFavorites #FavoritesNav.NavigationButton .ShopNavigationTabEdgeOverlay,.showingWeapon #WeaponNav.NavigationButton .ShopNavigationTabEdgeOverlay,.showingArmor #ArmorNav.NavigationButton .ShopNavigationTabEdgeOverlay,.showingTech #TechNav.NavigationButton .ShopNavigationTabEdgeOverlay,.showingAllItems #FilteredNav.NavigationButton .ShopNavigationTabEdgeOverlay,.showingRecommendations #RecommendedNav.NavigationButton .ShopNavigationTabEdgeOverlay,.showingChristmasBroker #ChristmasBrokerNav.NavigationButton .ShopNavigationTabEdgeOverlay
 {
 	height: 200px;
 }
 
-.showingFavorites #FavoritesNav.NavigationButton .ShopNavigationTabIcon,.showingWeapon #WeaponNav.NavigationButton .ShopNavigationTabIcon,.showingArmor #ArmorNav.NavigationButton .ShopNavigationTabIcon,.showingTech #TechNav.NavigationButton .ShopNavigationTabIcon,.showingAllItems #FilteredNav.NavigationButton .ShopNavigationTabIcon,.showingRecommendations #RecommendedNav.NavigationButton .ShopNavigationTabIcon
+.showingFavorites #FavoritesNav.NavigationButton .ShopNavigationTabIcon,.showingWeapon #WeaponNav.NavigationButton .ShopNavigationTabIcon,.showingArmor #ArmorNav.NavigationButton .ShopNavigationTabIcon,.showingTech #TechNav.NavigationButton .ShopNavigationTabIcon,.showingAllItems #FilteredNav.NavigationButton .ShopNavigationTabIcon,.showingRecommendations #RecommendedNav.NavigationButton .ShopNavigationTabIcon,.showingChristmasBroker #ChristmasBrokerNav.NavigationButton .ShopNavigationTabIcon
 {
 	height: 200px;
 }
@@ -2246,6 +2308,79 @@ Label.recentTimePurchased
 .dead #InCombatAlert
 {
 	visibility: collapse;
+}
+
+#PurchaseOverrideNotice
+{
+	ignore-parent-flow: true;
+	horizontal-align: left;
+	vertical-align: top;
+	margin-left: 90px;
+	margin-top: 135px;
+	width: 400px;
+	flow-children: down;
+	padding: 12px 16px;
+	background-color: #c42e2e;
+	z-index: 20;
+	box-shadow: 0px 0px 2px #c42e2e;
+	animation-name: UIGroove1;
+	animation-duration: 5s;
+	animation-iteration-count: infinite;
+	visibility: collapse;
+}
+
+.PurchasesOverridden #PurchaseOverrideNotice
+{
+	visibility: visible;
+}
+
+.gEditingBuilds #PurchaseOverrideNotice
+{
+	visibility: collapse;
+}
+
+.PurchaseOverrideTitle
+{
+	width: 100%;
+	font-size: 20px;
+	font-weight: bold;
+	color: offWhite;
+	font-family: oracle;
+	text-shadow: 2px 2px 0px offBlack&30;
+}
+
+.PurchaseOverrideDesc
+{
+	width: 100%;
+	margin-top: 2px;
+	font-size: 16px;
+	font-weight: medium;
+}
+
+#PurchaseOverrideItems
+{
+	width: 100%;
+	flow-children: down;
+}
+
+.PurchaseOverrideItem
+{
+	width: 100%;
+	margin-top: 6px;
+}
+
+.PurchaseOverrideItem Label
+{
+	width: 100%;
+	font-size: 18px;
+	font-weight: bold;
+	color: #f9fbec;
+	font-family: oracle;
+}
+
+.PurchaseOverrideItem:hover
+{
+	brightness: 1.5;
 }
 
 #NavPageBacker

@@ -2,6 +2,7 @@
 
 @define DraftOptionRevealDuration: 0.4s;
 @define DraftOptionInitialDelay: 0.2s;
+@define ChristmasDraftOptionInitialDelay: 0.0s;
 @define DraftOptionTimeBetweenOptionsAppearing: 0.4s;
 @define DraftOptionRareAnticipationDuration: 0.2s;
 @define DraftOptionLegendaryAnticipationDuration: 0.3s;
@@ -34,6 +35,7 @@ CitadelItemDraftPanel.Waiting,CitadelItemDraftPanel.Finish
 #Blur
 {
 	world-blur: ingameHudBlur;
+	background-color: #ffffff05;
 	opacity: 1;
 	width: 100%;
 	height: 100%;
@@ -70,6 +72,11 @@ CitadelItemDraftPanel.Waiting,CitadelItemDraftPanel.Finish
 	opacity-brush: gradient( linear, 0% 20%, 0% 60%, from( #ffffff ), to( #ffffff00 ) );
 	transition-property: pre-transform-scale2d;
 	transition-duration: 0.3s;
+}
+
+.christmas #WheelBackground
+{
+	opacity: 0;
 }
 
 #draft_inner_wheel
@@ -169,6 +176,12 @@ CitadelItemDraftPanel.Waiting,CitadelItemDraftPanel.Finish
 	margin-bottom: 82px;
 }
 
+.christmas #OptionsContainer
+{
+	padding-top: 0px;
+	margin-bottom: 62px;
+}
+
 .NoDraftsAvailable #OptionsContainer
 {
 	visibility:collapse;
@@ -187,7 +200,7 @@ CitadelItemDraftPanel.Waiting,CitadelItemDraftPanel.Finish
 
 .DraftOption:hover
 {
-	brightness: 1.5;
+	brightness: 1.2;
 	pre-transform-scale2d: 1.05;
 	transform: rotateZ(16deg);
 }
@@ -383,6 +396,164 @@ CitadelItemDraftPanel.Waiting,CitadelItemDraftPanel.Finish
 	margin-left: 30px;
 }
 
+.christmas #TitleContainer
+{
+	visibility: collapse;
+}
+
+#TitleContainer_Broker2026
+{
+	visibility: collapse;
+	margin-top: 160px;
+	height: 240px;
+	width: 1600px;
+	horizontal-align: center;
+}
+
+.AspectRatio16x10 #TitleContainer_Broker2026
+{
+	margin-left: 60px;
+}
+
+.christmas #TitleContainer_Broker2026
+{
+	visibility: visible;
+}
+
+#TitleContainer_Broker2026 #BrokerTitleArea
+{
+	flow-children: down;
+}
+
+#TitleContainer_Broker2026 #shop_sign
+{
+	max-width: 550px;
+	margin-top: 30px;
+	transform: rotateZ(-8deg) translateX(0px);
+}
+
+#TitleContainer_Broker2026 #InvulnNotice
+{
+	flow-children: right;
+	horizontal-align: center;
+	background-color: offBlack;
+	padding: 5px 20px;
+	transform: rotateZ(-8deg) translateY(-26px) translateX(10px);
+	visibility: visible;
+	opacity: 0;
+}
+
+.invuln_active #TitleContainer_Broker2026 #InvulnNotice
+{
+	opacity: 1;
+}
+
+#TitleContainer_Broker2026 #InvulnNotice .broker_invuln
+{
+	font-family: block;
+	text-transform: uppercase;
+	color: silvered;
+	font-size: 18px;
+}
+
+#TitleContainer_Broker2026 #InvulnNotice .broker_invuln_duration
+{
+	font-family: block;
+	color: deadlockGreen;
+	margin-left: 8px;
+}
+
+.invuln_expired #TitleContainer_Broker2026 #InvulnNotice
+{
+	visibility: collapse;
+}
+
+.invuln_pending #TitleContainer_Broker2026 #InvulnNotice
+{
+	visibility: collapse;
+}
+
+#TitleContainer_Broker2026 #InvulnNoticePending
+{
+	flow-children: right;
+	horizontal-align: center;
+	background-color: offBlack;
+	padding: 5px 20px;
+	transform: rotateZ(-8deg) translateY(-26px) translateX(10px);
+	visibility: collapse;
+}
+
+#TitleContainer_Broker2026 #InvulnNoticePending .broker_invuln
+{
+	font-family: block;
+	text-transform: uppercase;
+	color: chalkYellow;
+	font-size: 18px;
+}
+
+#TitleContainer_Broker2026 #InvulnNoticePending .broker_invuln_duration
+{
+	font-family: block;
+	color: warningRed;
+	margin-left: 8px;
+}
+
+.invuln_pending #TitleContainer_Broker2026 #InvulnNoticePending
+{
+	visibility: visible;
+}
+
+#TitleContainer_Broker2026 #InvulnNoticeExpire
+{
+	flow-children: right;
+	horizontal-align: center;
+	background-color: offBlack;
+	padding: 5px 20px;
+	transform: rotateZ(-8deg) translateY(-26px) translateX(10px);
+	visibility: collapse;
+}
+
+#TitleContainer_Broker2026 #InvulnNoticeExpire .broker_invuln
+{
+	font-family: block;
+	text-transform: uppercase;
+	color: #ff5d5d;
+	font-size: 18px;
+}
+
+.invuln_expired #TitleContainer_Broker2026 #InvulnNoticeExpire
+{
+	visibility: visible;
+}
+
+#TitleContainer_Broker2026 #BrokerDescArea
+{
+	max-height: 400px;
+	max-width: 570px;
+	horizontal-align: right;
+	flow-children: down;
+	margin-top: 0px;
+	background-color: offBlack&50;
+	padding: 20px;
+}
+
+#TitleContainer_Broker2026 .broker_desc
+{
+	font-family: oracle;
+	font-size: 22px;
+	font-weight: bold;
+	text-overflow: shrink;
+	margin-bottom: 8px;
+	text-shadow: 2px 2px 0px offBlack&90;
+}
+
+#TitleContainer_Broker2026 .broker_desc_sm
+{
+	font-size: 18px;
+	font-weight: semi-bold;
+	opacity: 0.5;
+}
+
 #DraftTitle
 {
 	horizontal-align: center;
@@ -440,6 +611,11 @@ CitadelItemDraftPanel.Waiting,CitadelItemDraftPanel.Finish
 	visibility:visible;
 }
 
+.christmas.NoDraftsAvailable #NoDraftContainer
+{
+	visibility: collapse;
+}
+
 #NoDraftLabel
 {
 	horizontal-align: center;
@@ -461,6 +637,11 @@ CitadelItemDraftPanel.Waiting,CitadelItemDraftPanel.Finish
 {
 	x: 500px;
 	y: 0px;
+}
+
+.christmas #DraftOption2
+{
+	y: 70px;
 }
 
 #DraftOption3

@@ -567,7 +567,8 @@ CitadelTooltipModDetails.TooltipVisible
 	font-weight: bold;
 	font-family: oracle;
 	font-size: 36px;
-	text-shadow: 2px 2px 0px #00000030;
+	max-height: 50px;
+	text-shadow: 2px 2px 0px #00000090;
 	text-overflow: shrink;
 }
 
@@ -712,6 +713,11 @@ CitadelTooltipModDetails.TooltipVisible
 	color: #000000aa;
 	margin-right: 3px;
 	vertical-align: middle;
+}
+
+.IsCorrupted .ModImbuedLabel
+{
+	color: spiritBrightColor;
 }
 
 .ModPurchasedCheck
@@ -1265,9 +1271,29 @@ CitadelTooltipModDetails.TechMod .AffectedAbilitiesTogglePanel
 	visibility: visible;
 }
 
-.IsPurchased .ModCostContainer,.usedAsComponent .ModCostContainer,.gStreetBrawl .ModCostContainer,.IsCosmetic .ModCostContainer
+.IsPurchased .ModCostContainer,.InChristmasBrokerSlot .ModCostContainer,.usedAsComponent .ModCostContainer,.gStreetBrawl .ModCostContainer,.IsCosmetic .ModCostContainer
 {
 	visibility: collapse;
+}
+
+.ModBrokerTierLabel
+{
+	font-weight: bold;
+	font-size: 20px;
+	color: shardColor;
+	margin-right: 10px;
+	vertical-align: middle;
+	visibility: collapse;
+}
+
+.IsChristmasBrokerItem .ModBrokerTierLabel
+{
+	visibility: visible;
+}
+
+.IsChristmasBrokerItem .PurchasedStateContainer
+{
+	flow-children: right;
 }
 
 .IsCosmetic .purchased_label,.IsImbued .purchased_label
@@ -1341,6 +1367,16 @@ CitadelTooltipModDetails.TechMod .AffectedAbilitiesTogglePanel
 {
 	color: armorColor;
 	font-weight: semi-bold;
+}
+
+.prop_souls_penalty .ImportantStatType
+{
+	color: #ff8888;
+}
+
+.prop_souls_penalty .ImportantStatImage
+{
+	visibility: collapse;
 }
 
 .TierBonusLabel
@@ -1922,5 +1958,28 @@ CitadelTooltipModDetails.TechMod .AffectedAbilitiesTogglePanel
 	background-image: url("s2r://panorama/images/upgrades/tier_numbers_small_05.vsvg");
 	width: 12px;
 	margin-right: 1px;
+}
+
+#Xmas2026BrokerIcon
+{
+	width: 60px;
+	height: 60px;
+	z-index: -1;
+	ignore-parent-flow: true;
+	horizontal-align: right;
+	vertical-align: bottom;
+	background-image: url("s2r://panorama/images/seasonal/2026/xmas_broker_icon_psd.vtex");
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+	visibility: collapse;
+	animation-name: UIGroove1;
+	animation-duration: 3s;
+	animation-iteration-count: infinite;
+}
+
+.IsCorrupted #Xmas2026BrokerIcon
+{
+	visibility: visible;
 }
 

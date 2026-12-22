@@ -689,6 +689,8 @@ CCitadelCatapultTrigger
 	VectorWS m_vLaunchTarget
 	float m_flLaunchSpeed
 
+CCitadelClientPickup
+
 CCitadelClimbRopeTrigger
 	network class
 	bool m_bAlignCameraOnAutoDismount
@@ -774,6 +776,7 @@ CCitadelGameRules
 	CitadelTeam_t m_iWinningTeam
 	HeroID_t m_vecBannedHeroes (sent as: uint32)
 	uint32 m_nCorruptedPenaltySeed
+	int m_nChristmasBrokerStockTier
 	bool m_bChristmasBrokerDisabledByLobby
 	TeamKothState_t m_vecTeamKothStates
 	CitadelTeam_t m_nKothScoringTeam
@@ -813,6 +816,12 @@ CCitadelGameRulesProxy
 	network class
 	CCitadelGameRules * m_pGameRules (type alias: CCitadelGamerules*; priority: 32)
 
+CCitadelGhostOfChristmasPresentClonePlayerPawn
+	include by name: m_pMovementServices
+	var type overrides: m_pMovementServices CCitadelGhostOfChristmasPresentClone_MovementServices
+
+CCitadelGhostOfChristmasPresentClone_MovementServices
+
 CCitadelHeroComponent
 	CitadelHeroSpawnData_t m_spawnedHero (change callbacks: OnHeroChanged)
 	CitadelHeroSpawnData_t m_loadingHero (priority: 32)
@@ -828,8 +837,12 @@ CCitadelHideoutInteractableProp
 	CUtlString m_strInteractLocString
 	EHideoutButtonInteractStyle m_eInteractStyle
 	EHideoutButtonAction m_eHideoutAction
+	CUtlString m_strAltInteractLocString
+	EHideoutButtonAction m_eAltHideoutAction
 	float m_flInteractDistance
 	CUtlString m_strInteractParticle
+	CUtlString m_strInspectTitle
+	CUtlString m_strInspectDescription
 	CUtlString m_strWorldPanelEntity
 	CUtlString m_strOpacityCurveString
 
@@ -2333,6 +2346,7 @@ CCitadel_Ability_PrimaryWeapon
 	int32 m_iBonusClip (serializer: minusone; priority: 32; user groups: LocalPlayerOwnerAndObserversExclusive)
 	int32 m_nNumContinuousShots (priority: 32; user groups: LocalPlayerOwnerAndObserversExclusive)
 	GameTime_t m_flContinuousShotStartTime (sent as: float32; user groups: LocalWeaponExclusive)
+	bool m_bFiringFromAltFire (user groups: LocalPlayerOwnerAndObserversExclusive)
 	float m_flSpreadPenalty (user groups: LocalPlayerOwnerAndObserversExclusive)
 	GameTime_t m_flZoomTime (sent as: float32; user groups: LocalPlayerOwnerAndObserversExclusive)
 	GameTime_t m_flZoomOutTime (sent as: float32; user groups: LocalPlayerOwnerAndObserversExclusive)
@@ -3120,6 +3134,15 @@ CCitadel_BreakableProp
 CCitadel_BreakableProp_Hideout
 	network class
 
+CCitadel_BreakableProp_NoPeekingPresent
+	network class
+	int m_nHidingTeam
+
+CCitadel_BreakableProp_NotASnowman
+	network class
+	int m_nBuilderTeam
+	int m_nHeavyMeleeHitsToBreak
+
 CCitadel_BreakableProp_ParadeFloatBox
 	network class
 
@@ -3229,6 +3252,9 @@ CCitadel_Item_AOE_Tech_Shield
 CCitadel_Item_ActiveReload
 	network class
 
+CCitadel_Item_AdventCalendar
+	network class
+
 CCitadel_Item_ArcticBlast
 	network class
 
@@ -3238,11 +3264,17 @@ CCitadel_Item_Aura_Base
 CCitadel_Item_BaseProjectileAOEModifier
 	network class
 
+CCitadel_Item_BoxingDay
+	network class
+
 CCitadel_Item_Bubble
 	network class
 	GameTime_t m_flEndTime (sent as: float32; user groups: LocalPlayerOwnerAndObserversExclusive)
 
 CCitadel_Item_Camouflage
+	network class
+
+CCitadel_Item_CandyCaneHook
 	network class
 
 CCitadel_Item_CelestialGuidance
@@ -3251,7 +3283,22 @@ CCitadel_Item_CelestialGuidance
 CCitadel_Item_Charge_Mastery
 	network class
 
+CCitadel_Item_CharityKettle
+	network class
+	int m_nSoulsSetAside (user groups: LocalPlayerOwnerAndObserversExclusive)
+	CHandle< CCitadelPlayerController> m_hRecipient (sent as: ehandle; user groups: LocalPlayerOwnerAndObserversExclusive)
+	int m_nRecipientSoulsReceived (user groups: LocalPlayerOwnerAndObserversExclusive)
+
 CCitadel_Item_CheatDeath
+	network class
+
+CCitadel_Item_ChristmasMiracle
+	network class
+
+CCitadel_Item_ChristmasSnare
+	network class
+
+CCitadel_Item_ChristmasTruce
 	network class
 
 CCitadel_Item_ColdFront
@@ -3264,6 +3311,9 @@ CCitadel_Item_Containment
 	network class
 
 CCitadel_Item_DPS_Aura
+	network class
+
+CCitadel_Item_DashAwayAll
 	network class
 
 CCitadel_Item_Disarm
@@ -3284,6 +3334,21 @@ CCitadel_Item_Empty
 CCitadel_Item_FocusLens
 	network class
 
+CCitadel_Item_GhostOfChristmasPast
+	network class
+
+CCitadel_Item_GhostOfChristmasYetToCome
+	network class
+
+CCitadel_Item_GiftExchange
+	network class
+
+CCitadel_Item_GiftOfTheMagi
+	network class
+
+CCitadel_Item_GingerbreadMan
+	network class
+
 CCitadel_Item_GooseEgg
 	network class
 	int m_iAccruedGold (user groups: LocalPlayerOwnerAndObserversExclusive)
@@ -3294,7 +3359,32 @@ CCitadel_Item_GuardianWard
 CCitadel_Item_HealthRegenAura
 	network class
 
+CCitadel_Item_HomeForChristmas
+	network class
+
+CCitadel_Item_IcicleDrop
+	network class
+
 CCitadel_Item_Intensifying_Clip
+	network class
+
+CCitadel_Item_JackInTheBox
+	network class
+
+CCitadel_Item_Krampusnacht
+	network class
+
+CCitadel_Item_LetterToSanta
+	network class
+
+CCitadel_Item_LongWintersNap
+	network class
+	bool m_bSnoozedThisNap (user groups: LocalPlayerOwnerAndObserversExclusive)
+
+CCitadel_Item_LumpOfCoal
+	network class
+
+CCitadel_Item_Mistletoe
 	network class
 
 CCitadel_Item_ModDisruptor
@@ -3305,10 +3395,25 @@ CCitadel_Item_Mystic_Regeneration
 	int m_iRegenStacks (user groups: LocalPlayerOwnerAndObserversExclusive; change callbacks: ObservableRecv_m_iRegenStacks)
 	float m_flPendingIncomingHeal
 
+CCitadel_Item_NaughtyList
+	network class
+
+CCitadel_Item_NewYearsCountdown
+	network class
+
+CCitadel_Item_NorthWind
+	network class
+
+CCitadel_Item_NotASnowman
+	network class
+
 CCitadel_Item_NullificationAura
 	network class
 
 CCitadel_Item_PhantomStrike
+	network class
+
+CCitadel_Item_Popgun
 	network class
 
 CCitadel_Item_PowerShard
@@ -3347,6 +3452,27 @@ CCitadel_Item_RescueBeam
 	network class
 	bool m_bCanPull
 
+CCitadel_Item_RollingSnowball
+	network class
+
+CCitadel_Item_SantasSleigh
+	network class
+
+CCitadel_Item_SantasSuit
+	network class
+
+CCitadel_Item_ScroogesLedger
+	network class
+
+CCitadel_Item_SecondHelpings
+	network class
+
+CCitadel_Item_SecretSanta
+	network class
+	CHandle< CCitadelPlayerController> m_hSecretSanta (sent as: ehandle; user groups: LocalPlayerOwnerAndObserversExclusive)
+	AbilityID_t m_unGiftItemID (sent as: uint32; user groups: LocalPlayerOwnerAndObserversExclusive)
+	bool m_bGiftWaitingForActiveSlot (user groups: LocalPlayerOwnerAndObserversExclusive)
+
 CCitadel_Item_SelfBuffModifier
 	network class
 
@@ -3356,19 +3482,47 @@ CCitadel_Item_ShadowStep
 CCitadel_Item_ShadowStrike
 	network class
 
+CCitadel_Item_ShakeTheGlobe
+	network class
+
 CCitadel_Item_SingleTargetStun
+	network class
+
+CCitadel_Item_SixGeeseALaying
+	network class
+	int m_nEggSouls (user groups: LocalPlayerOwnerAndObserversExclusive)
+
+CCitadel_Item_SnowDay
+	network class
+
+CCitadel_Item_Snowblind
+	network class
+
+CCitadel_Item_SpikedEggnog
 	network class
 
 CCitadel_Item_SpiritSap
 	network class
 
+CCitadel_Item_StarOfWonder
+	network class
+
 CCitadel_Item_Stasis_Bomb
+	network class
+
+CCitadel_Item_StaticSweater
+	network class
+
+CCitadel_Item_SugarCookie
 	network class
 
 CCitadel_Item_TechCleave
 	network class
 
 CCitadel_Item_TechDamagePulse
+	network class
+
+CCitadel_Item_ToAllAGoodNight
 	network class
 
 CCitadel_Item_TrackingProjectileApplyModifier
@@ -3378,7 +3532,26 @@ CCitadel_Item_TrophyCollector
 	network class
 	int m_iTrophyCount
 
+CCitadel_Item_TwoTurtleDoves
+	network class
+
+CCitadel_Item_UglySweater
+	network class
+
 CCitadel_Item_WarpStone
+	network class
+
+CCitadel_Item_WhiteElephant
+	network class
+
+CCitadel_Item_WhiteElephantGift
+	network class
+	AbilityID_t m_unTakenItemID (sent as: uint32; user groups: LocalPlayerOwnerAndObserversExclusive)
+
+CCitadel_Item_WishYouWereHere
+	network class
+
+CCitadel_Item_YuleLog
 	network class
 
 CCitadel_KothCashIn
@@ -3535,6 +3708,9 @@ CCitadel_Projectile_Guided_Arrow
 CCitadel_Projectile_HookBlade
 	network class
 
+CCitadel_Projectile_JackInTheBox
+	network class
+
 CCitadel_Projectile_MagicBolt
 	network class
 	bool bIsCloneProjectile
@@ -3547,6 +3723,13 @@ CCitadel_Projectile_Pillar
 
 CCitadel_Projectile_RocketLauncher_Rocket
 	network class
+
+CCitadel_Projectile_RollingSnowball
+	network class
+
+CCitadel_Projectile_SantasSleigh
+	network class
+	bool m_bGrounded
 
 CCitadel_Projectile_SettingSun
 	network class

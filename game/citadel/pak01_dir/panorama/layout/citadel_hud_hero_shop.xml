@@ -15,6 +15,11 @@
 				<Label class="recentModTierCost" text="{s:recent_tier_purchased}" />
 			</Panel>
 		</snippet>
+		<snippet name="PurchaseOverrideItem">
+			<Panel class="PurchaseOverrideItem">
+				<Label text="#Citadel_Shop_PurchaseOverride_Item" />
+			</Panel>
+		</snippet>
 	</snippets>
 	<CitadelHudHeroShop class="CitadelHudHeroShop gShopOpen" oncancel="CitadelExitUpgradeShop();" disallowedstyleflags="hover,descendantfocus" onactivate="">
 		<GlobalClassListener classes="gEditingBuilds gScoreboardOpen gShopOpen" />
@@ -55,6 +60,11 @@
 							<Panel class="ShopNavigationTab ShopNavigationTabEdgeOverlay" />
 							<Panel class="ShopNavigationTab ShopNavigationTabIcon" />
 						</Panel>
+						<Panel id="ChristmasBrokerNav" class="NavigationButton" onmouseactivate="CitadelSelectShopTab( EShopTab_ChristmasBroker ); PlaySoundEffect( &apos;UI.Shop.Mod.Starred.Click&apos; );" onmouseover="CitadelUIShowTextTooltip( #Citadel_Shop_NavTab_ChristmasBrokerItems )" onmouseout="CitadelUIHideTextTooltip()">
+							<Panel class="ShopNavigationTab ShopNavigationTabBackground" />
+							<Panel class="ShopNavigationTab ShopNavigationTabEdgeOverlay" />
+							<Panel class="ShopNavigationTab ShopNavigationTabIcon" />
+						</Panel>
 					</Panel>
 					<Panel id="ShopModListsContainer" disallowedstyleflags="hover,descendantfocus">
 						<Label class="HeroFavoritesHeaderLabel" text="{s:hero_name}&apos;s Recommended Mods" />
@@ -62,6 +72,9 @@
 						<CitadelShopModsFiltered id="ShopModsFiltered" />
 						<CitadelShopModsRecommended id="ShopModsRecommended" />
 						<CitadelShopFilters id="ShopFilters" />
+						<Panel id="ChristmasBrokerItemsNote" hittest="false">
+							<Label text="#Citadel_Shop_ChristmasBrokerItems_Note" />
+						</Panel>
 					</Panel>
 				</Panel>
 			</Panel>
@@ -116,6 +129,11 @@
 				</Panel>
 				<Panel id="InCombatAlert">
 					<Label text="#Citadel_Shop_InCombat_Alert" />
+				</Panel>
+				<Panel id="PurchaseOverrideNotice">
+					<Label class="PurchaseOverrideTitle" text="#Citadel_Shop_PurchaseOverride_Title" />
+					<Label class="PurchaseOverrideDesc" text="#Citadel_Shop_PurchaseOverride_Desc" />
+					<Panel id="PurchaseOverrideItems" />
 				</Panel>
 			</Panel>
 			<Panel id="BackButton">

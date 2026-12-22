@@ -30,6 +30,7 @@ class CCitadelGameRules : public CTeamplayRules
 	int32 m_iWinningTeam;
 	CNetworkUtlVectorBase< HeroID_t > m_vecBannedHeroes;
 	uint32 m_nCorruptedPenaltySeed;
+	int32 m_nChristmasBrokerStockTier;
 	bool m_bChristmasBrokerDisabledByLobby;
 	CUtlVectorEmbeddedNetworkVar< TeamKothState_t > m_vecTeamKothStates;
 	int32 m_nKothScoringTeam;

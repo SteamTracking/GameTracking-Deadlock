@@ -1107,9 +1107,10 @@
 
 .map_button.corrupted_item_shop
 {
-	width: 16px;
-	height: 16px;
+	width: 20px;
+	height: 20px;
 	background-image: url("s2r://panorama/images/minimap/minimap_icon_broker.vsvg");
+	background-image: url("s2r://panorama/images/minimap/xmas_broker_icon_psd.vtex");
 	background-size: 100%;
 	background-position: 50% 50%;
 	background-repeat: no-repeat;
@@ -1122,37 +1123,113 @@
 .map_button.corrupted_item_shop.canPurchaseItem
 {
 	animation-name: corrupted_available;
-	animation-duration: 1.5s;
+	animation-duration: 2s;
 	animation-timing-function: ease;
 	animation-iteration-count: infinite;
+	animation-frame-time: 0.25s;
 	opacity: 1;
 	saturation: 1;
+}
+
+.invert_map .map_button.corrupted_item_shop.canPurchaseItem
+{
+	animation-name: corrupted_available_inverted;
 }
 
 @keyframes 'corrupted_available'
 {
 	0%
 	{
-		brightness: 1;
+		brightness: 3;
 		pre-transform-scale2d: 1;
 		opacity: 1;
-		saturation: 0.5;
+		saturation: 1;
+		transform: rotateZ(0deg);
 	}
 	
-	50%
+	25%
 	{
 		brightness: 3;
 		pre-transform-scale2d: 1.2;
 		saturation: 1;
 		opacity: 1;
+		transform: rotateZ(20deg);
+	}
+	
+	50%
+	{
+		brightness: 3;
+		pre-transform-scale2d: 1;
+		opacity: 1;
+		saturation: 1;
+		transform: rotateZ(0deg);
+	}
+	
+	75%
+	{
+		brightness: 3;
+		pre-transform-scale2d: 1.2;
+		saturation: 1;
+		opacity: 1;
+		transform: rotateZ(-20deg);
 	}
 	
 	100%
 	{
-		brightness: 1;
+		brightness: 3;
+		pre-transform-scale2d: 1.2;
+		saturation: 1;
+		opacity: 1;
+		transform: rotateZ(0deg);
+	}
+	
+}
+
+@keyframes 'corrupted_available_inverted'
+{
+	0%
+	{
+		brightness: 3;
 		pre-transform-scale2d: 1;
 		opacity: 1;
-		saturation: 0.5;
+		saturation: 1;
+		transform: rotateZ(180deg);
+	}
+	
+	25%
+	{
+		brightness: 3;
+		pre-transform-scale2d: 1.2;
+		saturation: 1;
+		opacity: 1;
+		transform: rotateZ(200deg);
+	}
+	
+	50%
+	{
+		brightness: 3;
+		pre-transform-scale2d: 1;
+		opacity: 1;
+		saturation: 1;
+		transform: rotateZ(180deg);
+	}
+	
+	75%
+	{
+		brightness: 3;
+		pre-transform-scale2d: 1.2;
+		saturation: 1;
+		opacity: 1;
+		transform: rotateZ(160deg);
+	}
+	
+	100%
+	{
+		brightness: 3;
+		pre-transform-scale2d: 1;
+		opacity: 1;
+		saturation: 1;
+		transform: rotateZ(180deg);
 	}
 	
 }

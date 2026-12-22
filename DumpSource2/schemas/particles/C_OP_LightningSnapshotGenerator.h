@@ -3,10 +3,7 @@ class C_OP_LightningSnapshotGenerator : public CParticleFunctionPreEmission
 {
 	// MPropertyFriendlyName = "snapshot control point number"
 	int32 m_nCPSnapshot;
-	// MPropertyFriendlyName = "start control point number"
-	int32 m_nCPStartPnt;
-	// MPropertyFriendlyName = "end control point number"
-	int32 m_nCPEndPnt; // = 1
+	CPathParameters m_PathParams; // = { "m_nEndControlPointNumber": 1 }
 	// MPropertyFriendlyName = "Recursion Depth"
 	CParticleCollectionFloatInput m_flSegments; // = { "m_flLiteralValue": 4 }
 	// MPropertyFriendlyName = "Offset"
@@ -43,4 +40,6 @@ class C_OP_LightningSnapshotGenerator : public CParticleFunctionPreEmission
 	CParticleCollectionFloatInput m_flRadiusEnd;
 	// MPropertyFriendlyName = "Dedicated Particle Pool Count"
 	CParticleCollectionFloatInput m_flDedicatedPool; // = { "m_flLiteralValue": -1 }
+	// MPropertyFriendlyName = "Save Offset"
+	bool m_bSaveOffset;
 };
