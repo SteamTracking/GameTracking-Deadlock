@@ -13,6 +13,7 @@ class CCitadel_Modifier_NoPeeking_HiderVData : public CCitadel_Modifier_Intrinsi
 	float32 m_flZoneNavSearchDistance; // = 2000
 	float32 m_flMaxHidingSpeed; // = 40
 	float32 m_flPresentDropDistance; // = 60
+	float32 m_flTunnelEntranceDistance; // = 315
 	float32 m_flGroundSearchDistance; // = 2000
 	float32 m_flTakenPresentRemoveDelay; // = 1
 	float32 m_flReadyHighlightDuration; // = 14
