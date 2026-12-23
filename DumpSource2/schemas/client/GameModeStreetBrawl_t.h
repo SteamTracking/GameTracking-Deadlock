@@ -49,6 +49,7 @@ class GameModeStreetBrawl_t
 	// MPropertyDescription = "Round whose buy phase lets every player corrupt one non-enhanced item.  1 = first round, 0 = never."
 	int32 m_iCorruptItemRound;
 	CUtlVector< EModTier_t > m_vecChristmasBrokerTierPerRound;
+	float32 m_flChristmasBrokerExtraBuyTime;
 	float32 m_flTier1MaxResistTime; // = 4
 	float32 m_flTier2MaxResistTime; // = 4
 };
