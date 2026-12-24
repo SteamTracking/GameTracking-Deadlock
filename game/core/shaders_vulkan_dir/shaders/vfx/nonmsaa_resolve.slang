@@ -83,7 +83,7 @@ PS
 	Texture2D g_tBlueNoise < Attribute("BlueNoise"); SrgbRead(false); >;
 	Texture2D g_tSceneDepth < Attribute("SceneDepth"); SrgbRead(false); >;
 	Texture2D g_tSource < Attribute("InputTexture"); SrgbRead(false); >;
-	float4 g_vBlueNoiseDitherParams < UiType(VectorText); Expression(bluenoiseditherparams); >;
+	float4 g_vBlueNoiseDitherParams < UiType(VectorText); Expression(BlueNoiseDitherParams); >;
 	float4 g_vLensPlane < Attribute("LensPlane"); UiType(VectorText); >;
 	float4 g_vNearFarScaleBias < Attribute("NearFarScaleBias"); UiType(VectorText); >;
 	

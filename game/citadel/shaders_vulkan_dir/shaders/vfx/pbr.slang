@@ -762,12 +762,12 @@ PS
 	float4 g_vNPROutlineDarkColor < Attribute("g_vNPROutlineDarkColor"); UiType(VectorText); >;
 	float3 g_vNPRPrimaryLightDirection < Attribute("g_vNPRPrimaryLightDirection"); UiType(VectorText); >;
 	float2 g_vNPRRimLightUpRamp < Attribute("g_vNPRRimLightUpRamp"); UiType(VectorText); >;
-	float4 g_vNormalTexcoordXform < UiType(VectorText); Expression(v0 = g_flNormalTexCoordRotation1*3.1415927/180;
+	float4 g_vNormalTexcoordXform < UiType(VectorText); Expression(v0 = g_flNormalTexcoordRotation1*3.1415927/180;
 		v1 = cos(v0);
 		v2 = sin(v0);
 		v3 = g_vNormalTexcoordScale1;
 		v3.xxy*float4(v1,-v2,v2,v1)); >;
-	float2 g_vNormalTexcoordXformOffset < UiType(VectorText); Expression(v0 = g_flNormalTexCoordRotation1*3.1415927/180;
+	float2 g_vNormalTexcoordXformOffset < UiType(VectorText); Expression(v0 = g_flNormalTexcoordRotation1*3.1415927/180;
 		v1 = cos(v0);
 		v2 = sin(v0);
 		v3 = g_vNormalTexcoordScale1;

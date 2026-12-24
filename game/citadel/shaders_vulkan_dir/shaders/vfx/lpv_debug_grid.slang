@@ -249,8 +249,8 @@ PS
 	float4 g_vShaderIDColor < Source(ShaderIDColor); UiType(VectorText); >;
 	
 	// Color
-	float3 g_vAlbedo < Default3(0.5, 0.5, 0.5); UiType(Color); UiGroup("Color,10/20"); Expression(SrgbGammaToLinear(albedo)); >;
-	float g_flRoughness < Default(0.5); UiType(Slider); UiGroup("Color,10/30"); Expression(roughness); >;
+	float3 g_vAlbedo < Default3(0.5, 0.5, 0.5); UiType(Color); UiGroup("Color,10/20"); Expression(SrgbGammaToLinear(Albedo)); >;
+	float g_flRoughness < Default(0.5); UiType(Slider); UiGroup("Color,10/30"); Expression(Roughness); >;
 	
 	// Source 2 Viewer - https://valveresourceformat.github.io
 	// SPIR-V source, HLSL reflection with SPIRV-Cross by KhronosGroup

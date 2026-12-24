@@ -1,1569 +1,321 @@
-<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:vpulse_c2:version{0a77a200-ffb7-471f-a0b3-137267336f06} -->
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:vpulse17:version{ad8ba504-a08c-43af-8d5f-63b5d13e157a} -->
 {
-	m_Cells = 
+	_class = "Root"
+	m_NodeID = 972157443
+	m_Children = 
 	[
 		{
-			_class = "CPulseCell_Inflow_GraphHook"
-			m_nEditorNodeID = 76489499
-			m_EntryChunk = 0
-			m_RegisterMap = 
+			_class = "Flow_Generic"
+			m_NodeID = 76489499
+			m_vPosition = [ 0.0, 617.0 ]
+			m_GenericNodeType = "CPulseGraphInstance_ServerEntity::GraphStart"
+			m_GenericPorts = 
 			{
-				m_Inparams = null
-				m_Outparams = null
 			}
-			m_HookName = "CPulseGraphInstance_ServerEntity::GraphStart"
-		},
-		{
-			m_nEditorNodeID = 919496774
-			_class = "CPulseCell_Step_EntFire"
-			m_Input = "Disable"
-		},
-		{
-			m_nEditorNodeID = 905917393
-			_class = "CPulseCell_Step_EntFire"
-			m_Input = "Disable"
-		},
-		{
-			_class = "CPulseCell_Inflow_EventHandler"
-			m_nEditorNodeID = 85268445
-			m_EntryChunk = 1
-			m_RegisterMap = 
-			{
-				m_Inparams = null
-				m_Outparams = 
+			m_Children = 
+			[
 				{
-					eState = 0
-				}
-			}
-			m_EventName = "CCitadelPointPulseAPI::OnStreetBrawlEnterState"
+					_class = "Connection_Outflow"
+					m_NodeID = 972157434
+					m_SourceOutflowName = "OutDefault"
+					m_DestInflowName = "InDefault"
+					m_DestFlowNodeID = 919496774
+				},
+			]
 		},
 		{
-			_class = "CPulseCell_Inflow_EventHandler"
-			m_nEditorNodeID = 679662482
-			m_EntryChunk = 2
-			m_RegisterMap = 
+			_class = "Flow_Generic"
+			m_NodeID = 85268445
+			m_vPosition = [ 520.0, 107.0 ]
+			m_GenericNodeType = "CCitadelPointPulseAPI::OnStreetBrawlEnterState"
+			m_GenericPorts = 
 			{
-				m_Inparams = null
-				m_Outparams = 
-				{
-					eState = 0
-				}
 			}
-			m_EventName = "CCitadelPointPulseAPI::OnGameStateChanged"
+			m_Children = 
+			[
+				{
+					_class = "Connection_Outflow"
+					m_NodeID = 972157436
+					m_SourceOutflowName = "OutDefault"
+					m_DestInflowName = "InDefault"
+					m_DestFlowNodeID = 523257340
+				},
+			]
 		},
 		{
-			m_nEditorNodeID = 624818887
-			_class = "CPulseCell_Step_EntFire"
-			m_Input = "Enable"
+			_class = "Flow_Generic"
+			m_NodeID = 679662482
+			m_vPosition = [ 520.0, 247.0 ]
+			m_GenericNodeType = "CCitadelPointPulseAPI::OnGameStateChanged"
+			m_GenericPorts = 
+			{
+			}
+			m_Children = 
+			[
+				{
+					_class = "Connection_Outflow"
+					m_NodeID = 972157437
+					m_SourceOutflowName = "OutDefault"
+					m_DestInflowName = "InDefault"
+					m_DestFlowNodeID = 525081223
+				},
+			]
 		},
 		{
-			m_nEditorNodeID = 844376971
-			_class = "CPulseCell_Step_EntFire"
-			m_Input = "Enable"
+			_class = "Step_EntFire"
+			m_NodeID = 919496774
+			m_vPosition = [ 520.0, 617.0 ]
+			m_TargetName = 
+			{
+				m_ValueSource = "domain_value"
+				m_LiteralValue = "amber_spawn_block_brush"
+			}
+			m_Input = "Disable"
+			m_Children = 
+			[
+				{
+					_class = "Connection_Outflow"
+					m_NodeID = 972157435
+					m_SourceOutflowName = "OutDefault"
+					m_DestInflowName = "InDefault"
+					m_DestFlowNodeID = 905917393
+				},
+			]
 		},
 		{
-			m_nEditorNodeID = 972157426
-			_class = "CPulseCell_Step_EntFire"
+			_class = "Step_EntFire"
+			m_NodeID = 905917393
+			m_vPosition = [ 1040.0, 617.0 ]
+			m_TargetName = 
+			{
+				m_ValueSource = "domain_value"
+				m_LiteralValue = "sapphire_spawn_block_brush"
+			}
 			m_Input = "Disable"
 		},
 		{
-			m_nEditorNodeID = 184515673
-			_class = "CPulseCell_Step_EntFire"
+			_class = "ExprEqual"
+			m_NodeID = 645756977
+			m_vPosition = [ 1040.0, 0.0 ]
+			m_FirstArg = 
+			{
+				m_ValueSource = "port"
+			}
+			m_SecondArg = 
+			{
+				m_ValueSource = "literal"
+				m_LiteralValue = "ESBGS_Buy"
+				m_UserRefinedType = "PVAL_ENUM:EStreetBrawlGameState"
+			}
+			m_Children = 
+			[
+				{
+					_class = "Connection_Inparam"
+					m_NodeID = 972157427
+					m_SourceNode = 85268445
+					m_SourceOutparamName = "eState"
+					m_ThisInparamName = "first"
+				},
+			]
+		},
+		{
+			_class = "Outflow_If"
+			m_NodeID = 523257340
+			m_vPosition = [ 1560.0, 107.0 ]
+			m_Condition = 
+			{
+				m_ValueSource = "port"
+			}
+			m_Children = 
+			[
+				{
+					_class = "Connection_Outflow"
+					m_NodeID = 972157438
+					m_SourceOutflowName = "m_IsFalse"
+					m_DestInflowName = "InDefault"
+					m_DestFlowNodeID = 972157426
+				},
+				{
+					_class = "Connection_Outflow"
+					m_NodeID = 972157441
+					m_SourceOutflowName = "m_IsTrue"
+					m_DestInflowName = "InDefault"
+					m_DestFlowNodeID = 624818887
+				},
+				{
+					_class = "Connection_Inparam"
+					m_NodeID = 972157428
+					m_SourceNode = 645756977
+					m_SourceOutparamName = "retval"
+					m_ThisInparamName = "m_bCondition"
+				},
+			]
+		},
+		{
+			_class = "Value_Generic"
+			m_NodeID = 795159876
+			m_vPosition = [ 0.0, 387.0 ]
+			m_GenericNodeType = "CCitadelPointPulseAPI::GetGameMode"
+			m_GenericPorts = 
+			{
+			}
+		},
+		{
+			_class = "ExprEqual"
+			m_NodeID = 415743975
+			m_vPosition = [ 520.0, 387.0 ]
+			m_FirstArg = 
+			{
+				m_ValueSource = "port"
+			}
+			m_SecondArg = 
+			{
+				m_ValueSource = "literal"
+				m_LiteralValue = "k_ECitadelGameMode_Normal"
+				m_UserRefinedType = "PVAL_ENUM:ECitadelGameMode"
+			}
+			m_Children = 
+			[
+				{
+					_class = "Connection_Inparam"
+					m_NodeID = 972157429
+					m_SourceNode = 795159876
+					m_SourceOutparamName = "retval"
+					m_ThisInparamName = "first"
+				},
+			]
+		},
+		{
+			_class = "Outflow_If"
+			m_NodeID = 525081223
+			m_vPosition = [ 1040.0, 387.0 ]
+			m_Condition = 
+			{
+				m_ValueSource = "port"
+			}
+			m_Children = 
+			[
+				{
+					_class = "Connection_Outflow"
+					m_NodeID = 972157440
+					m_SourceOutflowName = "m_IsTrue"
+					m_DestInflowName = "InDefault"
+					m_DestFlowNodeID = 529188987
+				},
+				{
+					_class = "Connection_Inparam"
+					m_NodeID = 972157430
+					m_SourceNode = 415743975
+					m_SourceOutparamName = "retval"
+					m_ThisInparamName = "m_bCondition"
+				},
+			]
+		},
+		{
+			_class = "Step_EntFire"
+			m_NodeID = 972157426
+			m_vPosition = [ 2080.0, 107.0 ]
+			m_TargetName = 
+			{
+				m_ValueSource = "domain_value"
+				m_LiteralValue = "amber_spawn_block_brush"
+			}
 			m_Input = "Disable"
+			m_Children = 
+			[
+				{
+					_class = "Connection_Outflow"
+					m_NodeID = 972157439
+					m_SourceOutflowName = "OutDefault"
+					m_DestInflowName = "InDefault"
+					m_DestFlowNodeID = 184515673
+				},
+			]
+		},
+		{
+			_class = "Step_EntFire"
+			m_NodeID = 184515673
+			m_vPosition = [ 2600.0, 107.0 ]
+			m_TargetName = 
+			{
+				m_ValueSource = "domain_value"
+				m_LiteralValue = "sapphire_spawn_block_brush"
+			}
+			m_Input = "Disable"
+		},
+		{
+			_class = "Outflow_SchemaEnumSwitch"
+			m_NodeID = 529188987
+			m_vPosition = [ 1560.0, 247.0 ]
+			m_SwitchValue = 
+			{
+				m_ValueSource = "port"
+			}
+			m_Cases = 
+			[
+				"EGameState_PreGameWait",
+				"EGameState_GameInProgress",
+			]
+			m_Children = 
+			[
+				{
+					_class = "Connection_Outflow"
+					m_NodeID = 972157432
+					m_SourceOutflowName = "EGameState_PreGameWait"
+					m_DestInflowName = "InDefault"
+					m_DestFlowNodeID = 624818887
+				},
+				{
+					_class = "Connection_Outflow"
+					m_NodeID = 972157433
+					m_SourceOutflowName = "EGameState_GameInProgress"
+					m_DestInflowName = "InDefault"
+					m_DestFlowNodeID = 972157426
+				},
+				{
+					_class = "Connection_Inparam"
+					m_NodeID = 972157431
+					m_SourceNode = 679662482
+					m_SourceOutparamName = "eState"
+					m_ThisInparamName = "nSwitchValue"
+				},
+			]
+		},
+		{
+			_class = "Step_EntFire"
+			m_NodeID = 624818887
+			m_vPosition = [ 2080.0, 247.0 ]
+			m_TargetName = 
+			{
+				m_ValueSource = "domain_value"
+				m_LiteralValue = "amber_spawn_block_brush"
+			}
+			m_Input = "Enable"
+			m_Children = 
+			[
+				{
+					_class = "Connection_Outflow"
+					m_NodeID = 972157442
+					m_SourceOutflowName = "OutDefault"
+					m_DestInflowName = "InDefault"
+					m_DestFlowNodeID = 844376971
+				},
+			]
+		},
+		{
+			_class = "Step_EntFire"
+			m_NodeID = 844376971
+			m_vPosition = [ 2600.0, 247.0 ]
+			m_TargetName = 
+			{
+				m_ValueSource = "domain_value"
+				m_LiteralValue = "sapphire_spawn_block_brush"
+			}
+			m_Input = "Enable"
 		},
 	]
 	m_DomainIdentifier = "ServerEntity"
 	m_DomainSubType = "PVAL_EHANDLE:point_pulse"
 	m_ParentMapName = "maps/prefabs/midtown_gameplay_entities.vmap"
 	m_ParentXmlName = ""
-	m_Vars = [  ]
-	m_TempVarBanks = [  ]
-	m_Constants = 
-	[
-		{
-			m_Type = "PVAL_ENUM:EStreetBrawlGameState"
-			m_Value = "ESBGS_Buy"
-		},
-		{
-			m_Type = "PVAL_ENUM:ECitadelGameMode"
-			m_Value = "k_ECitadelGameMode_Normal"
-		},
-		{
-			m_Type = "PVAL_ENUM:EGameState"
-			m_Value = "EGameState_PreGameWait"
-		},
-		{
-			m_Type = "PVAL_ENUM:EGameState"
-			m_Value = "EGameState_GameInProgress"
-		},
-	]
-	m_DomainValues = 
-	[
-		{
-			m_nType = "ENTITY_NAME"
-			m_Value = "amber_spawn_block_brush"
-			m_RequiredRuntimeType = "PVAL_ENTITY_NAME"
-		},
-		{
-			m_nType = "ENTITY_NAME"
-			m_Value = "sapphire_spawn_block_brush"
-			m_RequiredRuntimeType = "PVAL_ENTITY_NAME"
-		},
-	]
-	m_BlackboardReferences = [  ]
-	m_PublicOutputs = [  ]
-	m_InvokeBindings = 
-	[
-		{
-			m_RegisterMap = 
-			{
-				m_Inparams = 
-				{
-					TargetName = 0
-				}
-				m_Outparams = null
-			}
-			m_FuncName = "CPulseCell_Step_EntFire::FireAtName"
-			m_nCellIndex = 1
-			m_nSrcChunk = 0
-			m_nSrcInstruction = 2
-		},
-		{
-			m_RegisterMap = 
-			{
-				m_Inparams = 
-				{
-					TargetName = 1
-				}
-				m_Outparams = null
-			}
-			m_FuncName = "CPulseCell_Step_EntFire::FireAtName"
-			m_nCellIndex = 2
-			m_nSrcChunk = 0
-			m_nSrcInstruction = 4
-		},
-		{
-			m_RegisterMap = 
-			{
-				m_Inparams = null
-				m_Outparams = 
-				{
-					retval = 1
-				}
-			}
-			m_FuncName = "CCitadelPointPulseAPI::GetGameMode"
-			m_nCellIndex = -1
-			m_nSrcChunk = -1
-			m_nSrcInstruction = -1
-		},
-		{
-			m_RegisterMap = 
-			{
-				m_Inparams = 
-				{
-					TargetName = 0
-				}
-				m_Outparams = null
-			}
-			m_FuncName = "CPulseCell_Step_EntFire::FireAtName"
-			m_nCellIndex = 5
-			m_nSrcChunk = 3
-			m_nSrcInstruction = 1
-		},
-		{
-			m_RegisterMap = 
-			{
-				m_Inparams = 
-				{
-					TargetName = 1
-				}
-				m_Outparams = null
-			}
-			m_FuncName = "CPulseCell_Step_EntFire::FireAtName"
-			m_nCellIndex = 6
-			m_nSrcChunk = 3
-			m_nSrcInstruction = 3
-		},
-		{
-			m_RegisterMap = 
-			{
-				m_Inparams = 
-				{
-					TargetName = 0
-				}
-				m_Outparams = null
-			}
-			m_FuncName = "CPulseCell_Step_EntFire::FireAtName"
-			m_nCellIndex = 7
-			m_nSrcChunk = 4
-			m_nSrcInstruction = 1
-		},
-		{
-			m_RegisterMap = 
-			{
-				m_Inparams = 
-				{
-					TargetName = 1
-				}
-				m_Outparams = null
-			}
-			m_FuncName = "CPulseCell_Step_EntFire::FireAtName"
-			m_nCellIndex = 8
-			m_nSrcChunk = 4
-			m_nSrcInstruction = 3
-		},
-	]
-	m_CallInfos = 
-	[
-		{
-			m_PortName = "m_IsTrue"
-			m_nEditorNodeID = 523257340
-			m_RegisterMap = 
-			{
-				m_Inparams = null
-				m_Outparams = null
-			}
-			m_CallMethodID = -1
-			m_nSrcChunk = 1
-			m_nSrcInstruction = 7
-			m_nBreakDestChunk = -1
-			m_nBreakDestInstruction = -1
-		},
-		{
-			m_PortName = "m_IsFalse"
-			m_nEditorNodeID = 523257340
-			m_RegisterMap = 
-			{
-				m_Inparams = null
-				m_Outparams = null
-			}
-			m_CallMethodID = -1
-			m_nSrcChunk = 1
-			m_nSrcInstruction = 10
-			m_nBreakDestChunk = -1
-			m_nBreakDestInstruction = -1
-		},
-		{
-			m_PortName = "EGameState_PreGameWait"
-			m_nEditorNodeID = 529188987
-			m_RegisterMap = 
-			{
-				m_Inparams = null
-				m_Outparams = null
-			}
-			m_CallMethodID = -1
-			m_nSrcChunk = 2
-			m_nSrcInstruction = 19
-			m_nBreakDestChunk = -1
-			m_nBreakDestInstruction = -1
-		},
-		{
-			m_PortName = "EGameState_GameInProgress"
-			m_nEditorNodeID = 529188987
-			m_RegisterMap = 
-			{
-				m_Inparams = null
-				m_Outparams = null
-			}
-			m_CallMethodID = -1
-			m_nSrcChunk = 2
-			m_nSrcInstruction = 22
-			m_nBreakDestChunk = -1
-			m_nBreakDestInstruction = -1
-		},
-	]
-	m_OutputConnections = 
-	[
-		{
-			m_SourceOutput = "Step_EntFire:184515673"
-			m_TargetEntity = "sapphire_spawn_block_brush"
-			m_TargetInput = "Disable"
-			m_Param = ""
-		},
-		{
-			m_SourceOutput = "Step_EntFire:624818887"
-			m_TargetEntity = "amber_spawn_block_brush"
-			m_TargetInput = "Enable"
-			m_Param = ""
-		},
-		{
-			m_SourceOutput = "Step_EntFire:844376971"
-			m_TargetEntity = "sapphire_spawn_block_brush"
-			m_TargetInput = "Enable"
-			m_Param = ""
-		},
-		{
-			m_SourceOutput = "Step_EntFire:905917393"
-			m_TargetEntity = "sapphire_spawn_block_brush"
-			m_TargetInput = "Disable"
-			m_Param = ""
-		},
-		{
-			m_SourceOutput = "Step_EntFire:919496774"
-			m_TargetEntity = "amber_spawn_block_brush"
-			m_TargetInput = "Disable"
-			m_Param = ""
-		},
-		{
-			m_SourceOutput = "Step_EntFire:972157426"
-			m_TargetEntity = "amber_spawn_block_brush"
-			m_TargetInput = "Disable"
-			m_Param = ""
-		},
-	]
-	m_Chunks = 
-	[
-		{
-			m_Instructions = 
-			[
-				{
-					m_nCode = "NOP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "GET_DOMAIN_VALUE"
-					m_nVar = -1
-					m_nReg0 = 0
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = 0
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "CELL_INVOKE"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = 0
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "GET_DOMAIN_VALUE"
-					m_nVar = -1
-					m_nReg0 = 1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = 1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "CELL_INVOKE"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = 1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "RETURN_VOID"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-			]
-			m_Registers = 
-			[
-				{
-					m_nReg = 0
-					m_Type = "PVAL_ENTITY_NAME"
-					m_OriginName = "919496774:TargetName"
-					m_nWrittenByInstruction = 1
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 1
-					m_Type = "PVAL_ENTITY_NAME"
-					m_OriginName = "905917393:TargetName"
-					m_nWrittenByInstruction = 3
-					m_nLastReadByInstruction = -1
-				},
-			]
-			m_InstructionDebugInfos = 
-			[
-				{
-					m_nFlowNodeID = 76489499
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_OptionalSpontaneousPoint"
-				},
-				{
-					m_nFlowNodeID = 919496774
-					m_nValueNodeID = 919496774
-					m_SequencePointName = "m_StepPoint"
-				},
-				{
-					m_nFlowNodeID = 919496774
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_StepPoint"
-				},
-				{
-					m_nFlowNodeID = 905917393
-					m_nValueNodeID = 905917393
-					m_SequencePointName = "m_StepPoint"
-				},
-				{
-					m_nFlowNodeID = 905917393
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_StepPoint"
-				},
-				{
-					m_nFlowNodeID = 905917393
-					m_nValueNodeID = -1
-					m_SequencePointName = "OutDefault"
-				},
-			]
-			m_nTempVarBank = -1
-		},
-		{
-			m_Instructions = 
-			[
-				{
-					m_nCode = "NOP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "GET_CONST"
-					m_nVar = -1
-					m_nReg0 = 1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = 0
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "EQ"
-					m_nVar = -1
-					m_nReg0 = 2
-					m_nReg1 = 0
-					m_nReg2 = 1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "JUMP_COND"
-					m_nVar = -1
-					m_nReg0 = 2
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 6
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "JUMP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 9
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "IMMEDIATE_HALT"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "NOP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "PULSE_CALL_SYNC"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = 3
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = 0
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "RETURN_VOID"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "NOP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "PULSE_CALL_SYNC"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = 4
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = 1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "RETURN_VOID"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-			]
-			m_Registers = 
-			[
-				{
-					m_nReg = 0
-					m_Type = "PVAL_ENUM:EStreetBrawlGameState"
-					m_OriginName = "85268445:eState"
-					m_nWrittenByInstruction = -1
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 1
-					m_Type = "PVAL_ENUM:EStreetBrawlGameState"
-					m_OriginName = "645756977:second"
-					m_nWrittenByInstruction = 1
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 2
-					m_Type = "PVAL_BOOL"
-					m_OriginName = "645756977:retval"
-					m_nWrittenByInstruction = 2
-					m_nLastReadByInstruction = -1
-				},
-			]
-			m_InstructionDebugInfos = 
-			[
-				{
-					m_nFlowNodeID = 85268445
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_OptionalSpontaneousPoint"
-				},
-				{
-					m_nFlowNodeID = 523257340
-					m_nValueNodeID = 645756977
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 523257340
-					m_nValueNodeID = 645756977
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 523257340
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 523257340
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 523257340
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 523257340
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_IsTrue"
-				},
-				{
-					m_nFlowNodeID = 523257340
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_IsTrue"
-				},
-				{
-					m_nFlowNodeID = -1
-					m_nValueNodeID = -1
-					m_SequencePointName = ""
-				},
-				{
-					m_nFlowNodeID = 523257340
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_IsFalse"
-				},
-				{
-					m_nFlowNodeID = 523257340
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_IsFalse"
-				},
-				{
-					m_nFlowNodeID = -1
-					m_nValueNodeID = -1
-					m_SequencePointName = ""
-				},
-			]
-			m_nTempVarBank = -1
-		},
-		{
-			m_Instructions = 
-			[
-				{
-					m_nCode = "NOP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "LIBRARY_INVOKE"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = 2
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "GET_CONST"
-					m_nVar = -1
-					m_nReg0 = 2
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = 1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "EQ"
-					m_nVar = -1
-					m_nReg0 = 3
-					m_nReg1 = 1
-					m_nReg2 = 2
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "JUMP_COND"
-					m_nVar = -1
-					m_nReg0 = 3
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 7
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "JUMP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 16
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "IMMEDIATE_HALT"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "NOP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "GET_CONST"
-					m_nVar = -1
-					m_nReg0 = 5
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = 2
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "EQ"
-					m_nVar = -1
-					m_nReg0 = 4
-					m_nReg1 = 0
-					m_nReg2 = 5
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "JUMP_COND"
-					m_nVar = -1
-					m_nReg0 = 4
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 18
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "GET_CONST"
-					m_nVar = -1
-					m_nReg0 = 6
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = 3
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "EQ"
-					m_nVar = -1
-					m_nReg0 = 4
-					m_nReg1 = 0
-					m_nReg2 = 6
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "JUMP_COND"
-					m_nVar = -1
-					m_nReg0 = 4
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 21
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "JUMP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 24
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "IMMEDIATE_HALT"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "NOP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "RETURN_VOID"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "NOP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "PULSE_CALL_SYNC"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = 3
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = 2
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "RETURN_VOID"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "NOP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "PULSE_CALL_SYNC"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = 4
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = 3
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "RETURN_VOID"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "NOP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "RETURN_VOID"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-			]
-			m_Registers = 
-			[
-				{
-					m_nReg = 0
-					m_Type = "PVAL_ENUM:EGameState"
-					m_OriginName = "679662482:eState"
-					m_nWrittenByInstruction = -1
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 1
-					m_Type = "PVAL_ENUM:ECitadelGameMode"
-					m_OriginName = "795159876:retval"
-					m_nWrittenByInstruction = 1
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 2
-					m_Type = "PVAL_ENUM:ECitadelGameMode"
-					m_OriginName = "415743975:second"
-					m_nWrittenByInstruction = 2
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 3
-					m_Type = "PVAL_BOOL"
-					m_OriginName = "415743975:retval"
-					m_nWrittenByInstruction = 3
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 4
-					m_Type = "PVAL_BOOL"
-					m_OriginName = "529188987:__case_cond"
-					m_nWrittenByInstruction = 12
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 5
-					m_Type = "PVAL_ENUM:EGameState"
-					m_OriginName = "529188987:__case_value_0"
-					m_nWrittenByInstruction = 8
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 6
-					m_Type = "PVAL_ENUM:EGameState"
-					m_OriginName = "529188987:__case_value_1"
-					m_nWrittenByInstruction = 11
-					m_nLastReadByInstruction = -1
-				},
-			]
-			m_InstructionDebugInfos = 
-			[
-				{
-					m_nFlowNodeID = 679662482
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_OptionalSpontaneousPoint"
-				},
-				{
-					m_nFlowNodeID = 525081223
-					m_nValueNodeID = 795159876
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 525081223
-					m_nValueNodeID = 415743975
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 525081223
-					m_nValueNodeID = 415743975
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 525081223
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 525081223
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 525081223
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 525081223
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_IsTrue"
-				},
-				{
-					m_nFlowNodeID = 529188987
-					m_nValueNodeID = 529188987
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 529188987
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 529188987
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 529188987
-					m_nValueNodeID = 529188987
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 529188987
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 529188987
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 529188987
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 529188987
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 525081223
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_IsFalse"
-				},
-				{
-					m_nFlowNodeID = 525081223
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_IsFalse"
-				},
-				{
-					m_nFlowNodeID = 529188987
-					m_nValueNodeID = -1
-					m_SequencePointName = "EGameState_PreGameWait"
-				},
-				{
-					m_nFlowNodeID = 529188987
-					m_nValueNodeID = -1
-					m_SequencePointName = "EGameState_PreGameWait"
-				},
-				{
-					m_nFlowNodeID = -1
-					m_nValueNodeID = -1
-					m_SequencePointName = ""
-				},
-				{
-					m_nFlowNodeID = 529188987
-					m_nValueNodeID = -1
-					m_SequencePointName = "EGameState_GameInProgress"
-				},
-				{
-					m_nFlowNodeID = 529188987
-					m_nValueNodeID = -1
-					m_SequencePointName = "EGameState_GameInProgress"
-				},
-				{
-					m_nFlowNodeID = -1
-					m_nValueNodeID = -1
-					m_SequencePointName = ""
-				},
-				{
-					m_nFlowNodeID = 529188987
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_DefaultCaseOutflow"
-				},
-				{
-					m_nFlowNodeID = 529188987
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_DefaultCaseOutflow"
-				},
-			]
-			m_nTempVarBank = -1
-		},
-		{
-			m_Instructions = 
-			[
-				{
-					m_nCode = "GET_DOMAIN_VALUE"
-					m_nVar = -1
-					m_nReg0 = 0
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = 0
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "CELL_INVOKE"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = 3
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "GET_DOMAIN_VALUE"
-					m_nVar = -1
-					m_nReg0 = 1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = 1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "CELL_INVOKE"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = 4
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "RETURN_VOID"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-			]
-			m_Registers = 
-			[
-				{
-					m_nReg = 0
-					m_Type = "PVAL_ENTITY_NAME"
-					m_OriginName = "624818887:TargetName"
-					m_nWrittenByInstruction = 0
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 1
-					m_Type = "PVAL_ENTITY_NAME"
-					m_OriginName = "844376971:TargetName"
-					m_nWrittenByInstruction = 2
-					m_nLastReadByInstruction = -1
-				},
-			]
-			m_InstructionDebugInfos = 
-			[
-				{
-					m_nFlowNodeID = 624818887
-					m_nValueNodeID = 624818887
-					m_SequencePointName = "m_StepPoint"
-				},
-				{
-					m_nFlowNodeID = 624818887
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_StepPoint"
-				},
-				{
-					m_nFlowNodeID = 844376971
-					m_nValueNodeID = 844376971
-					m_SequencePointName = "m_StepPoint"
-				},
-				{
-					m_nFlowNodeID = 844376971
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_StepPoint"
-				},
-				{
-					m_nFlowNodeID = 844376971
-					m_nValueNodeID = -1
-					m_SequencePointName = "OutDefault"
-				},
-			]
-			m_nTempVarBank = -1
-		},
-		{
-			m_Instructions = 
-			[
-				{
-					m_nCode = "GET_DOMAIN_VALUE"
-					m_nVar = -1
-					m_nReg0 = 0
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = 0
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "CELL_INVOKE"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = 5
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "GET_DOMAIN_VALUE"
-					m_nVar = -1
-					m_nReg0 = 1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = 1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "CELL_INVOKE"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = 6
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "RETURN_VOID"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-			]
-			m_Registers = 
-			[
-				{
-					m_nReg = 0
-					m_Type = "PVAL_ENTITY_NAME"
-					m_OriginName = "972157426:TargetName"
-					m_nWrittenByInstruction = 0
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 1
-					m_Type = "PVAL_ENTITY_NAME"
-					m_OriginName = "184515673:TargetName"
-					m_nWrittenByInstruction = 2
-					m_nLastReadByInstruction = -1
-				},
-			]
-			m_InstructionDebugInfos = 
-			[
-				{
-					m_nFlowNodeID = 972157426
-					m_nValueNodeID = 972157426
-					m_SequencePointName = "m_StepPoint"
-				},
-				{
-					m_nFlowNodeID = 972157426
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_StepPoint"
-				},
-				{
-					m_nFlowNodeID = 184515673
-					m_nValueNodeID = 184515673
-					m_SequencePointName = "m_StepPoint"
-				},
-				{
-					m_nFlowNodeID = 184515673
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_StepPoint"
-				},
-				{
-					m_nFlowNodeID = 184515673
-					m_nValueNodeID = -1
-					m_SequencePointName = "OutDefault"
-				},
-			]
-			m_nTempVarBank = -1
-		},
-	]
 }

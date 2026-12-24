@@ -74,7 +74,7 @@ PS
 {
 	
 	Texture2D g_tRawSSAO < Attribute("SSAO"); SrgbRead(false); >;
-	float2 g_vAxis < UiType(VectorText); Expression(axis); >;
+	float2 g_vAxis < UiType(VectorText); Expression(Axis); >;
 	
 	// Source 2 Viewer - https://valveresourceformat.github.io
 	// SPIR-V source, HLSL reflection with SPIRV-Cross by KhronosGroup

@@ -1,46 +1,162 @@
-<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:vpulse_c2:version{0a77a200-ffb7-471f-a0b3-137267336f06} -->
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:vpulse17:version{ad8ba504-a08c-43af-8d5f-63b5d13e157a} -->
 {
-	m_Cells = 
+	_class = "Root"
+	m_NodeID = 536413182
+	m_Children = 
 	[
 		{
-			_class = "CPulseCell_Inflow_Method"
-			m_nEditorNodeID = 168188439
-			m_EntryChunk = 0
-			m_RegisterMap = 
+			_class = "VariableDefinition"
+			m_NodeID = 467232069
+			m_Name = "bApplauding"
+			m_Value = 
 			{
-				m_Inparams = null
-				m_Outparams = null
+				m_Type = "PVAL_BOOL"
+				m_Value = false
 			}
-			m_MethodName = "InputApplause"
 			m_Description = ""
+			m_nKeysSource = "VMAP"
+			m_bIsPublicBlackboardVariable = false
+		},
+		{
+			_class = "Inflow_Method"
+			m_NodeID = 168188439
+			m_Name = "InputApplause"
+			m_vPosition = [ 0.0, 0.0 ]
 			m_bIsPublic = true
+			m_Description = ""
 			m_Args = [  ]
 			m_ReturnValues = [  ]
+			m_Children = 
+			[
+				{
+					_class = "Connection_Outflow"
+					m_NodeID = 536413177
+					m_SourceOutflowName = "OutDefault"
+					m_DestInflowName = "InDefault"
+					m_DestFlowNodeID = 536413176
+				},
+			]
 		},
 		{
-			_class = "CPulseCell_Inflow_GraphHook"
-			m_nEditorNodeID = 313922082
-			m_EntryChunk = 1
-			m_RegisterMap = 
+			_class = "Flow_Generic"
+			m_NodeID = 313922082
+			m_vPosition = [ 0.0, 230.0 ]
+			m_GenericNodeType = "CPulseGraphInstance_ServerEntity::GraphStart"
+			m_GenericPorts = 
 			{
-				m_Inparams = null
-				m_Outparams = null
 			}
-			m_HookName = "CPulseGraphInstance_ServerEntity::GraphStart"
 		},
 		{
-			m_nEditorNodeID = 448111255
-			m_Type = "SOUNDEVENT_START_ENTITY"
-			_class = "CPulseCell_SoundEventStart"
-		},
-		{
-			m_nEditorNodeID = 7437083
-			_class = "CPulseCell_Inflow_Wait"
-			m_WakeResume = 
+			_class = "Outflow_If"
+			m_NodeID = 536413176
+			m_vPosition = [ 520.0, 0.0 ]
+			m_bNotCondition = true
+			m_Condition = 
 			{
-				m_SourceOutflowName = "m_WakeResume"
-				m_nDestChunk = 0
-				m_nInstruction = 17
+				m_ValueSource = "var"
+				m_nVarOrConstID = 467232069
+			}
+			m_Children = 
+			[
+				{
+					_class = "Connection_Outflow"
+					m_NodeID = 536413178
+					m_SourceOutflowName = "m_IsTrue"
+					m_DestInflowName = "InDefault"
+					m_DestFlowNodeID = 479340464
+				},
+			]
+		},
+		{
+			_class = "Step_SetVar"
+			m_NodeID = 479340464
+			m_vPosition = [ 1040.0, 0.0 ]
+			m_VarDefID = 467232069
+			m_Value = 
+			{
+				m_ValueSource = "literal"
+				m_LiteralValue = true
+			}
+			m_Children = 
+			[
+				{
+					_class = "Connection_Outflow"
+					m_NodeID = 536413179
+					m_SourceOutflowName = "OutDefault"
+					m_DestInflowName = "Run"
+					m_DestFlowNodeID = 448111255
+				},
+			]
+		},
+		{
+			_class = "Flow_Generic"
+			m_NodeID = 448111255
+			m_vPosition = [ 1560.0, 0.0 ]
+			m_GenericNodeType = "CPulseCell_SoundEventStart"
+			m_GenericPorts = 
+			{
+				strSoundEventName = 
+				{
+					m_ValueSource = "literal"
+					m_LiteralValue = soundevent:"ChinatownBell.Ring"
+				}
+				hTargetEntity = 
+				{
+					m_ValueSource = "domain_value"
+					m_LiteralValue = "theater_audience_target"
+				}
+			}
+			m_GenericKeys = 
+			{
+				m_Type = "SOUNDEVENT_START_ENTITY"
+			}
+			m_Children = 
+			[
+				{
+					_class = "Connection_Outflow"
+					m_NodeID = 536413180
+					m_SourceOutflowName = "OutDefault"
+					m_DestInflowName = "Wait"
+					m_DestFlowNodeID = 7437083
+				},
+			]
+		},
+		{
+			_class = "Flow_Generic"
+			m_NodeID = 7437083
+			m_vPosition = [ 2080.0, 0.0 ]
+			m_GenericNodeType = "CPulseCell_Inflow_Wait"
+			m_GenericPorts = 
+			{
+				flDurationSec = 
+				{
+					m_ValueSource = "literal"
+					m_LiteralValue = 5.0
+				}
+			}
+			m_GenericKeys = 
+			{
+			}
+			m_Children = 
+			[
+				{
+					_class = "Connection_Outflow"
+					m_NodeID = 536413181
+					m_SourceOutflowName = "m_WakeResume"
+					m_DestInflowName = "InDefault"
+					m_DestFlowNodeID = 104950548
+				},
+			]
+		},
+		{
+			_class = "Step_SetVar"
+			m_NodeID = 104950548
+			m_vPosition = [ 2600.0, 0.0 ]
+			m_VarDefID = 467232069
+			m_Value = 
+			{
+				m_ValueSource = "literal"
+				m_LiteralValue = false
 			}
 		},
 	]
@@ -48,616 +164,4 @@
 	m_DomainSubType = "PVAL_EHANDLE:point_pulse"
 	m_ParentMapName = "maps/personal/philco/theater_test.vmap"
 	m_ParentXmlName = ""
-	m_Vars = 
-	[
-		{
-			m_Name = "bApplauding"
-			m_Description = ""
-			m_Type = "PVAL_BOOL"
-			m_DefaultValue = false
-			m_nKeysSource = "VMAP"
-			m_bIsPublicBlackboardVariable = false
-			m_bIsObservable = false
-			m_nEditorNodeID = 467232069
-			m_Metadata = null
-		},
-	]
-	m_TempVarBanks = [  ]
-	m_Constants = 
-	[
-		{
-			m_Type = "PVAL_BOOL"
-			m_Value = true
-		},
-		{
-			m_Type = "PVAL_SNDEVT_NAME"
-			m_Value = soundevent:"ChinatownBell.Ring"
-		},
-		{
-			m_Type = "PVAL_FLOAT"
-			m_Value = 5.0
-		},
-		{
-			m_Type = "PVAL_BOOL"
-			m_Value = false
-		},
-	]
-	m_DomainValues = 
-	[
-		{
-			m_nType = "ENTITY_NAME"
-			m_Value = "theater_audience_target"
-			m_RequiredRuntimeType = "PVAL_EHANDLE"
-		},
-	]
-	m_BlackboardReferences = [  ]
-	m_PublicOutputs = [  ]
-	m_InvokeBindings = 
-	[
-		{
-			m_RegisterMap = 
-			{
-				m_Inparams = 
-				{
-					strSoundEventName = 3
-					hTargetEntity = 4
-				}
-				m_Outparams = null
-			}
-			m_FuncName = "CPulseCell_SoundEventStart::Run"
-			m_nCellIndex = 2
-			m_nSrcChunk = 0
-			m_nSrcInstruction = 11
-		},
-		{
-			m_RegisterMap = 
-			{
-				m_Inparams = 
-				{
-					flDurationSec = 5
-				}
-				m_Outparams = null
-			}
-			m_FuncName = "CPulseCell_Inflow_Wait::Wait"
-			m_nCellIndex = 3
-			m_nSrcChunk = 0
-			m_nSrcInstruction = 13
-		},
-	]
-	m_CallInfos = [  ]
-	m_OutputConnections = [  ]
-	m_Chunks = 
-	[
-		{
-			m_Instructions = 
-			[
-				{
-					m_nCode = "NOP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "GET_VAR"
-					m_nVar = 0
-					m_nReg0 = 0
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "NOT"
-					m_nVar = -1
-					m_nReg0 = 1
-					m_nReg1 = 0
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "JUMP_COND"
-					m_nVar = -1
-					m_nReg0 = 1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 6
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "JUMP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 15
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "IMMEDIATE_HALT"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "NOP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "GET_CONST"
-					m_nVar = -1
-					m_nReg0 = 2
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = 0
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "SET_VAR"
-					m_nVar = 0
-					m_nReg0 = 2
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "GET_CONST"
-					m_nVar = -1
-					m_nReg0 = 3
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = 1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "GET_DOMAIN_VALUE"
-					m_nVar = -1
-					m_nReg0 = 4
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = 0
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "CELL_INVOKE"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = 0
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "GET_CONST"
-					m_nVar = -1
-					m_nReg0 = 5
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = 2
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "CELL_INVOKE"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = 1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "IMMEDIATE_HALT"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "NOP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "RETURN_VOID"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "NOP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "GET_CONST"
-					m_nVar = -1
-					m_nReg0 = 6
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = 3
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "SET_VAR"
-					m_nVar = 0
-					m_nReg0 = 6
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "RETURN_VOID"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-			]
-			m_Registers = 
-			[
-				{
-					m_nReg = 0
-					m_Type = "PVAL_BOOL"
-					m_OriginName = "467232069:value"
-					m_nWrittenByInstruction = 1
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 1
-					m_Type = "PVAL_BOOL"
-					m_OriginName = "536413176:not_condition"
-					m_nWrittenByInstruction = 2
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 2
-					m_Type = "PVAL_BOOL"
-					m_OriginName = "479340464:m_Value"
-					m_nWrittenByInstruction = 7
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 3
-					m_Type = "PVAL_SNDEVT_NAME"
-					m_OriginName = "448111255:strSoundEventName"
-					m_nWrittenByInstruction = 9
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 4
-					m_Type = "PVAL_EHANDLE"
-					m_OriginName = "448111255:hTargetEntity"
-					m_nWrittenByInstruction = 10
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 5
-					m_Type = "PVAL_FLOAT"
-					m_OriginName = "7437083:flDurationSec"
-					m_nWrittenByInstruction = 12
-					m_nLastReadByInstruction = -1
-				},
-				{
-					m_nReg = 6
-					m_Type = "PVAL_BOOL"
-					m_OriginName = "104950548:m_Value"
-					m_nWrittenByInstruction = 18
-					m_nLastReadByInstruction = -1
-				},
-			]
-			m_InstructionDebugInfos = 
-			[
-				{
-					m_nFlowNodeID = 168188439
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 536413176
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 536413176
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 536413176
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 536413176
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 536413176
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_PrimaryPoint"
-				},
-				{
-					m_nFlowNodeID = 536413176
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_IsTrue"
-				},
-				{
-					m_nFlowNodeID = 479340464
-					m_nValueNodeID = 479340464
-					m_SequencePointName = "m_StepPoint"
-				},
-				{
-					m_nFlowNodeID = 479340464
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_StepPoint"
-				},
-				{
-					m_nFlowNodeID = 448111255
-					m_nValueNodeID = 448111255
-					m_SequencePointName = "Run"
-				},
-				{
-					m_nFlowNodeID = 448111255
-					m_nValueNodeID = 448111255
-					m_SequencePointName = "Run"
-				},
-				{
-					m_nFlowNodeID = 448111255
-					m_nValueNodeID = -1
-					m_SequencePointName = "Run"
-				},
-				{
-					m_nFlowNodeID = 7437083
-					m_nValueNodeID = 7437083
-					m_SequencePointName = "Wait"
-				},
-				{
-					m_nFlowNodeID = 7437083
-					m_nValueNodeID = -1
-					m_SequencePointName = "Wait"
-				},
-				{
-					m_nFlowNodeID = 7437083
-					m_nValueNodeID = -1
-					m_SequencePointName = "Wait"
-				},
-				{
-					m_nFlowNodeID = 536413176
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_IsFalse"
-				},
-				{
-					m_nFlowNodeID = 536413176
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_IsFalse"
-				},
-				{
-					m_nFlowNodeID = 7437083
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_WakeResume"
-				},
-				{
-					m_nFlowNodeID = 104950548
-					m_nValueNodeID = 104950548
-					m_SequencePointName = "m_StepPoint"
-				},
-				{
-					m_nFlowNodeID = 104950548
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_StepPoint"
-				},
-				{
-					m_nFlowNodeID = 104950548
-					m_nValueNodeID = -1
-					m_SequencePointName = "OutDefault"
-				},
-			]
-			m_nTempVarBank = -1
-		},
-		{
-			m_Instructions = 
-			[
-				{
-					m_nCode = "NOP"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-				{
-					m_nCode = "RETURN_VOID"
-					m_nVar = -1
-					m_nReg0 = -1
-					m_nReg1 = -1
-					m_nReg2 = -1
-					m_nInvokeBindingIndex = -1
-					m_nChunk = -1
-					m_nDestInstruction = 0
-					m_nCallInfoIndex = -1
-					m_nConstIdx = -1
-					m_nDomainValueIdx = -1
-					m_nBlackboardReferenceIdx = -1
-					m_nTempVarIdx = -1
-				},
-			]
-			m_Registers = [  ]
-			m_InstructionDebugInfos = 
-			[
-				{
-					m_nFlowNodeID = 313922082
-					m_nValueNodeID = -1
-					m_SequencePointName = "m_OptionalSpontaneousPoint"
-				},
-				{
-					m_nFlowNodeID = 313922082
-					m_nValueNodeID = -1
-					m_SequencePointName = "OutDefault"
-				},
-			]
-			m_nTempVarBank = -1
-		},
-	]
 }

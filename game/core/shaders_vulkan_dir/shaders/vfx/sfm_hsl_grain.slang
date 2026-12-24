@@ -126,11 +126,11 @@ PS
 {
 	StaticCombo( S_TOOLS_ENABLED, 0, Sys( 1 ) );
 	
-	float g_flGrainSize < UiType(Slider); Expression(grainSize); >;
-	float g_flHueNoiseScale < UiType(Slider); Expression(huenoisescale); >;
-	float g_flSatNoiseScale < UiType(Slider); Expression(satnoisescale); >;
-	float g_flTimeOffset < UiType(Slider); Expression(timeOffset); >;
-	float g_flValNoiseScale < UiType(Slider); Expression(valnoisescale); >;
+	float g_flGrainSize < UiType(Slider); Expression(GrainSize); >;
+	float g_flHueNoiseScale < UiType(Slider); Expression(HueNoiseScale); >;
+	float g_flSatNoiseScale < UiType(Slider); Expression(SatNoiseScale); >;
+	float g_flTimeOffset < UiType(Slider); Expression(TimeOffset); >;
+	float g_flValNoiseScale < UiType(Slider); Expression(ValNoiseScale); >;
 	
 	// Source 2 Viewer - https://valveresourceformat.github.io
 	// SPIR-V source, HLSL reflection with SPIRV-Cross by KhronosGroup
