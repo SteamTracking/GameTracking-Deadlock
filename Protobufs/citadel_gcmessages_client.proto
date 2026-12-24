@@ -284,6 +284,13 @@ enum ECommendType {
 	k_eSkilled = 4;
 }
 
+enum ESurveyQuestionContext {
+	k_eSurveyQuestionContext_Invalid = 0;
+	k_eSurveyQuestionContext_NormalMM = 1;
+	k_eSurveyQuestionContext_BrawlMM = 2;
+	k_eSurveyQuestionContext_RankedMM = 3;
+}
+
 message CSORankedProgress {
 	optional uint32 account_id = 1 [(key_field) = true];
 	optional .ECitadelRankedType rank_type = 2 [default = k_eCitadelRankedType_Invalid, (key_field) = true];
@@ -1806,6 +1813,15 @@ message CMsgSurveyQuestion {
 		k_eHeroCarry = 8;
 		k_eHeroDisable = 9;
 		k_eHeroUtility = 10;
+		k_eChristmasBrokerRanked = 11;
+		k_eChristmasBrokerNormal = 12;
+		k_eChristmasBrokerBrawl = 13;
+		k_eSimpleEventsRanked = 14;
+		k_eSimpleEventsNormal = 15;
+		k_eSimpleEventsBrawl = 16;
+		k_eChristmasFunRanked = 17;
+		k_eChristmasFunNormal = 18;
+		k_eChristmasFunBrawl = 19;
 	}
 
 	optional uint32 question_id = 1;
@@ -1817,6 +1833,7 @@ message CMsgSurveyQuestion {
 
 message CMsgClientToGCGetSurveyQuestion {
 	optional .CMsgSurveyQuestion.EQuestionType dev_force_new_question_type = 1 [default = k_eInvalid];
+	optional .ESurveyQuestionContext context = 2 [default = k_eSurveyQuestionContext_Invalid];
 }
 
 message CMsgClientToGCGetSurveyQuestionResponse {
@@ -1835,6 +1852,7 @@ message CMsgClientToGCSubmitSurvey {
 	optional bool is_skip = 2;
 	optional uint32 response_value = 3;
 	optional .CMsgSurveyQuestion.EQuestionType dev_force_new_question_type = 4 [default = k_eInvalid];
+	optional .ESurveyQuestionContext context = 5 [default = k_eSurveyQuestionContext_Invalid];
 }
 
 message CMsgClientToGCSubmitSurveyResponse {
