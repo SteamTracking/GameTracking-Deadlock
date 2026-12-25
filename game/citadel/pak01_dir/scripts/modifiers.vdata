@@ -700,6 +700,72 @@
 		}
 		m_nEnabledStateMask = "MODIFIER_STATE_COMMAND_RESTRICTED | MODIFIER_STATE_HIDEOUT_VIEWING | MODIFIER_STATE_HIDEOUT_VIEWING_FIREPLACE"
 	}
+	modifier_citadel_hideout_look_at = 
+	{
+		_class = "modifier_citadel_hideout_look_at"
+		m_bIsHidden = true
+		m_eDebuffType = "MODIFIER_DEBUFF_NO"
+		m_flRange = 900.0
+		m_flMaxYaw = 105.0
+		m_flTargetOffsetZ = -96.0
+		m_flHeadMaxPitchUp = 45.0
+		m_flHeadMaxPitchDown = 30.0
+		m_flHeadDelay = 0.5
+		m_flHeadTiltAngle = 45.0
+		m_flEyeMaxYaw = 15.0
+		m_flEyeMaxPitchUp = 11.0
+		m_flEyeMaxPitchDown = 15.0
+	}
+	modifier_hideout_spiked_eggnog_interact = 
+	{
+		_class = "modifier_hideout_interactable"
+		m_bIsHidden = true
+		m_eDebuffType = "MODIFIER_DEBUFF_NO"
+		m_strInteractLocString = "#Citadel_Hideout_SpikedEggnog"
+		m_flInteractDistance = 120.0
+		m_InteractModifier = subclass:
+		{
+			_class = "modifier_base"
+			_my_subclass_name = "modifier_hideout_spiked_eggnog_buff"
+			m_sLocalizationName = "modifier_spiked_eggnog_buff"
+			m_strHudIcon = panorama:"file://{images}/items/seasonal/christmas/spiked_eggnog.psd"
+			m_bIsHidden = false
+			m_eDebuffType = "MODIFIER_DEBUFF_NO"
+			m_flDuration = 30.0
+			m_strParticleEffect = resource_name:"particles/event/christmas/upgrades/spiked_eggnog_buff.vpcf"
+			m_strParticleEffectConfig = "preview"
+			m_sAmbientLoopingSound = soundevent:"Mods.Spiked.Eggnog.Buff.Lp"
+			m_eModifierDisplayLocaiton = "MODIFIER_DISPLAY_HEALTHBAR"
+			m_eHudDisplayLocation = "DISPLAY_HUD_NONE"
+			m_vecScriptValues = 
+			[
+				{
+					m_eModifierValue = "MODIFIER_VALUE_MOVEMENT_SPEED_MAX_PERCENT"
+					m_value = 200.0
+				},
+			]
+			m_sStartSound = soundevent:"Mods.Spiked.Eggnog.Cast"
+		}
+	}
+	modifier_hideout_music_box_interact = 
+	{
+		_class = "modifier_hideout_interactable"
+		m_bIsHidden = true
+		m_eDebuffType = "MODIFIER_DEBUFF_NO"
+		m_strInteractLocString = "#Citadel_Hideout_MusicBox"
+		m_flInteractDistance = 120.0
+		m_bInteractModifierOnParent = true
+		m_InteractModifier = subclass:
+		{
+			_class = "modifier_citadel_hideout_play_sequence"
+			_my_subclass_name = "modifier_hideout_music_box_playing"
+			m_bIsHidden = true
+			m_eDebuffType = "MODIFIER_DEBUFF_NO"
+			m_flDuration = 37.8
+			m_sStartSound = soundevent:"Xmas.Gift.MusicBox.Play"
+			m_strSequence = "hideout_winter2026_reward_medium_idle"
+		}
+	}
 	modifier_nearby_ally_resist = 
 	{
 		_class = "modifier_nearby_ally_resist"

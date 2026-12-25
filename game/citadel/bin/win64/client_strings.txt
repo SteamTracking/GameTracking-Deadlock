@@ -4658,6 +4658,8 @@ $ent_weakpoint_hit
 .?AV?$CModifierFactory@VCCitadel_Modifier_Hero_Testing_Damage_AuraDebuff@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_HideoutIntro@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_HideoutIntroExit@@$0PPPP@@@
+.?AV?$CModifierFactory@VCCitadel_Modifier_HideoutLookAt@@$0PPPP@@@
+.?AV?$CModifierFactory@VCCitadel_Modifier_HideoutPlaySequence@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_HideoutViewing@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_Hideout_Teleport@@$0PPPP@@@
 .?AV?$CModifierFactory@VCCitadel_Modifier_HoldingGoldenIdol@@$0JL@@@
@@ -6814,6 +6816,8 @@ $ent_weakpoint_hit
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strOpacityCurveString@CCitadelHideoutInteractableProp@@@@
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strParentPathUniqueID@CPathNode@@@@
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strPathNodeParameter@CPathNode@@@@
+.?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strPositionFieldName@CCitadelHideoutInteractableProp@@@@
+.?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strPositionStackName@CCitadelHideoutInteractableProp@@@@
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strStateBlob@CPulseGameBlackboard@@@@
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_strWorldPanelEntity@CCitadelHideoutInteractableProp@@@@
 .?AV?$CNetworkVarBase@VCUtlString@@VNetworkVar_m_targetCamera@C_FuncMonitor@@@@
@@ -7275,6 +7279,7 @@ $ent_weakpoint_hit
 .?AV?$CNetworkVarBase@W4EHideoutButtonAction@@VNetworkVar_m_eHideoutAction@CCitadelHideoutInteractableProp@@@@
 .?AV?$CNetworkVarBase@W4EHideoutButtonAction@@VNetworkVar_m_eHideoutAction@CCitadelHideoutInteractableTrigger@@@@
 .?AV?$CNetworkVarBase@W4EHideoutButtonInteractStyle@@VNetworkVar_m_eInteractStyle@CCitadelHideoutInteractableProp@@@@
+.?AV?$CNetworkVarBase@W4EHideoutButtonMusic@@VNetworkVar_m_eInteractMusic@CCitadelHideoutInteractableProp@@@@
 .?AV?$CNetworkVarBase@W4EHideoutPropSlotType_t@@VNetworkVar_m_nSlotType@CCitadelHideoutPropSlot@@@@
 .?AV?$CNetworkVarBase@W4EItemDraftOptionType@@VNetworkVar_m_eType@ItemDraftOption_t@@@@
 .?AV?$CNetworkVarBase@W4ELashGrappleState@@VNetworkVar_m_EGrappleState@CCitadel_Ability_Lash_Ultimate@@@@
@@ -8336,6 +8341,8 @@ $ent_weakpoint_hit
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Hero_Testing_Damage_AuraDebuff@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_HideoutIntro@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_HideoutIntroExit@@VCBaseModifier@@@@
+.?AV?$CSubclassFactory@VCCitadel_Modifier_HideoutLookAt@@VCBaseModifier@@@@
+.?AV?$CSubclassFactory@VCCitadel_Modifier_HideoutPlaySequence@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_HideoutViewing@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_Hideout_Teleport@@VCBaseModifier@@@@
 .?AV?$CSubclassFactory@VCCitadel_Modifier_HoldingGoldenIdol@@VCBaseModifier@@@@
@@ -9659,8 +9666,8 @@ $ent_weakpoint_hit
 .?AV?$GCClientJobLambda@V<lambda_1>@?BA@??ConnectToHideoutLobbyServer@CCitadelHideoutController@@AEAA_NXZ@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?BA@??ReconcileNewPlayerProgress@@YAXXZ@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?BD@??ConnectToLobby@CCitadelClientGCSystem@@QEAAX_N0@Z@@GCSDK@@
+.?AV?$GCClientJobLambda@V<lambda_1>@?BE@??HandleHideoutInteractAction@@YAXPEAVC_BaseEntity@@PEAVIHideoutInteractable@@_N@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?CE@??BGetReconnectInfo@CCitadelClientGCSystem@@AEAA_NPEAVCClientReconnectInfo@@@Z@@GCSDK@@
-.?AV?$GCClientJobLambda@V<lambda_1>@?L@??HandleHideoutInteractAction@@YAXPEAVC_BaseEntity@@PEAVIHideoutInteractable@@_N@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?L@??SendChatTextMessage@CCitadelChatController@@QEAAXAEBUChatChannelID_t@@PEBD@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_1>@?M@??ConnectToAddress@CCitadelClientGCSystem@@QEAAXPEBD_N@Z@@GCSDK@@
 .?AV?$GCClientJobLambda@V<lambda_2>@?1??CopyPlayerBuild@CCitadelHeroBuildsManager@@QEAA_NPEBDVMatchID_t@@AEBVCMsgMatchMetaDataContents_Players@@@Z@@GCSDK@@
@@ -12746,6 +12753,10 @@ $ent_weakpoint_hit
 .?AVCCitadel_Modifier_HideoutIntro@@
 .?AVCCitadel_Modifier_HideoutIntroExit@@
 .?AVCCitadel_Modifier_HideoutIntroVData@@
+.?AVCCitadel_Modifier_HideoutLookAt@@
+.?AVCCitadel_Modifier_HideoutLookAtVData@@
+.?AVCCitadel_Modifier_HideoutPlaySequence@@
+.?AVCCitadel_Modifier_HideoutPlaySequenceVData@@
 .?AVCCitadel_Modifier_HideoutViewing@@
 .?AVCCitadel_Modifier_HideoutViewingVData@@
 .?AVCCitadel_Modifier_Hideout_Teleport@@
@@ -17148,6 +17159,7 @@ $ent_weakpoint_hit
 .?AW4EHeroReleaseVoteOption_September2026@@
 .?AW4EHideoutButtonAction@@
 .?AW4EHideoutButtonInteractStyle@@
+.?AW4EHideoutButtonMusic@@
 .?AW4EHideoutPropSlotType_t@@
 .?AW4EItemDraftOptionType@@
 .?AW4EItemDraftPanelState@@
@@ -23523,6 +23535,7 @@ Client decals\n
 Client failed to parse the local lobby sent by the server\n
 Client mode %d took %f msecs to Enable()
 Client mode %d took %f msecs to Init()
+Client pickup couldn't find fly-to entity '%s', vacuuming into the player instead\n
 Client received a local lobby while already in GC lobby %llu, ignoring it\n
 Client received destruction of lobby %llu while connected to lobby %llu\n
 Client received lobby %llu while already connected to lobby %llu\n
@@ -32021,6 +32034,7 @@ SeasonRewardScenePanel
 SeasonUpcoming
 Seasonal event claim button '%s' isn't an xmas 2026 present\n
 Seasonal.NyeCelebrate.Fireworks.Rand
+Seasonal.Pickup.PresentOpen
 Seasonal2024
 Seasonal2025
 SeasonalAchievement
@@ -42135,6 +42149,8 @@ modifier_citadel_gravity_lasso_self
 modifier_citadel_halloween_mask
 modifier_citadel_hideout_intro
 modifier_citadel_hideout_intro_exit
+modifier_citadel_hideout_look_at
+modifier_citadel_hideout_play_sequence
 modifier_citadel_hideout_prop_edit
 modifier_citadel_hideout_viewing
 modifier_citadel_holding_golden_idol

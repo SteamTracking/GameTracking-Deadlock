@@ -1,0 +1,67 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:generic:version{7412167c-06e9-4698-aff2-e63eb59037e7} -->
+{
+	citadel_hideout_button_interaction = 
+	{
+		operators = 
+		[
+			{
+				name = "_builtins"
+				operator = "sos_builtins"
+				_voicegraph = "citadel_hrtf_basic"
+			},
+			{
+				name = "public"
+				operator = "util_null"
+				operator_variables = 
+				{
+					citadel_emitter_lod = 
+					{
+						data_type = "public_opvar"
+						value = "citadel_emitter_lod"
+					}
+					stack_name = 
+					{
+						data_type = "string"
+						value = "citadel_music_opvars"
+					}
+					field_name = 
+					{
+						data_type = "string"
+						value = "hideout_action_play_position"
+					}
+				}
+			},
+			{
+				name = "opvar_get_position"
+				operator = "opvar_get_float3"
+				input_execute = "1.0"
+				input_stack_name = "@public.stack_name"
+				input_operator_name = "opvars"
+				input_field_name = "@public.field_name"
+			},
+			{
+				name = "citadel_emitter_lod"
+				operator = "sos_import_stack"
+				import_stack = "citadel_emitter_lod"
+				auto_connect_public_fields = "true"
+				operator_variables = 
+				{
+					position_force_from_input = 
+					{
+						data_type = "bool"
+						value = "true"
+					}
+					position = 
+					{
+						data_type = "float3"
+						value = "@opvar_get_position.output"
+					}
+				}
+			},
+		]
+		_system_properties = 
+		{
+			display_game = "citadel"
+		}
+	}
+}

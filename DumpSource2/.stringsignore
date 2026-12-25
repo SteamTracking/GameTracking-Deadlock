@@ -879,6 +879,7 @@ AddToTimer
 Added an aura that gives nearby heroes a melee hint state.
 Added for each barrage hit. The hit lands when it expires
 Added to Total Health Regen for every minute of match time when the turkey is collected.
+Added to a player's EyePosition, which sits at the crown, to get the point to look at
 Added to the max after the property, e.g. a +1 rounding buffer.
 Additional Abilities
 Additional Ability Properties that are demoted compared to the Section Ability Properties
@@ -1240,6 +1241,7 @@ Apply global light to color
 Apply modifier
 Apply modifier to multiple entities
 Apply negative mip bias when rendering with FSR.
+Apply the interact modifier to the prop instead of the player. Interaction is disabled while the prop still has it.
 Apply the per-match corrupted item bonus and penalty variance in the sandbox and hideout too, where it is normally disabled.
 Apply the same tag we're waiting on to the resulting cursor upon wait completion. Can be used to wait on our result cursor with the same tag.
 Apply the standard drag debuff set (immobilize, silence, disarm) when the victim is an enemy.
@@ -4100,6 +4102,10 @@ CCitadel_Modifier_Hero_Testing_Dummy_Stats
 CCitadel_Modifier_HideoutIntro
 CCitadel_Modifier_HideoutIntroExit
 CCitadel_Modifier_HideoutIntroVData
+CCitadel_Modifier_HideoutLookAt
+CCitadel_Modifier_HideoutLookAtVData
+CCitadel_Modifier_HideoutPlaySequence
+CCitadel_Modifier_HideoutPlaySequenceVData
 CCitadel_Modifier_HideoutViewing
 CCitadel_Modifier_HideoutViewingVData
 CCitadel_Modifier_Hideout_Teleport
@@ -9561,6 +9567,7 @@ Degrees per second the float turns to face along the zipline as it bends. 0 snap
 Degrees per second.
 Degrees pitch to launch the ball up
 Degrees the float leans away from the shooter when pushed the full Max Shot Offset. The lean follows the push, so it eases in and drifts back with it. Negative leans toward the shooter instead. 0 turns the lean off.
+Degrees the head still has to turn for head_tilt to reach 1
 Delay
 Delay (ms)
 Delay Time (ms)
@@ -10000,6 +10007,7 @@ Draw the name of a rendered joint.
 Draw the obstacle island path intersection used to build an obstacle navlink
 Draw the sat sphere for range, and use our line visualizer for our preview. Width is determined by GetAOERadius().
 Draw water volumes when they change
+Draw where modifier_citadel_hideout_look_at props are looking.
 DrawDistance
 Draws a cross at the given location\n\tArguments: x y z
 Draws a path between two coordinates
@@ -10627,6 +10635,7 @@ EHeroType
 EHeroXPGrantReason
 EHideoutButtonAction
 EHideoutButtonInteractStyle
+EHideoutButtonMusic
 EHideoutPropSlotType_t
 EHideoutPropType_t
 EIKEndEffectorRotationFixUpMode
@@ -11275,6 +11284,7 @@ EStinger_Brawl_OvertimeAnnounce
 EStinger_CheaterVote
 EStinger_CorruptedShop_Announce
 EStinger_HeroDeath
+EStinger_HideoutGiftMusicBox
 EStinger_Idol_DropAnnounce
 EStinger_Idol_Returned_Opponent
 EStinger_Idol_Returned_Team
@@ -11850,6 +11860,7 @@ Extra time for ice path movement controller to linger to prevent mispredictions
 Extra velocity along the wall, either direction, based on wish direction.
 ExtraVertexStreamOverride_t
 Extrapolate Movement
+Eye limits from the head's forward, clamped as an ellipse
 Eyes
 F
 FABRIK
@@ -12206,6 +12217,7 @@ False
 FamiliarTaskType_t
 Fan
 Far distances at which we use far offsets for damage numbers
+Farthest player to look at
 Fast
 FastRetrigger
 Fatigue recovery: How long after the last wall jump does it take to recover a full wall jump. Seconds.
@@ -12421,6 +12433,7 @@ Flush writing the demo file every network update
 Flushes the client side soundscapes
 Flushes the server & client side soundscapes
 Flushes the specified cache
+Fly To Entity
 Flying
 Fog
 Fog Quality
@@ -13338,6 +13351,7 @@ How far above and below Hover Offset the turkey bobs.
 How far above its spawn height the float climbs while it has no box.
 How far above the ground the plant animation starts while he's slamming down
 How far above the ground to still be grounded while charging
+How far above the higher end of the flight the arc peaks.
 How far ahead we trace the navmesh when looking for somewhere to run.
 How far along our ray we aim ahead of ourselves.
 How far apart, in 2D world units, two pings with no pinged entity can be and still count as the same ping.
@@ -13839,6 +13853,7 @@ If positive, override the respawn interval (in seconds) for all citadel_pickup_s
 If semi auto, does this weapon fire on release?
 If set - Trigger the 'action_shoot' for each ability bulllet used
 If set > 0, overrides how long the decay time is on all mix graphs (in seconds).\n
+If set and found, the pickup flies here after hovering instead of into the player. That entity is hidden for the owner until the pickup lands, then shown.
 If set to 1, report more error found when playing sounds.\n
 If set to 1, running the english language set of assets.
 If set to 1, the server calculates data and fills packets to bots. Used for perf testing.
@@ -18477,6 +18492,7 @@ Playback Event Beat/Bar/Phrase/Length Multiplier
 Playback Event Type
 Playback Mode
 Playback Speed
+Played at the entity when the pickup lands on it.
 Played at the impact point when a player's bullet hits the float. Only the shooter hears it. The float takes no damage.
 Played on a player at the moment their meter fills.
 Played on the owner when the pickup finishes vacuuming into them.
@@ -18524,6 +18540,7 @@ PlayerTargetProximity
 PlayerVisibilityStateChanged
 Players can hear all other players' voice communication, no team restrictions
 Players can receive all other players' text chat, no death restrictions
+Players more than this many degrees off the prop's forward are ignored
 PlayersInCount
 PlayersOutCount
 Plays a selected vsnd on playback.
@@ -20179,9 +20196,12 @@ Seconds of standing inside the field, from empty, before a player falls asleep.
 Seconds one full bob up and down takes. Also how long the turkey takes to rise to its hover after landing.
 Seconds one full turn takes once the turkey is hovering.
 Seconds the Overstuffed modifier lasts.
+Seconds the flight to the entity takes.
 Seconds the float takes to ease out to its pushed position after being shot. It only starts drifting back once it gets there. Another shot in that time restarts it from wherever the float has got to. 0 jumps straight to the pushed position.
+Seconds the head lags behind the eyes
 Seconds the pickup hovers before vacuuming in.
 Seconds the pickup takes to fly from its hover spot into the player.
+Seconds the pickup takes to rise from its spawn point up to m_flHoverHeight.
 Seconds the pickup takes to scale up to full size after it spawns.
 Seconds the turkey buff lasts. Collecting another turkey restarts it.
 Seconds to draw the Charged Shot ricochet aim cone (yellow), natural reflection (white) and biased shot (green). 0 disables.
@@ -20251,6 +20271,7 @@ Sends specified command to target bot under reticle
 Sends the hovered comms wheel option
 SensableByNPCHandle_t
 Sensitivity
+Sent to the hover particle on CP60, like regular pickups' m_Color.
 Separation distance between teammates that are warped to the same zipline (ex: round start).
 SeqCmd_Add
 SeqCmd_Blend
@@ -20277,6 +20298,7 @@ Sequence Blend Item
 Sequence Finished Tag
 Sequence Names Prefix
 Sequence Numbers Are Indices (Tools Particles Only)
+Sequence looped on the prop until the modifier ends
 SequenceAlphaCropMode_t
 SequenceChannelMode_t
 SequenceData
@@ -22736,6 +22758,7 @@ Unit Status Attachment Name
 Unit Status Offset (from attachment)
 Unit Status Overlay
 UnitFilterResult
+Units above its spawn point that the pickup hovers.
 Units per second the float climbs and settles between its spawn height and the raised height. 0 snaps.
 Units per second the float drives forward along its facing. 0 holds it in place.
 Units the float is pushed for every point of bullet damage a player's shot would have done, directly away from the shooter. Pushes from several shots add up, to at most Max Shot Offset. 0 turns the push off.
@@ -25985,6 +26008,7 @@ citadel_hideout_inspect_model
 citadel_hideout_interactable_trigger
 citadel_hideout_intro_dismiss_escape_only
 citadel_hideout_intro_version_seen
+citadel_hideout_look_at_debug
 citadel_hideout_map_enabled
 citadel_hideout_news
 citadel_hideout_npc_debug
@@ -30100,6 +30124,7 @@ interactExclude
 interactWith
 interact_distance
 interact_loc_string
+interact_music
 interact_particle
 interact_style
 interaction type
@@ -31149,6 +31174,7 @@ k_eGCPlatform_Mac
 k_eGCPlatform_None
 k_eGCPlatform_PC
 k_eGeneric
+k_eGiftMusicBox
 k_eGold
 k_eGrant_Award
 k_eGrant_Loss
@@ -33020,6 +33046,7 @@ m_HorizontalRecoil
 m_HostModifier
 m_HotelModifier
 m_HourParticle
+m_HoverColor
 m_HoverParticle
 m_HowlDebuffModifier
 m_HudSharedStyle
@@ -36243,6 +36270,7 @@ m_bInitiatedSelfDelete
 m_bInputBufferCrash
 m_bInputPressedWhileSelected
 m_bInputReleasedForFireOnRelease
+m_bInteractModifierOnParent
 m_bInteractive
 m_bInterpolate
 m_bInterpolateEvenWithNoModel
@@ -38237,6 +38265,7 @@ m_eHoldPosition
 m_eHudDisplayLocation
 m_eHull
 m_eIncompatibleAbilityType
+m_eInteractMusic
 m_eInteractStyle
 m_eItemSlotType
 m_eLaneColor
@@ -39930,6 +39959,9 @@ m_flExternalHealthRegen
 m_flExternalHealthRegenSnapShot
 m_flExtraDropPowerupChance
 m_flExtraDropTurkeyChance
+m_flEyeMaxPitchDown
+m_flEyeMaxPitchUp
+m_flEyeMaxYaw
 m_flEyeZOffset
 m_flFOV
 m_flFOVAngle
@@ -40085,7 +40117,9 @@ m_flFlurryEndTime
 m_flFlyAcceleration
 m_flFlyAccelerationStrength
 m_flFlyAirDrag
+m_flFlyArcHeight
 m_flFlyDeceleration
+m_flFlyDuration
 m_flFlyHeight
 m_flFlyHoverMaxHeight
 m_flFlyHoverMaxScale
@@ -40325,6 +40359,10 @@ m_flHangTime
 m_flHangTime == 0
 m_flHeadAlphaScale
 m_flHeadDamageMultiplier
+m_flHeadDelay
+m_flHeadMaxPitchDown
+m_flHeadMaxPitchUp
+m_flHeadTiltAngle
 m_flHeadingDeg
 m_flHealAmount
 m_flHealCheckInterval
@@ -42704,6 +42742,7 @@ m_flTargetHitUpVelocity
 m_flTargetMoveSpeed
 m_flTargetOffset
 m_flTargetOffsetPerShot
+m_flTargetOffsetZ
 m_flTargetPosDistance
 m_flTargetPosRNG
 m_flTargetPosRange
@@ -48253,6 +48292,7 @@ m_strFloatEndSound
 m_strFloatLoopSound
 m_strFloatStartSound
 m_strFlyDownLocString
+m_strFlyToEntityName
 m_strFlyUpLocString
 m_strFlyingLoop
 m_strFlyingSound
@@ -48555,6 +48595,8 @@ m_strPlayerKillAssist
 m_strPlayerOrb
 m_strPointBlankSweetenerSound
 m_strPopSound
+m_strPositionFieldName
+m_strPositionStackName
 m_strPostGameDefeatSound
 m_strPostGameVictorySound
 m_strPosterImage
@@ -48637,6 +48679,7 @@ m_strSelectPieceSound
 m_strSelectedLoopSound
 m_strSelectedSound
 m_strSelfMessageToken
+m_strSequence
 m_strSetValue
 m_strShaderOverride
 m_strShatterSound
@@ -52297,6 +52340,8 @@ position to get
 position%d
 position2
 positionInLocalSpace
+position_field_name
+position_stack_name
 post_processing_volume
 postcommands
 postprocessing
