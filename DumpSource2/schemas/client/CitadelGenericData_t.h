@@ -62,6 +62,9 @@ class CitadelGenericData_t
 	EModTier_t m_eChristmasBrokerPickAnnouncementMinTier; // = "EModTier_4"
 	float32 m_flChristmasBrokerShoppingProtectionTime; // = 30
 	float32 m_flChristmasBrokerShoppingProtectionDelay; // = 4
+	float32 m_flChristmasBrokerClosedAnnouncementMinutes; // = 1
+	CUtlString m_strChristmasBrokerClosedAnnouncementEndDate;
+	float32 m_flChristmasBrokerClosedAnnouncementDuration; // = 8
 	// MPropertyStartGroup = ""
 	// MPropertyStartGroup = "Neutral Camps"
 	// MPropertyDescription = "Meters from a neutral camp within which its respawn timer is shown in the world."
